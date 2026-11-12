@@ -1,0 +1,13 @@
+# firmware images and derived dumps must never be committed
+*.bin
+*.BIN
+*.dec
+*.MOV
+*.mov
+*.exe
+fw/
+fw2/
+out/
+mods/
+__pycache__/
+*.pyc
