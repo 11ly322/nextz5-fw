@@ -1,27 +1,91 @@
 # NOTICE
 
-NextZ5 是独立研究项目，与尼康公司（Nikon Corporation）无关，未获其授权、认可或支持。
-Nikon、EXPEED 等名称是其各自权利人的商标。
+本文件说明 NextZ5 的版权边界、商标关系、第三方来源与使用风险。
+与 [LICENSE](LICENSE)（MIT）配合阅读。
 
-## 固件与数据
+## 1. 独立项目与商标
 
-- 本仓库**不包含** Nikon 固件、解密镜像、相机 dump 或修改后的可刷写文件。
-- `masks/z5_xor_tables.json` 是**从固件中恢复的 XOR 掩码常量**（T1/T2/T3 各 256 字节），
-  不是厂商私钥，也不足以单独重建固件。它用于让用户对自己合法取得的官方固件做解密与校验。
-- `docs/patches.md` 中的十六进制片段最长 8 字节，仅用于说明补丁的位置与效果。
-- 固件版权归尼康所有；请只在你拥有的设备上、按当地法律使用本工具。
+- NextZ5 是**独立研究项目**，与尼康公司（Nikon Corporation）无任何隶属、授权、认可或支持关系。
+- “Nikon”“Z 5”“EXPEED”等名称是其各自权利人的商标，本项目仅在描述兼容性时使用。
+- 本项目不主张对上述商标的任何权利；请勿把本项目误认为官方工具。
 
-## 使用风险
+## 2. 固件与数据
 
-修改或刷入固件可能导致设备损坏、数据丢失与保修失效。风险由操作者承担。
+- 本仓库**不包含**以下内容：
+  - Nikon 官方固件（原始或修改后）；
+  - 解密后的完整镜像（`.dec`）；
+  - 相机内存 dump、NAND/固件转储；
+  - 厂商私钥、签名密钥或任何认证凭据。
+- 本仓库包含的**事实数据**：
+  - `masks/z5_xor_tables.json`：从固件中恢复的 XOR 掩码常量（`T1/T2/T3` 各 256 字节）。
+    它是**对称掩码**，不是非对称私钥；单独持有它无法重建固件，只能配合用户自备的官方
+    升级包完成解密/校验。掩码来源与自检值记录在 JSON 的 `sources` 与 `self_check` 字段。
+  - `docs/patches.md` 中的十六进制片段**最长 8 字节**，仅用于说明补丁位置与效果；
+    不构成可还原的固件代码。
+  - 各文档中的偏移、地址、结构字段：均为分析得到的事实数据。
+- 固件版权归尼康所有。请只在你**合法取得**的官方固件上、在你**拥有**的设备上使用本工具，
+  并遵守尼康的软件许可条款与当地法律。
+- 本仓库**不会**提供、镜像或链接官方固件的下载；请自行从尼康官网获取。
 
-## 第三方来源
+## 3. 使用风险
 
-- **Z5 Extensions**（<https://github.com/WonderLantern/wonder-lantern-z5>，MIT，Z5 Extensions
-  contributors）：固件钩子数据、卡上模块 `Z5APP.BIN` 与默认快门音效。上游要求不要分发其生成的
-  `EG165050.BIN`；本项目发布的是用其公开补丁数据在本机独立重建的合并件，来源与差异见
-  `docs/extensions.md`。
-- **z5mod**（<https://github.com/youyli03/z5mod>，MIT，z5mod contributors）：模块加载器、
-  卡上模块使用的 SDK 与构建期解码器。
-- **Noto Sans / Noto Sans CJK SC**（The Noto Project Authors / Adobe-Google，SIL OFL 1.1）：
-  电量百分比数字与菜单字形。
+- 修改固件、刷入自制模块可能导致：设备变砖、数据丢失、保修失效、相机功能异常。
+- 刷写过程中的断电、拔卡、电量不足都会放大风险。
+- 风险由操作者自行承担；作者与本项目贡献者不对任何直接或间接损失负责。
+- 建议：刷写前备份官方固件与卡上文件；保持电量充足；不要在重要拍摄任务前尝试。
+
+## 4. 第三方来源与许可
+
+### 4.1 Z5 Extensions（扩展功能与卡上模块）
+
+- 来源：<https://github.com/WonderLantern/wonder-lantern-z5>（B47，commit `fbba9a6`）
+- 许可：MIT，Copyright (c) 2026 Z5 Extensions contributors
+- 内容：固件钩子数据（`patches.json`）、卡上模块 `Z5APP.BIN`、默认快门音效 `1.WAV`–`5.WAV`
+- **上游限制**：其 `NOTICE.md` 明确要求不要分发它生成的 `EG165050.BIN`。
+  本项目发布的 `EG165096.BIN` 是用其公开补丁数据在本机**独立重建**的合并件，
+  来源、差异与校验方法见 [docs/extensions.md](docs/extensions.md)。
+- 本仓库随 Release 分发上游的 `Z5APP.BIN` 与音效，并附其 `LICENSE`/`NOTICE` 副本
+  （`UPSTREAM-LICENSE.txt`、`UPSTREAM-NOTICE.md`），以满足署名要求。
+
+### 4.2 z5mod（模块加载器 / SDK / 构建期解码器）
+
+- 来源：<https://github.com/youyli03/z5mod>
+- 许可：MIT，Copyright (c) 2026 z5mod contributors
+- 用途：卡上模块的加载器与 SDK；构建期用于解码官方固件的容器。
+- 卡上模块 `Z5APP.BIN` 中链接了 z5mod 的代码，分发时保留其 MIT 声明。
+
+### 4.3 Noto 字体
+
+- Noto Sans（The Noto Project Authors，SIL OFL 1.1）：电量百分比数字，离线渲染为点阵。
+- Noto Sans CJK SC（Adobe / Google，SIL OFL 1.1）：卡上模块运行时补充的五个简体字形。
+- 许可证全文见上游 `licenses/OFL-Noto-CJK.txt`；分发卡上模块时同样适用。
+
+### 4.4 研究参考（未复制代码）
+
+- wonder-lantern-z30：水平仪页直方图、网格参数、照片斑马纹的实现思路。
+- WonderLantern-z6：自定义快门声与取景辅助的设计思路。
+- z7-qemu / z6-qemu / z7ii-qemu：开发期模拟器的思路参考。
+
+以上仅作研究参考，本仓库未复制其代码。
+
+## 5. 许可范围
+
+| 对象 | 许可 |
+| --- | --- |
+| 本仓库自写代码与文档 | MIT（见 [LICENSE](LICENSE)） |
+| 卡上模块 `Z5APP.BIN` 及音效 | MIT（Z5 Extensions contributors），随附上游声明 |
+| 字体点阵/字形 | SIL OFL 1.1（Noto / Noto CJK） |
+| Nikon 固件 | **不属于本项目许可范围**，版权归尼康 |
+
+MIT 许可仅覆盖“软件”本身，不授予任何固件版权或商标使用权。
+
+## 6. 合规与联系
+
+- 如你是权利人，认为本仓库内容侵犯你的权益，请通过 GitHub Issues 联系，我们会在核实后处理。
+- 本项目不鼓励、也不支持任何违反当地法律或设备许可条款的用法。
+- 部分地区对“规避技术措施”的工具与数据有额外限制；下载或使用前请自行确认合法性。
+
+## 7. 免责声明
+
+本项目按“现状”提供，不附带任何明示或暗示担保，包括但不限于适销性、特定用途适用性
+与不侵权担保。作者与贡献者不对使用本工具造成的任何后果负责。
