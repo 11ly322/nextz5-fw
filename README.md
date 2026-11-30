@@ -10,6 +10,16 @@
 
 > 目的：互操作性研究与固件格式记录。请只在你自己拥有的设备上使用。
 
+## 功能（v1.2 · Z5 Extensions 集成）
+
+v1.2 起，Release 提供**完整可安装包**：固件 1.96 + 卡上模块，包含自定义快门音、
+直方图/水平仪同框、网格样式、照片斑马纹、自定义 DISP、B 门定时、照片画幅（4:3/5:4/2.33:1）、
+胶片颗粒、电量百分比、焦距显示、竖拍 UI、连拍提速等 20 项扩展。
+
+完整清单、安装步骤、与上游的差异及署名见 **[docs/extensions.md](docs/extensions.md)**。
+
+> 固件只做很小的钩子；功能代码在卡上的 `Z5APP.BIN`，删掉它即回原厂行为。
+
 ## 已验证的事实（真机）
 
 - 容器格式完全解析：头部 20 字节摘要 + 32 字节明文标签 + 目录 + 模块 + 尾部 CRC。
@@ -34,6 +44,7 @@
 | [docs/digest.md](docs/digest.md) | 头部摘要链、EXPEED 6 KDF、加载基址 |
 | [docs/patches.md](docs/patches.md) | 常用补丁位（verify、900s、时长上限、码率表） |
 | [docs/flashing.md](docs/flashing.md) | 裸模块刷写流程与恢复 |
+| [docs/extensions.md](docs/extensions.md) | Z5 Extensions 全功能集成、安装与署名 |
 
 ## 快速开始
 

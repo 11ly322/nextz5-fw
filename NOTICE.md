@@ -14,3 +14,14 @@ Nikon、EXPEED 等名称是其各自权利人的商标。
 ## 使用风险
 
 修改或刷入固件可能导致设备损坏、数据丢失与保修失效。风险由操作者承担。
+
+## 第三方来源
+
+- **Z5 Extensions**（<https://github.com/WonderLantern/wonder-lantern-z5>，MIT，Z5 Extensions
+  contributors）：固件钩子数据、卡上模块 `Z5APP.BIN` 与默认快门音效。上游要求不要分发其生成的
+  `EG165050.BIN`；本项目发布的是用其公开补丁数据在本机独立重建的合并件，来源与差异见
+  `docs/extensions.md`。
+- **z5mod**（<https://github.com/youyli03/z5mod>，MIT，z5mod contributors）：模块加载器、
+  卡上模块使用的 SDK 与构建期解码器。
+- **Noto Sans / Noto Sans CJK SC**（The Noto Project Authors / Adobe-Google，SIL OFL 1.1）：
+  电量百分比数字与菜单字形。
