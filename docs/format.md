@@ -68,7 +68,7 @@ plain[i] = cipher[i] ^ T1[i & 0xFF] ^ T2[(i >> 8) & 0xFF] ^ T3[(i >> 16) & 0xFF]
 ```
 
 - 周期 2^24 = 16 MiB
-- `T1/T2/T3` 各 256 字节，见 `keys/z5_xor_tables.json`
+- `T1/T2/T3` 各 256 字节，见 `masks/z5_xor_tables.json`
 - 同一套表对 Z 5 / Z 6 / Z 7II / Z 50 / Z 6II / Z 8 都成立（跨机型、跨版本常量）
 - 头部 0x20 字节和 32 个空格是明文
 

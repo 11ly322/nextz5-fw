@@ -1,4 +1,6 @@
-# Nikon Z 5 (EXPEED 6) 固件研究
+# NextZ5 — Nikon Z 5 / EXPEED 6 固件容器工具链
+
+> 解密 · 解析 · 重打包 · 校验 ｜ decrypt · parse · repack · verify
 
 对 Nikon Z 5 固件容器（`Z_5_0150.bin`，EXPEED 6 平台）的静态逆向记录，以及一套
 可复现的**解密 / 重打包 / 校验 / 模块构建**工具。
@@ -20,17 +22,18 @@
 
 ## 仓库结构
 
-```
-tools/z5fw.py        容器库：CRC16、掩码、解析、校验、解密、重打包
-tools/decrypt.py     容器 → 解密镜像（.dec）
-tools/mkmodule.py    payload(.bi) → 可刷写模块（改版本、打补丁、追加 CRC）
-tools/verify.py      只读校验：目录、模块 CRC、尾部 CRC
-keys/*.json          从固件恢复的 XOR 掩码表（T1/T2/T3，各 256 字节）
-docs/format.md       容器与模块格式、CRC 约定
-docs/digest.md       头部摘要链、EXPEED 6 KDF、加载基址
-docs/patches.md      常用补丁位（verify、900s、时长上限、码率表）
-docs/flashing.md     裸模块刷写流程与恢复
-```
+| 路径 | 内容 |
+| --- | --- |
+| [tools/z5fw.py](tools/z5fw.py) | 容器库：CRC16、掩码、解析、校验、解密、重打包 |
+| [tools/z5fw_cli.py](tools/z5fw_cli.py) | `decrypt` / `verify` 两个命令的共用实现 |
+| [tools/decrypt.py](tools/decrypt.py) | 容器 → 解密镜像（.dec） |
+| [tools/mkmodule.py](tools/mkmodule.py) | payload(.bi) → 可刷写模块（改版本、打补丁、追加 CRC） |
+| [tools/verify.py](tools/verify.py) | 只读校验：目录、模块 CRC、尾部 CRC |
+| [masks/z5_xor_tables.json](masks/z5_xor_tables.json) | 从固件恢复的 XOR 掩码表（T1/T2/T3，各 256 字节） |
+| [docs/format.md](docs/format.md) | 容器与模块格式、CRC 约定 |
+| [docs/digest.md](docs/digest.md) | 头部摘要链、EXPEED 6 KDF、加载基址 |
+| [docs/patches.md](docs/patches.md) | 常用补丁位（verify、900s、时长上限、码率表） |
+| [docs/flashing.md](docs/flashing.md) | 裸模块刷写流程与恢复 |
 
 ## 快速开始
 
@@ -72,4 +75,5 @@ python tools/mkmodule.py --payload eg1650_015001.bi --ver 1.52.0 \
 
 ## License
 
-本仓库中自写的代码以 MIT 发布（见 `LICENSE`）。Nikon 固件不在许可范围内。
+本仓库中自写的代码以 MIT 发布（见 [LICENSE](LICENSE)）。Nikon 固件不在许可范围内，
+相关声明见 [NOTICE.md](NOTICE.md)。
