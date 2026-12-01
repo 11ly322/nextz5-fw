@@ -43,4 +43,8 @@
   - Overlays 页只保留 Golden/Diagonal（同一套 bit19/bit11）；
   - 删除码率（B）菜单入口（运行期写表不可行）；
   - 主屏原生绘制经 fix13–fix18 验证不可行，已删除。
+- 卡模块 **fix33**（v1.4.0）：
+  - FILM 页 7 行：关闭 / FUJI400 / HP5 / 强度 / NEF写入 / Grain / Color；删除 Options 子页；
+  - 质感 Standard/Fine 同时写进 NEF 的 `crd:GrainAmount`/`crd:GrainSize`（FUJI400 强度 3：32/40 与 26/34）；
+  - Overlays 文字槽移到 294–299，避开照片画幅（283–286）与 FILM（288/290）的槽位重号。
 - 以上改动与 WonderLantern、尼康均无隶属关系；`camera_verified` 以实机测试记录为准。
