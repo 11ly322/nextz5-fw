@@ -1,0 +1,46 @@
+# 引用与许可（1.3）
+
+本项目的卡模块、固件工具与研究结论参考了以下公开项目。我们的改动是**增量**的，
+不包含对尼康固件本身的再分发；上游代码按其原许可使用。
+
+## 1. WonderLantern/wonder-lantern-z5
+
+- 地址：<https://github.com/WonderLantern/wonder-lantern-z5>
+- 参考版本：B50，`e541fd0`（2026-12-01 进度包中的 `wonder-lantern-z5/`）
+- 复用/参考内容：
+  - 卡模块 `src/card_module/` 架构、菜单注入（SETUP/扩展页）、`build_map`/行槽机制；
+  - `custom_disp/`、`native_level` 的 DISP 接管与水平仪绘制思路；
+  - d8 取景网格扩页（`install_grid`）、网格模板 `GRID_TEMPLATE=0x1074AD10`、
+    `GRID_COUNT_X/Y` 与 `FX_GRID_SITE=0x10388DCA`；
+  - `vui_card.inc` 的原生 UI 重绘/绘制路径；
+  - `z5mod` SDK/工具链参考（`z5mod-sdk`，`4a10790`）；
+  - 研究结论：原厂网格硬件只能等距水平/垂直线，黄金比例与对角线需 CPU 叠加；
+    B50 的 `PLAN.md`/`PROGRESS.md` 记录了 3×3/2×2/4×4 实机通过、对角线不可行。
+- 许可：上游仓库按其自身 MIT/GPL-2.0-or-later 声明；本仓库对上游文件的使用遵循原许可。
+
+## 2. WonderLantern/z5-qemu
+
+- 地址：<https://github.com/WonderLantern/z5-qemu>
+- 用途：Z5 QEMU 机器模型、菜单/DISP/i 面板与按键路径参考；本机在 `D:\z5-qemu`
+  构建运行过，用于观察原生 UI 顺序和 d8 菜单位置。
+- 我们的本地修改（仅工具，不是上游发布）：`launcher.py` 加
+  `--q3-startup-assist`/`--shooting-ui-standin`；`q3_display.py` 接受启动故障标志 0/1、
+  交互屏障主机时限 120s。详见 `D:\z5-qemu\HOWTO-ZH.md`。
+
+## 3. 其它
+
+- `youyli03/z5mod`：SDK/补丁工具参考（经 WonderLantern 的 `z5mod-sdk` 快照）。
+- QEMU 10.2.4：模拟器构建依赖，按其 GPL-2.0 许可。
+- xPack Arm GNU GCC 13.3.1：构建工具链。
+
+## 4. 我们的修改
+
+- 固件 **1.99**：把 1.96 中被错误改成 24h/4h 的 84 个 `1,799,000` 常量还原，
+  修复录制一按就停；**未**解除 29:59 上限。
+- 卡模块 **fix25**：
+  - 自定义 DISP 页叠加 4 黄金 + 2 对角线（3px、`0xFFFFFFFF`，仅自定义 DISP 页）；
+  - d8 增加 Golden/Diagonal 两行（共 6 行）；
+  - Overlays 页只保留 Golden/Diagonal（同一套 bit19/bit11）；
+  - 删除码率（B）菜单入口（运行期写表不可行）；
+  - 主屏原生绘制经 fix13–fix18 验证不可行，已删除。
+- 以上改动与 WonderLantern、尼康均无隶属关系；`camera_verified` 以实机测试记录为准。

@@ -189,6 +189,8 @@ A:\Z5LOG\DIAG01.BIN … DIAG20.BIN
 | 组件 | 来源 | 许可证 |
 | --- | --- | --- |
 | Z5 Extensions（钩子数据、卡上模块、音效） | WonderLantern/wonder-lantern-z5，B47 | MIT（Z5 Extensions contributors） |
+| d8 网格扩页 / custom_disp / VUI（1.3） | WonderLantern/wonder-lantern-z5，B50 `e541fd0` | MIT |
+| z5-qemu 模拟器参考 | WonderLantern/z5-qemu | GPL-2.0-or-later |
 | z5mod（模块加载器/SDK/解码器） | youyli03/z5mod | MIT（z5mod contributors） |
 | Noto Sans / Noto Sans CJK SC | The Noto Project Authors / Adobe-Google | SIL OFL 1.1 |
 | 本工程代码与文档 | NextZ5 | MIT |
@@ -198,3 +200,38 @@ A:\Z5LOG\DIAG01.BIN … DIAG20.BIN
 `out/WL_MERGE/README.md` 与 Release 中的 `UPSTREAM-NOTICE.md`。
 
 请遵守上游声明与当地法律，仅在自有设备上使用。
+
+---
+
+## 9. 1.3 状态更正（2026-12-01）
+
+本节更正 1.2 及更早文档中的功能状态，避免继续传播错误结论。
+
+### 9.1 录制时长（A）
+
+- 1.96/1.97 把 84 个 `1,799,000` 常量改成 24h/4h 的做法**无效**：实机所有分辨率
+  **一按录制就停**；
+- 固件 **1.99** 已把这 84 个常量还原为 `1,799,000`，录制恢复正常；
+- **29:59 上限仍未解除**，不要再用 1.96/1.97 的 A 补丁。
+
+### 9.2 码率（B）
+
+- 运行期写码率表 `0x1071C844` 会触发保护并死机；
+- 1.3 已删除卡模块的码率菜单入口；B 只能通过“固件三变体”实现，不在本版本提供。
+
+### 9.3 黄金/对角线（C/D）
+
+- 原厂网格硬件只能画**等距水平/垂直线**，模板仅含横/纵线数；黄金比例与对角线
+  不能靠 d8 模板实现；
+- 1.3 的实际实现是：自定义 DISP 页上的 CPU 叠加 **4 黄金 + 2 对角线**
+  （3px、`0xFFFFFFFF`）；
+- d8 网格页 6 行（On/Off/3×3/2×2/Golden/Diagonal），Off 清两个开关位；
+- `Overlays` 页只保留 Golden/Diagonal，与 d8 同一套 bit19/bit11；
+- **普通拍摄主屏不画**：fix13–fix18 的原生主屏绘制经实机验证会被原生页面重建覆盖
+  或导致卡顿，已删除，不再尝试。
+
+### 9.4 署名
+
+1.3 的 B50 源码、d8 网格扩页、custom_disp/native_level、VUI 与 z5-qemu 参考，
+完整来源与许可见 [ATTRIBUTION.md](ATTRIBUTION.md)；发布说明见
+[RELEASE-1.3.md](RELEASE-1.3.md)。

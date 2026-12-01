@@ -194,6 +194,7 @@ body  [0x00:0x20]  32 个 ASCII 空格（明文哨兵）
 | --- | --- |
 | v1.0.0 | 工具链 + 固件样本（官方 1.50/1.40、1.51/1.52、1.88、1.96/1.97） |
 | v1.2.0 | **完整集成包**：1.96/1.97、`Z5Extensions-card.zip`、`INSTALL-zh.md`、上游声明、校验值 |
+| v1.3.0 | **录制修复 + 卡模块 fix25**：固件 1.99（恢复录制、29:59 未解除）；d8/Overlays Golden+Diagonal，3px 全白线仅自定义 DISP 页；删除不可用的码率菜单 |
 
 发布页：<https://github.com/11ly322/nextz5-fw/releases>
 
@@ -231,3 +232,6 @@ python tools/decrypt.py Z_5_0150.bin -o a.dec
 - 扩展功能与卡上模块来自 **Wonder Lantern Z5 Extensions**（MIT）；
   模块加载器/SDK 来自 **z5mod**（MIT）；字体来自 **Noto Sans / Noto Sans CJK SC**（OFL 1.1）。
 - 完整声明与署名见 [NOTICE.md](NOTICE.md) 与 [docs/extensions.md](docs/extensions.md)。
+- 1.3 的卡模块、d8 网格、自定义 DISP 与模拟器参考的完整署名见
+  [docs/ATTRIBUTION.md](docs/ATTRIBUTION.md)；1.3 发布说明见
+  [docs/RELEASE-1.3.md](docs/RELEASE-1.3.md)。

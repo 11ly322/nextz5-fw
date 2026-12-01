@@ -38,7 +38,9 @@
 
 ### 4.1 Z5 Extensions（扩展功能与卡上模块）
 
-- 来源：<https://github.com/WonderLantern/wonder-lantern-z5>（B47，commit `fbba9a6`）
+- 来源：<https://github.com/WonderLantern/wonder-lantern-z5>（B47，commit `fbba9a6`；
+  1.3 另参考 B50，`e541fd0` 的 d8 网格扩页、`custom_disp`/`native_level`、VUI 与
+  `z5mod-sdk` 快照）
 - 许可：MIT，Copyright (c) 2026 Z5 Extensions contributors
 - 内容：固件钩子数据（`patches.json`）、卡上模块 `Z5APP.BIN`、默认快门音效 `1.WAV`–`5.WAV`
 - **上游限制**：其 `NOTICE.md` 明确要求不要分发它生成的 `EG165050.BIN`。
@@ -68,12 +70,24 @@
 
 以上仅作研究参考，本仓库未复制其代码。
 
+### 4.5 z5-qemu（模拟器参考，1.3）
+
+- 来源：<https://github.com/WonderLantern/z5-qemu>，许可 GPL-2.0-or-later。
+- 用途：Z5 QEMU 机器模型、菜单/DISP/i 面板与按键路径参考；本机构建运行过，
+  仅用于观察原生 UI 顺序和 d8 菜单位置。
+- 我们在本地对工具做了少量修改（`launcher.py` 的 startup-assist 参数、
+  `q3_display.py` 的启动故障标志与交互屏障时限）；这些修改不改变上游模型代码的许可，
+  也不随本项目 Release 分发。
+- 详细来源与修改见 [docs/ATTRIBUTION.md](docs/ATTRIBUTION.md)。
+
 ## 5. 许可范围
 
 | 对象 | 许可 |
 | --- | --- |
 | 本仓库自写代码与文档 | MIT（见 [LICENSE](LICENSE)） |
 | 卡上模块 `Z5APP.BIN` 及音效 | MIT（Z5 Extensions contributors），随附上游声明 |
+| 1.3 的 d8 网格/custom_disp/VUI 上游源码 | MIT（WonderLantern/wonder-lantern-z5，B50） |
+| z5-qemu 模型与工具 | GPL-2.0-or-later（WonderLantern/z5-qemu）；本项目不分发其二进制 |
 | 字体点阵/字形 | SIL OFL 1.1（Noto / Noto CJK） |
 | Nikon 固件 | **不属于本项目许可范围**，版权归尼康 |
 
