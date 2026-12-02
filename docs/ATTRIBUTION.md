@@ -47,4 +47,10 @@
   - FILM 页 7 行：关闭 / FUJI400 / HP5 / 强度 / NEF写入 / Grain / Color；删除 Options 子页；
   - 质感 Standard/Fine 同时写进 NEF 的 `crd:GrainAmount`/`crd:GrainSize`（FUJI400 强度 3：32/40 与 26/34）；
   - Overlays 文字槽移到 294–299，避开照片画幅（283–286）与 FILM（288/290）的槽位重号。
+- 卡模块 **fix35**（v1.5.0）：
+  - 首次进入 FILM 页时用原厂「复制到相机」执行链（扫描 0x10456717、读条目 0x10456541、
+    读曲线并存槽 0x104566F7、写槽 0x10456623）把卡上 `\NIKON\CUSTOMPC\*.NP3` 自动导入 C-1 起；
+  - FILM → Color 的 1–4 档映射到 C-1..C-4；Off 标签显示导入个数；
+  - 配方为自生成的经典 NP3 容器（0x342，含 578 字节曲线），记录结构参考 C1.50 相机自身
+    写入器（MAIN 0x1020C9D6）与 justinthevoid/recipe 的公开格式笔记。
 - 以上改动与 WonderLantern、尼康均无隶属关系；`camera_verified` 以实机测试记录为准。

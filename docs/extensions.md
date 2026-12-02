@@ -53,7 +53,7 @@ Z 5 是裸机 RTOS（ARMv7-A / Thumb-2），没有 Android 或 Windows 运行时
 | 12 | 自定义 DISP | 扩展功能 → 自定义 DISP | DISP0–DISP3 分别设水平线/直方图/详细信息；LCD 与 EVF 分别记忆页号 |
 | 13 | B 门定时 | 照片拍摄菜单 | 时/分/秒/张数/间隔，按“开始”退出菜单后约 1.5 秒曝光 |
 | 14 | 照片画幅 | 照片拍摄菜单 | 4:3、5:4、2.33:1；JPG 与 NEF 按比例记录，**取景由相机原生裁切**（B18 起） |
-| 15 | 胶片颗粒 FILM | 扩展功能 → FILM | 7 行：关闭 / FUJI400 / HP5 / 强度 / NEF写入 / Grain / Color。Grain 可选 Standard/Fine，Fine 降低相机内振幅并写入更轻的 Lightroom `crd:` 颗粒；“NEF写入”控制是否写 XMP |
+| 15 | 胶片颗粒 FILM | 扩展功能 → FILM | 7 行：关闭 / FUJI400 / HP5 / 强度 / NEF写入 / Grain / Color。Grain 可选 Standard/Fine，Fine 降低相机内振幅并写入更轻的 Lightroom `crd:` 颗粒；“NEF写入”控制是否写 XMP。**fix35 起 Color 使用卡上 `\NIKON\CUSTOMPC\*.NP3`**：首次进 FILM 页自动导入 C-1 起（最多 9 个），1–4 档映射 C-1..C-4，Off 标签显示导入个数；NP3 需含 578 字节曲线记录，1.50/1.99 只保留曲线与全局饱和度 |
 | 16 | 电脑读取照片加速 | 自动 | 移植 Z30 的 mtp-fast，加快 USB 浏览列表；加速效果未量化 |
 | 17 | 测试记录 | 设定菜单最后一行 | 停在问题画面按 OK，写 `Z5LOG/DIAGxx.BIN`，20 个循环覆盖 |
 | 18 | 双卡/慢卡开机加载 | 自动 | 开机加载重试 100 ms × 40，双卡与慢卡更可靠（B47） |
