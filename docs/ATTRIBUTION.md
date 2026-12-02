@@ -53,4 +53,9 @@
   - FILM → Color 的 1–4 档映射到 C-1..C-4；Off 标签显示导入个数；
   - 配方为自生成的经典 NP3 容器（0x342，含 578 字节曲线），记录结构参考 C1.50 相机自身
     写入器（MAIN 0x1020C9D6）与 justinthevoid/recipe 的公开格式笔记。
+- 卡模块 **fix52**（v1.6.0）：
+  - 颗粒实现（jpeg_a42/a43/a44、a48_crd）按 WonderLantern/wonder-lantern-z5（B50，e541fd0）
+    原版还原，不再包含本项目 1.5 之后的颗粒实验代码；FILM 页回到上游 6 行；
+  - 保留本项目新增的胶片色彩侧载：首次进 FILM 自动导入 CUSTOMPC → C-1 起，
+    Color 1–4 → C-1..C-4（fix34/35 的逻辑）。
 - 以上改动与 WonderLantern、尼康均无隶属关系；`camera_verified` 以实机测试记录为准。

@@ -197,6 +197,7 @@ body  [0x00:0x20]  32 个 ASCII 空格（明文哨兵）
 | v1.3.0 | **录制修复 + 卡模块 fix25**：固件 1.99（恢复录制、29:59 未解除）；d8/Overlays Golden+Diagonal，3px 全白线仅自定义 DISP 页；删除不可用的码率菜单 |
 | v1.4.0 | **卡模块 fix33**（固件不变，仍 1.99）：FILM 页改 7 行（关闭/FUJI400/HP5/强度/NEF写入/Grain/Color）；质感 Standard/Fine 同时写进 NEF 的 `crd:` 颗粒（32/40 与 26/34）；修复 Overlays/照片画幅/FILM 文字槽重号导致的偶发乱码 |
 | v1.5.0 | **卡模块 fix35 + 侧载胶片配方**（固件不变，仍 1.99）：`FILM → Color` 改用卡上 `\NIKON\CUSTOMPC\*.NP3`；首次进 FILM 页自动导入 C-1 起（最多 9 个）；1–4 档映射 C-1..C-4；附 FUJI 400 / PROVIA 100F / VELVIA 100 / ACROS 100 四份配方（Neutral/Monochrome + 自定义曲线 + 饱和度） |
+| v1.6.0 | **卡模块 fix52**（固件不变，仍 1.99）：颗粒恢复为 WonderLantern Z5 原版实现（jpeg_a42/a43/a44 + a48_crd，FILM 页回到 6 行：关闭/FUJI400/HP5/强度/NEF写入/Color，无 Grain Standard/Fine）；保留侧载胶片配方与 Color→C-1..C-4 |
 
 发布页：<https://github.com/11ly322/nextz5-fw/releases>
 
