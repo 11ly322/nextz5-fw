@@ -99,6 +99,7 @@ python tools/mkmodule.py --payload eg1650_015001.bi --ver 1.52.0 \
 | [docs/digest.md](docs/digest.md) | 头部摘要链、EXPEED 6 KDF、加载基址 |
 | [docs/patches.md](docs/patches.md) | 常用补丁位：verify、900 s、24 h、码率表、空洞 |
 | [docs/flashing.md](docs/flashing.md) | 裸模块刷写流程、失败判读与恢复 |
+| [docs/sapp-rescue.md](docs/sapp-rescue.md) | SAPP（CA73）黑屏救援：MAIN 恢复、卡准备、错误判读 |
 | [docs/extensions.md](docs/extensions.md) | Z5 Extensions 全功能集成、安装与署名 |
 | [LICENSE](LICENSE) / [NOTICE.md](NOTICE.md) | MIT 许可证 / 版权、商标与第三方声明 |
 
