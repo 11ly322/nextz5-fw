@@ -1,6 +1,8 @@
 # firmware images and derived dumps must never be committed
 *.bin
 *.BIN
+# CA73 SAPP rescue program: our own binary, not a firmware image
+!tools/sapp/SAPP.BIN
 *.dec
 *.MOV
 *.mov

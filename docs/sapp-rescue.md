@@ -10,13 +10,13 @@
 
 | 文件 | 大小 | SHA-256 | 说明 |
 | --- | --- | --- | --- |
-| `SAPP.BIN` | 15,384 B | `e5ae4873f19ec9b0f9cbccbc8479b3fb78cf3e2a3603057eb289b79d58d6f7a3` | CA73 救援程序；屏幕标题 `Z5 MAIN RESCUE` |
+| `SAPP.BIN` | 15,384 B | `e5ae4873f19ec9b0f9cbccbc8479b3fb78cf3e2a3603057eb289b79d58d6f7a3` | CA73 救援程序；本仓库 `tools/sapp/SAPP.BIN`；屏幕标题 `Z5 MAIN RESCUE` |
 | `Z5MAIN.BIN` | 34,603,578 B | `1d9742a951ea8a8ebe695fa9bb1f29a3be73e16dfe4a8372d997e903bbc58e98` | 官方 1.50 的 MAIN 模块（含自身 2 B CRC） |
 
-**这两个文件都不在本仓库里。**
+**`SAPP.BIN` 在本仓库（`tools/sapp/SAPP.BIN`）；`Z5MAIN.BIN` 不在。**
 
 - `Z5MAIN.BIN` 是尼康官方固件，不能随仓库分发。请从你自己合法取得的官方 `Z_5_0150.bin` 中取出 MAIN；大小和 SHA-256 必须与上表一致。
-- `SAPP.BIN` 是预先构建的救援程序，不在本仓库；请使用你手上已验证的 CA73 版本，并核对哈希。
+- `SAPP.BIN` 是预先构建的救援程序；仓库内路径 `tools/sapp/SAPP.BIN`。使用前核对哈希，不要用来源不明的副本。
 
 不要把 `Z5MAIN.BIN` 改名成 `EG1650??.BIN` 走普通更新路径；SAPP 直接读卡根 `A:\Z5MAIN.BIN`。
 

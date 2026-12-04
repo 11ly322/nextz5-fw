@@ -94,6 +94,7 @@ python tools/mkmodule.py --payload eg1650_015001.bi --ver 1.52.0 \
 | [tools/decrypt.py](tools/decrypt.py) | 容器 → 解密镜像（`.dec`） |
 | [tools/verify.py](tools/verify.py) | 只读校验：目录、模块 CRC、尾部 CRC |
 | [tools/mkmodule.py](tools/mkmodule.py) | payload → 可刷写模块（改版本、打补丁、追加 CRC） |
+| [tools/sapp/SAPP.BIN](tools/sapp/SAPP.BIN) | CA73 SAPP 黑屏救援程序（15,384 B；用法见 `docs/sapp-rescue.md`） |
 | [masks/z5_xor_tables.json](masks/z5_xor_tables.json) | 从固件恢复的 XOR 掩码表（T1/T2/T3，各 256 B） |
 | [docs/format.md](docs/format.md) | 容器与模块格式、CRC 约定、字段表 |
 | [docs/digest.md](docs/digest.md) | 头部摘要链、EXPEED 6 KDF、加载基址 |
