@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>NextZ5 — Nikon Z 5 固件容器工具链</title>
+<meta name="description" content="面向 Nikon Z 5（EXPEED 6 平台）固件容器 Z_5_0150.bin 的开源研究工具，做解密、解析、重打包与校验。">
+<style>
+  :root {
+    --bg: #1a1a1a;
+    --bg-soft: #1f1f1f;
+    --bg-code: #141414;
+    --text: #d0d0d0;
+    --heading: #f2f2f2;
+    --muted: #8f8f8f;
+    --dim: #767676;
+    --line: #2f2f2f;
+    --line-soft: #2a2a2a;
+    --accent: #c96a4a;
+    --max: 1100px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-padding-top: 74px;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  a {
+    color: var(--text);
+    text-decoration: none;
+    border-bottom: 1px solid #3c3c3c;
+  }
+
+  a:hover {
+    color: var(--heading);
+    border-bottom-color: #6a6a6a;
+  }
+
+  code,
+  pre {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+
+  code {
+    padding: 1px 5px;
+    border: 1px solid #333;
+    border-radius: 2px;
+    background: #222;
+    color: #e4e4e4;
+    font-size: 0.9em;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--heading);
+    font-weight: 600;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(40px, 6vw, 54px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .container {
+    width: min(100% - 48px, var(--max));
+    margin-inline: auto;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 20;
+    padding: 8px 12px;
+    background: var(--heading);
+    color: #1a1a1a;
+    border: 0;
+    border-radius: 2px;
+    transform: translateY(-150%);
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+    color: #1a1a1a;
+  }
+
+  /* Fixed navigation */
+  .site-head {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 10;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .head-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: 58px;
+  }
+
+  .brand {
+    flex: none;
+    color: var(--heading);
+    font-size: 16px;
+    font-weight: 650;
+    letter-spacing: 0.01em;
+    border: 0;
+  }
+
+  .brand:hover {
+    color: var(--heading);
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+
+  .site-nav a {
+    color: #a7a7a7;
+    font-size: 13px;
+    line-height: 1;
+    border: 0;
+  }
+
+  .site-nav a:hover {
+    color: var(--heading);
+  }
+
+  main {
+    padding-top: 58px;
+  }
+
+  /* Section 1 */
+  .hero {
+    padding: 58px 0 64px;
+  }
+
+  .kicker {
+    margin-bottom: 14px;
+    color: var(--muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .subtitle {
+    margin-top: 14px;
+    color: #d8d8d8;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  .nowrap {
+    white-space: nowrap;
+  }
+
+  .lede {
+    max-width: 780px;
+    margin-top: 12px;
+    color: #b7b7b7;
+  }
+
+  .scope {
+    max-width: 780px;
+    margin-top: 26px;
+    padding-left: 16px;
+    border-left: 2px solid #3b3b3b;
+    color: #a9a9a9;
+    font-size: 13.5px;
+    line-height: 1.8;
+  }
+
+  .scope p + p {
+    margin-top: 3px;
+  }
+
+  .scope strong {
+    color: #d5d5d5;
+    font-weight: 600;
+  }
+
+  .repo {
+    margin-top: 18px;
+    color: var(--dim);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11.5px;
+  }
+
+  .repo a {
+    color: #a9a9a9;
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .card {
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--bg-soft);
+  }
+
+  .card h3 {
+    margin: 0 0 14px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .card-note {
+    margin-left: 6px;
+    color: var(--muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 9.5px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+
+  .tool-list,
+  .plain-list,
+  .credits {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tool-list li {
+    padding: 10px 0;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .tool-list li:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .tool-list code {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    margin-bottom: 4px;
+  }
+
+  .tool-list span {
+    display: block;
+    color: #a9a9a9;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .plain-list {
+    padding-left: 17px;
+    list-style: disc;
+  }
+
+  .plain-list li {
+    margin: 7px 0;
+    color: #b9b9b9;
+    font-size: 13.5px;
+    line-height: 1.7;
+  }
+
+  .plain-list li::marker {
+    color: #6f6f6f;
+  }
+
+  .plain-list strong {
+    color: #d8d8d8;
+    font-weight: 600;
+  }
+
+  .meta-list {
+    margin: 0;
+  }
+
+  .meta-list > div {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 10px;
+    padding: 7px 0;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .meta-list > div:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .meta-list dt {
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.65;
+  }
+
+  .meta-list dd {
+    margin: 0;
+    color: #c9c9c9;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  /* Sections 2–4 */
+  .section {
+    padding: 56px 0 64px;
+    border-top: 1px solid #262626;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 28px;
+  }
+
+  .section-head p {
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+
+  /* Tutorial steps */
+  .steps {
+    border-top: 1px solid var(--line);
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr);
+    gap: 24px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .step-label {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-top: 2px;
+  }
+
+  .step-no {
+    color: var(--accent);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+  }
+
+  .step-title {
+    color: #d8d8d8;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  .step-content {
+    min-width: 0;
+  }
+
+  .step-content > :first-child {
+    margin-top: 0;
+  }
+
+  .step-content p + p {
+    margin-top: 8px;
+  }
+
+  .step-hint {
+    margin: 0;
+    color: #9a9a9a;
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+
+  .step-hint + pre {
+    margin-top: 10px;
+  }
+
+  .step-content .plain-list {
+    margin-top: 2px;
+  }
+
+  pre {
+    margin: 14px 0 0;
+    padding: 14px 16px;
+    overflow-x: auto;
+    background: var(--bg-code);
+    border: 1px solid #2b2b2b;
+    border-left: 2px solid #414141;
+    border-radius: 2px;
+    color: #e4e4e4;
+    font-size: 13px;
+    line-height: 1.7;
+    white-space: pre;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #4a4a4a #141414;
+  }
+
+  pre::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  pre::-webkit-scrollbar-track {
+    background: #141414;
+  }
+
+  pre::-webkit-scrollbar-thumb {
+    background: #4a4a4a;
+  }
+
+  pre code {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: inherit;
+  }
+
+  .cmd {
+    color: var(--accent);
+  }
+
+  .install-list {
+    margin: 8px 0 0;
+    padding-left: 20px;
+    color: #b9b9b9;
+    font-size: 13.5px;
+    line-height: 1.75;
+  }
+
+  .install-list li {
+    margin: 7px 0;
+  }
+
+  .install-list li::marker {
+    color: #777;
+  }
+
+  .install-list code {
+    white-space: normal;
+  }
+
+  .release-note {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+
+  .notes {
+    margin-top: 24px;
+    padding: 18px 20px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: #1d1d1d;
+  }
+
+  .notes-title {
+    margin-bottom: 8px;
+    color: #d8d8d8;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .notes ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+
+  .notes li {
+    margin: 5px 0;
+    color: #a9a9a9;
+    font-size: 12.5px;
+    line-height: 1.7;
+  }
+
+  .notes code {
+    font-size: 0.92em;
+  }
+
+  /* Section 3 */
+  .legal {
+    max-width: 800px;
+  }
+
+  .legal h3 {
+    margin: 30px 0 8px;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+
+  .legal h3:first-child {
+    margin-top: 0;
+  }
+
+  .legal h3 span {
+    margin-right: 8px;
+    color: #9a9a9a;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 400;
+  }
+
+  .legal p {
+    margin: 8px 0;
+    color: #c0c0c0;
+  }
+
+  .legal strong {
+    color: #d8d8d8;
+    font-weight: 600;
+  }
+
+  /* Section 4 */
+  .credits {
+    border-top: 1px solid var(--line);
+  }
+
+  .credits li {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .credits-main {
+    min-width: 0;
+  }
+
+  .credits-main strong {
+    display: block;
+    color: #d8d8d8;
+    font-size: 14px;
+    font-weight: 550;
+    line-height: 1.55;
+  }
+
+  .credits-main span {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+
+  .license {
+    flex: none;
+    padding: 2px 6px;
+    border: 1px solid #3a3a3a;
+    border-radius: 2px;
+    color: var(--muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10px;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+
+  .credits-note {
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+
+  /* Footer */
+  .site-foot {
+    padding: 22px 0 28px;
+    border-top: 1px solid var(--line);
+  }
+
+  .site-foot p {
+    color: #7f7f7f;
+    font-size: 11.5px;
+    line-height: 1.7;
+    letter-spacing: 0.01em;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .card-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .section-head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .step {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding: 22px 0;
+    }
+
+    .step-label {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 10px;
+      padding-top: 0;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .container {
+      width: min(100% - 32px, var(--max));
+    }
+
+    .hero {
+      padding-top: 40px;
+    }
+
+    .subtitle {
+      font-size: 15.5px;
+    }
+
+    .site-nav {
+      gap: 14px;
+    }
+
+    .site-nav a {
+      font-size: 12px;
+    }
+
+    .meta-list > div {
+      grid-template-columns: 86px minmax(0, 1fr);
+    }
+
+    .credits li {
+      gap: 12px;
+    }
+
+    pre {
+      padding: 13px 14px;
+      font-size: 12.5px;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .head-inner {
+      gap: 14px;
+    }
+
+    .brand {
+      font-size: 15px;
+    }
+
+    .site-nav {
+      gap: 11px;
+    }
+
+    .site-nav a {
+      font-size: 11.5px;
+    }
+  }
+
+  @media print {
+    .site-head {
+      position: static;
+    }
+
+    main {
+      padding-top: 0;
+    }
+
+    .skip-link {
+      display: none;
+    }
+
+    body {
+      background: #fff;
+      color: #111;
+    }
+
+    h1,
+    h2,
+    h3 {
+      color: #111;
+    }
+
+    a {
+      color: #111;
+    }
+
+    .card,
+    .notes,
+    pre {
+      background: #f5f5f5;
+    }
+  }
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#features">跳到主要内容</a>
+
+  <header class="site-head">
+    <div class="container head-inner">
+      <a class="brand" href="#features">NextZ5</a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#features">功能</a>
+        <a href="#guide">教程</a>
+        <a href="#disclaimer">免责声明</a>
+        <a href="#credits">鸣谢</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. 项目一句话 + 功能速览 -->
+    <section class="hero" id="features">
+      <div class="container">
+        <p class="kicker">Nikon Z 5 / EXPEED 6 · 开源研究工具</p>
+        <h1>NextZ5</h1>
+        <p class="subtitle">Nikon Z 5 固件容器工具链 · <span class="nowrap">解密 / 解析 / 重打包 / 校验</span></p>
+        <p class="lede">
+          面向 Nikon Z 5（EXPEED 6 平台）固件容器 <code>Z_5_0150.bin</code> 的开源研究工具。
+        </p>
+
+        <div class="scope">
+          <p><strong>不做</strong>：破解版权、绕过硬件保险、提供官方固件下载镜像。</p>
+          <p><strong>需要</strong>：你从尼康官网下载的官方固件；一台你自己拥有的相机。</p>
+          <p>目的：互操作性研究与固件格式记录。修改固件有风险，请只在自有设备上使用。</p>
+        </div>
+
+        <p class="repo">
+          <a href="https://github.com/11ly322/nextz5-fw" target="_blank" rel="noopener">github.com/11ly322/nextz5-fw</a>
+        </p>
+
+        <div class="card-grid">
+          <article class="card">
+            <h3>工具链</h3>
+            <ul class="tool-list">
+              <li>
+                <code>decrypt.py</code>
+                <span>官方 .bin → 头部 + 明文 body（.dec）</span>
+              </li>
+              <li>
+                <code>verify.py</code>
+                <span>目录、模块 CRC、包 CRC、尾部 14 字节零</span>
+              </li>
+              <li>
+                <code>mkmodule.py</code>
+                <span>.bi 载荷 → 可刷写 EG1650??.BIN（改版本、打补丁、补 CRC）</span>
+              </li>
+              <li>
+                <code>z5fw.py</code>
+                <span>CRC16、XOR 掩码、解析、校验、加解密、重打包</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>扩展功能（<span class="card-note">v1.2 集成包</span>）</h3>
+            <ul class="plain-list">
+              <li>固件 <strong>1.96</strong> + 卡上模块 <code>Z5APP.BIN</code></li>
+              <li>
+                <strong>1.8 起 21 项功能</strong>：自定义快门声音、中英文菜单、直方图与水平仪同框、
+                取景网格、斑马纹、电量百分比、B 门定时、机内 3D LUT（实验）等。
+              </li>
+              <li>删除 <code>Z5APP.BIN</code> 即回到原厂行为（钩子仍在但不生效）。</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>兼容与版本</h3>
+            <dl class="meta-list">
+              <div><dt>目标机型</dt><dd>Nikon Z 5</dd></div>
+              <div><dt>固件基础</dt><dd>C 1.50（<code>Z_5_0150.bin</code>）</dd></div>
+              <div><dt>集成固件版本</dt><dd>1.96（完整包）/ 1.97（对照件）</dd></div>
+              <div><dt>项目版本</dt><dd>v1.2.0（Release 标签）</dd></div>
+              <div><dt>已验证机型</dt><dd>Z 5（真机）；掩码表对 E6 其他机型做过解密验证</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 使用教程 -->
+    <section class="section" id="guide">
+      <div class="container">
+        <div class="section-head">
+          <h2>使用教程</h2>
+          <p>按顺序执行；命令保留原样，可直接复制。</p>
+        </div>
+
+        <div class="steps">
+          <article class="step">
+            <div class="step-label">
+              <span class="step-no">Step 0</span>
+              <span class="step-title">环境</span>
+            </div>
+            <div class="step-content">
+              <ul class="plain-list">
+                <li>Python 3.10+（只用标准库）</li>
+                <li>系统：Windows / Linux / macOS 均可；仓库在 Windows 上开发验证</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="step">
+            <div class="step-label">
+              <span class="step-no">Step 1</span>
+              <span class="step-title">解密</span>
+            </div>
+            <div class="step-content">
+              <pre><code>python <span class="cmd">tools/decrypt.py</span> Z_5_0150.bin -o Z_5_0150.dec</code></pre>
+            </div>
+          </article>
+
+          <article class="step">
+            <div class="step-label">
+              <span class="step-no">Step 2</span>
+              <span class="step-title">校验</span>
+            </div>
+            <div class="step-content">
+              <pre><code>python <span class="cmd">tools/verify.py</span> Z_5_0150.bin</code></pre>
+            </div>
+          </article>
+
+          <article class="step">
+            <div class="step-label">
+              <span class="step-no">Step 3</span>
+              <span class="step-title">构建只改版本号的模块</span>
+            </div>
+            <div class="step-content">
+              <pre><code>python <span class="cmd">tools/mkmodule.py</span> --payload eg1650_015001.bi --ver 1.51.0 -o EG165051.BIN</code></pre>
+            </div>
+          </article>
+
+          <article class="step">
+            <div class="step-label">
+              <span class="step-no">Step 4</span>
+              <span class="step-title">打补丁</span>
+            </div>
+            <div class="step-content">
+              <p class="step-hint">示例：verify 恒返回 0</p>
+              <pre><code>python <span class="cmd">tools/mkmodule.py</span> --payload eg1650_015001.bi --ver 1.52.0 \
+  --patch 1B6E10:00207047 -o EG165052.BIN</code></pre>
+            </div>
+          </article>
+
+          <article class="step">
+            <div class="step-label">
+              <span class="step-no">Step 5</span>
+              <span class="step-title">安装扩展（v1.2）</span>
+            </div>
+            <div class="step-content">
+              <ol class="install-list">
+                <li>
+                  卡根目录只放 <code>EG165096.BIN</code> → 设定菜单 → 固件版本 → 更新到 1.96；
+                  完成后关机取电池片刻。
+                </li>
+                <li>
+                  解压 <code>Z5Extensions-card.zip</code>，把 <code>card/</code> 内容复制到卡根目录：
+                  <code>Z5APP.BIN</code>、<code>SHUTTER\MENU.DAT</code>、<code>SHUTTER\1..5.WAV</code>、
+                  <code>Z5LOG\DIAG01..20.BIN</code>。
+                </li>
+                <li>开机后设定菜单最后一行出现“扩展功能”即生效。</li>
+              </ol>
+              <p class="release-note">完整步骤与故障排查见 Release 中的 <code>INSTALL-zh.md</code>。</p>
+            </div>
+          </article>
+        </div>
+
+        <aside class="notes" aria-label="注意事项">
+          <p class="notes-title">注意事项</p>
+          <ul>
+            <li><code>payload</code> 是模块去掉末尾 2 字节 CRC 的内容。</li>
+            <li><code>--patch</code> 的偏移是<strong>模块内偏移</strong>，不是文件偏移，也不是运行地址。</li>
+            <li>输出文件名必须遵循 <code>EG1650??.BIN</code>（<code>??</code> = 目标次版本两位），否则相机不会触发更新。</li>
+            <li><code>verify.py</code> 纯 Python 逐字节 XOR，36 MB 约需 50–60 秒，属正常耗时。</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. 免责声明 -->
+    <section class="section" id="disclaimer">
+      <div class="container">
+        <div class="section-head">
+          <h2>免责声明</h2>
+        </div>
+
+        <div class="legal">
+          <h3><span>1</span>独立项目与商标</h3>
+          <p>
+            NextZ5 是独立研究项目，与尼康公司（Nikon Corporation）无任何隶属、授权、认可或支持关系。
+            “Nikon”“Z 5”“EXPEED”等名称是其各自权利人的商标，本项目仅在描述兼容性时使用。
+            请勿把本项目误认为官方工具。
+          </p>
+
+          <h3><span>2</span>使用风险</h3>
+          <p>
+            修改固件、刷入自制模块可能导致：设备变砖、数据丢失、保修失效、相机功能异常。
+            刷写过程中的断电、拔卡、电量不足都会放大风险。
+          </p>
+          <p>
+            风险由操作者自行承担；作者与本项目贡献者不对任何直接或间接损失负责。
+          </p>
+          <p>
+            建议：刷写前备份官方固件与卡上文件；保持电量充足；不要在重要拍摄任务前尝试。
+          </p>
+
+          <h3><span>3</span>固件来源与法律边界</h3>
+          <p>
+            本仓库不包含 Nikon 官方固件、解密后的完整镜像、相机内存 dump、厂商私钥或签名密钥。
+            固件版权归尼康所有。
+          </p>
+          <p>
+            请只在合法取得的官方固件上、在自己拥有的设备上使用本工具，并遵守尼康的软件许可条款与当地法律。
+            本仓库不会提供、镜像或链接官方固件的下载；请自行从尼康官网获取。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 鸣谢 -->
+    <section class="section" id="credits">
+      <div class="container">
+        <div class="section-head">
+          <h2>鸣谢</h2>
+        </div>
+
+        <ul class="credits">
+          <li>
+            <div class="credits-main">
+              <strong>Wonder Lantern Z5 Extensions</strong>
+              <span>扩展功能与卡上模块</span>
+            </div>
+            <span class="license">MIT</span>
+          </li>
+          <li>
+            <div class="credits-main">
+              <strong>z5mod</strong>
+              <span>模块加载器 / SDK</span>
+            </div>
+            <span class="license">MIT</span>
+          </li>
+          <li>
+            <div class="credits-main">
+              <strong>Noto Sans / Noto Sans CJK SC</strong>
+              <span>字体</span>
+            </div>
+            <span class="license">OFL 1.1</span>
+          </li>
+          <li>
+            <div class="credits-main">
+              <strong>本仓库自写代码</strong>
+              <span>以 MIT 发布，Copyright (c) 2026 NextZ5 contributors</span>
+            </div>
+            <span class="license">MIT</span>
+          </li>
+        </ul>
+
+        <p class="credits-note">
+          完整声明与署名见
+          <a href="https://github.com/11ly322/nextz5-fw/blob/main/NOTICE.md" target="_blank" rel="noopener">NOTICE.md</a>
+          与
+          <a href="https://github.com/11ly322/nextz5-fw/blob/main/docs/ATTRIBUTION.md" target="_blank" rel="noopener">docs/ATTRIBUTION.md</a>。
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="container">
+      <p>本项目不提供官方固件下载 · 固件版权归尼康所有 · 操作风险自负</p>
+    </div>
+  </footer>
+</body>
+</html>
