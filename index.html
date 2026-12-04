@@ -763,6 +763,8 @@
 
         <p class="repo">
           <a href="https://github.com/11ly322/nextz5-fw" target="_blank" rel="noopener">github.com/11ly322/nextz5-fw</a>
+          · <a href="https://github.com/11ly322/nextz5-fw/releases/tag/v1.8.0" target="_blank" rel="noopener">下载 v1.8.0</a>
+          · <a href="https://github.com/11ly322/nextz5-fw/blob/main/docs/RELEASE-1.8.md" target="_blank" rel="noopener">v1.8 说明</a>
         </p>
 
         <div class="card-grid">
@@ -789,13 +791,14 @@
           </article>
 
           <article class="card">
-            <h3>扩展功能（<span class="card-note">v1.2 集成包</span>）</h3>
+            <h3>扩展功能（<span class="card-note">v1.8 集成包</span>）</h3>
             <ul class="plain-list">
-              <li>固件 <strong>1.96</strong> + 卡上模块 <code>Z5APP.BIN</code></li>
+              <li>固件 <strong>1.99</strong> + 卡上模块 <code>Z5APP.BIN</code>（r38）</li>
               <li>
                 <strong>1.8 起 21 项功能</strong>：自定义快门声音、中英文菜单、直方图与水平仪同框、
-                取景网格、斑马纹、电量百分比、B 门定时、机内 3D LUT（实验）等。
+                取景网格、斑马纹、电量百分比、B 门定时、机内 3D LUT（九预设，<strong>快速/标准可切</strong>）等。
               </li>
+              <li>LUT 快速模式约 5 s/张、标准模式约 12 s/张；SETUP 新增 <code>LUT算法</code> 行。</li>
               <li>删除 <code>Z5APP.BIN</code> 即回到原厂行为（钩子仍在但不生效）。</li>
             </ul>
           </article>
@@ -805,8 +808,8 @@
             <dl class="meta-list">
               <div><dt>目标机型</dt><dd>Nikon Z 5</dd></div>
               <div><dt>固件基础</dt><dd>C 1.50（<code>Z_5_0150.bin</code>）</dd></div>
-              <div><dt>集成固件版本</dt><dd>1.96（完整包）/ 1.97（对照件）</dd></div>
-              <div><dt>项目版本</dt><dd>v1.2.0（Release 标签）</dd></div>
+              <div><dt>集成固件版本</dt><dd>1.99（v1.8 包，固件不变）</dd></div>
+              <div><dt>项目版本</dt><dd>v1.8.0（Release 标签）</dd></div>
               <div><dt>已验证机型</dt><dd>Z 5（真机）；掩码表对 E6 其他机型做过解密验证</dd></div>
             </dl>
           </article>
@@ -881,22 +884,29 @@
           <article class="step">
             <div class="step-label">
               <span class="step-no">Step 5</span>
-              <span class="step-title">安装扩展（v1.2）</span>
+              <span class="step-title">安装扩展（v1.8）</span>
             </div>
             <div class="step-content">
               <ol class="install-list">
                 <li>
-                  卡根目录只放 <code>EG165096.BIN</code> → 设定菜单 → 固件版本 → 更新到 1.96；
-                  完成后关机取电池片刻。
+                  从 <a href="https://github.com/11ly322/nextz5-fw/releases/tag/v1.8.0" target="_blank" rel="noopener">v1.8.0 Release</a>
+                  下载资产；固件仍为 1.99，不需要重刷。
                 </li>
                 <li>
-                  解压 <code>Z5Extensions-card.zip</code>，把 <code>card/</code> 内容复制到卡根目录：
-                  <code>Z5APP.BIN</code>、<code>SHUTTER\MENU.DAT</code>、<code>SHUTTER\1..5.WAV</code>、
-                  <code>Z5LOG\DIAG01..20.BIN</code>。
+                  把 <code>Z5APP.BIN</code> 覆盖到卡根目录；卡上建 <code>A:\LUT\</code>，放入
+                  <code>1.WL3L … 9.WL3L</code>。
                 </li>
-                <li>开机后设定菜单最后一行出现“扩展功能”即生效。</li>
+                <li>
+                  冷启动（关机 → 拔电池片 → 装回）；设定菜单最下面出现
+                  <code>LUT</code> / <code>LUT强度</code> / <code>LUT算法</code> 三行即生效。
+                </li>
               </ol>
-              <p class="release-note">完整步骤与故障排查见 Release 中的 <code>INSTALL-zh.md</code>。</p>
+              <p class="release-note">
+                完整步骤见 Release 中的 <code>INSTALL-zh.md</code>；LUT 格式、菜单与排错见
+                <a href="https://github.com/11ly322/nextz5-fw/blob/main/docs/lut.md" target="_blank" rel="noopener">docs/lut.md</a>，
+                逐项功能见
+                <a href="https://github.com/11ly322/nextz5-fw/blob/main/docs/extensions.md" target="_blank" rel="noopener">docs/extensions.md</a>。
+              </p>
             </div>
           </article>
         </div>
