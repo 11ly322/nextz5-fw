@@ -6,6 +6,7 @@
 
 *.bin    binary
 *.BIN    binary
+*.WL3L   binary
 *.dec    binary
 *.exe    binary
 *.wav    binary
