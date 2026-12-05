@@ -94,7 +94,7 @@ in [docs/RESTORE_STOCK.md](docs/RESTORE_STOCK.md).
 ## Documentation
 
 Start at [docs/README.md](docs/README.md): format, digest/KDF, patches, flashing, restore
-to stock, SAPP rescue, extensions, LUT, soft focus, attribution.
+to stock, SAPP rescue, extensions, LUT, importing custom LUTs, soft focus, attribution.
 
 ## Version and compatibility
 

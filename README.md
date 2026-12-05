@@ -155,7 +155,7 @@ python tools/mkrollback.py --main MAIN.BIN --eg EG165096.BIN -o EG165099.BIN
 
 - 格式与原理：[FORMAT](docs/FORMAT.md) · [DIGEST](docs/DIGEST.md) · [PATCHES](docs/PATCHES.md)
 - 刷机与恢复：**[RESTORE_STOCK](docs/RESTORE_STOCK.md)** · [FLASHING](docs/FLASHING.md) · [SAPP_RESCUE](docs/SAPP_RESCUE.md)
-- 功能说明：[EXTENSIONS](docs/EXTENSIONS.md) · [LUT](docs/LUT.md) · [SOFT_FOCUS](docs/SOFT_FOCUS.md)
+- 功能说明：[EXTENSIONS](docs/EXTENSIONS.md) · [LUT](docs/LUT.md) · [导入自定义 LUT](docs/IMPORT_LUT.md) · [SOFT_FOCUS](docs/SOFT_FOCUS.md)
 - 发布记录：[docs/releases/](docs/releases/) · 署名：[ATTRIBUTION](docs/ATTRIBUTION.md)
 
 ---

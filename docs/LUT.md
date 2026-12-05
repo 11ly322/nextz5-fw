@@ -51,11 +51,12 @@ A:\LUT\1.WL3L ...   9.WL3L（每个 29,500 B）
 | +0x14 | u16 reserved = 0 |
 | +0x16 | size³ × 3 × u16，红通道最快 |
 
-`tools/lut_wl3l.py` 可以生成恒等/换 R/B/反相表、把常见 `.cube` 转成 WL3L，或查看文件信息：
+`tools/lut_wl3l.py` 可以生成恒等/换 R/B/反相表、把常见 `.cube` 转成 WL3L，或查看文件信息
+（导入自定义 LUT 的完整步骤见 **[IMPORT_LUT.md](IMPORT_LUT.md)**）：
 
 ```sh
 python tools/lut_wl3l.py identity --size 17 -o presets/lut/identity.WL3L
-python tools/lut_wl3l.py from-cube --cube look.cube -o look.WL3L
+python tools/lut_wl3l.py from-cube --cube look.cube --size 17 -o look.WL3L   # 机内用 17³
 python tools/lut_wl3l.py info presets/lut/1.WL3L
 ```
 

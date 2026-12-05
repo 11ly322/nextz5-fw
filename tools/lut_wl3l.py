@@ -105,8 +105,55 @@ def invert(size):
     return pack_wl3l(size, payload=u16_table(size, fn))
 
 
-def parse_cube(path):
-    """Parse the subset used by the project: 3D size, domain min/max, title, data."""
+def resample3d(size_src, data, size_dst):
+    """Trilinear resample of a size_src^3 RGB table (red fastest) to size_dst."""
+    if size_dst == size_src:
+        return data
+    ns, nd = size_src, size_dst
+    last = nd - 1
+    scale = (ns - 1) / last if last else 0.0
+
+    def at(r, g, b):
+        return data[(b * ns + g) * ns + r]
+
+    out = []
+    for bi in range(nd):
+        bz = bi * scale
+        b0 = min(int(bz), ns - 1)
+        b1 = min(b0 + 1, ns - 1)
+        fb = bz - b0
+        for gi in range(nd):
+            gy = gi * scale
+            g0 = min(int(gy), ns - 1)
+            g1 = min(g0 + 1, ns - 1)
+            fg = gy - g0
+            for ri in range(nd):
+                rx = ri * scale
+                r0 = min(int(rx), ns - 1)
+                r1 = min(r0 + 1, ns - 1)
+                fr = rx - r0
+                c000, c100 = at(r0, g0, b0), at(r1, g0, b0)
+                c010, c110 = at(r0, g1, b0), at(r1, g1, b0)
+                c001, c101 = at(r0, g0, b1), at(r1, g0, b1)
+                c011, c111 = at(r0, g1, b1), at(r1, g1, b1)
+                vals = []
+                for k in range(3):
+                    c00 = c000[k] * (1 - fr) + c100[k] * fr
+                    c10 = c010[k] * (1 - fr) + c110[k] * fr
+                    c01 = c001[k] * (1 - fr) + c101[k] * fr
+                    c11 = c011[k] * (1 - fr) + c111[k] * fr
+                    c0 = c00 * (1 - fg) + c10 * fg
+                    c1 = c01 * (1 - fg) + c11 * fg
+                    vals.append(c0 * (1 - fb) + c1 * fb)
+                out.append(tuple(vals))
+    return out
+
+
+def parse_cube(path, size_dst=None):
+    """Parse the subset used by the project: 3D size, domain min/max, title, data.
+
+    size_dst resamples to another grid (the camera accepts 17 and below); None keeps the
+    cube's own size."""
     size = None
     dmin = None
     dmax = None
@@ -159,6 +206,11 @@ def parse_cube(path):
         if not a < b:
             raise ValueError('empty domain after quantization')
 
+    if size_dst is not None:
+        if not 2 <= size_dst <= MAX_SIZE:
+            raise ValueError(f'target size {size_dst} out of range 2..{MAX_SIZE}')
+        data = resample3d(size, data, size_dst)
+        size = size_dst
     payload = bytearray()
     for r, g, b in data:
         payload += struct.pack('<HHH', round(r * 65535), round(g * 65535), round(b * 65535))
@@ -183,6 +235,8 @@ def main(argv=None):
 
     p = sub.add_parser('from-cube')
     p.add_argument('--cube', required=True)
+    p.add_argument('--size', type=int, default=None,
+                   help='resample to this cube size (camera: 17, or 9/5/3/2)')
     p.add_argument('-o', '--out', required=True)
 
     p = sub.add_parser('info')
@@ -193,7 +247,7 @@ def main(argv=None):
         cmd_info(args)
         return 0
     if args.cmd == 'from-cube':
-        blob = parse_cube(args.cube)
+        blob = parse_cube(args.cube, args.size)
     elif args.cmd == 'identity':
         blob = identity(args.size)
     elif args.cmd == 'swap-rb':

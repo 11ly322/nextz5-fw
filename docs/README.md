@@ -25,6 +25,7 @@
 | 文档 | 内容 |
 | --- | --- |
 | [EXTENSIONS.md](EXTENSIONS.md) | Z5 Extensions 全功能集成、菜单路径、已知问题与署名 |
+| [IMPORT_LUT.md](IMPORT_LUT.md) | **导入自定义 LUT**：`.cube` 转 WL3L、重采样到 17³、放卡与菜单选择、排错 |
 | [LUT.md](LUT.md) | 机内 3D LUT：WL3L 格式、菜单、九预设、实现与排错 |
 | [SOFT_FOCUS.md](SOFT_FOCUS.md) | 机内柔光：白柔/黑柔算法、菜单、配置、性能与已知问题 |
 | [ATTRIBUTION.md](ATTRIBUTION.md) | 第三方代码、字体与数据的署名 |
