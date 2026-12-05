@@ -11,6 +11,10 @@ NextZ5 是一套面向 **Nikon Z 5（EXPEED 6 平台）** 固件容器（`Z_5_01
 
 > 目的：互操作性研究与固件格式记录。修改固件有风险，请只在自有设备上使用。
 
+> **刷回原厂：只刷新版安装器生成的「刷回原厂用这个（只含原厂MAIN）」里的 `EG165050.BIN`，
+> 不要用尼康官网整包 `Z_5_0150.bin`。** 整包会重写副处理器等子模块（在更新进度条第 1 格内），
+> 此时取电池会让相机彻底无法开机。原因与完整守则见 [docs/restore-stock.md](docs/restore-stock.md)。
+
 ---
 
 ## 1. 功能总览
@@ -103,6 +107,7 @@ python tools/mkmodule.py --payload eg1650_015001.bi --ver 1.52.0 \
 | [docs/digest.md](docs/digest.md) | 头部摘要链、EXPEED 6 KDF、加载基址 |
 | [docs/patches.md](docs/patches.md) | 常用补丁位：verify、900 s、24 h、码率表、空洞 |
 | [docs/flashing.md](docs/flashing.md) | 裸模块刷写流程、失败判读与恢复 |
+| [docs/restore-stock.md](docs/restore-stock.md) | **刷回原厂须知**：为什么只能刷只含 MAIN 的 `EG165050.BIN`、刷机前后红线、镜头兼容性 |
 | [docs/sapp-rescue.md](docs/sapp-rescue.md) | SAPP（CA73）黑屏救援文档：MAIN 恢复、卡准备、错误判读（救援程序不随仓库发布） |
 | [docs/extensions.md](docs/extensions.md) | Z5 Extensions 全功能集成、安装与署名 |
 | [docs/lut.md](docs/lut.md) | 机内 3D LUT（实验）：WL3L 格式、菜单、九预设、实现与排错 |
