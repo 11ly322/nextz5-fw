@@ -2,7 +2,7 @@
 
 > **恢复原厂不要用尼康官网整包 `Z_5_0150.bin`。** 只用安装器生成的
 > 「刷回原厂用这个（只含原厂MAIN）」里的 `EG165050.BIN`，原因与完整守则见
-> [刷回原厂须知](restore-stock.md)。
+> [刷回原厂须知](RESTORE_STOCK.md)。
 
 相机原生支持从 SD 卡安装**单个模块**（`EG1650??.BIN` 等），这条路径**不校验外层容器摘要**，
 只校验模块 CRC。它是本项目验证过的唯一修改固件路径（Z 5：1.50 → 1.51 → 1.52）。
@@ -97,8 +97,8 @@ PowerShell 7 用 `Get-FileHash` 同样可用；Linux/macOS 用 `sha256sum`。
 | 状态 | 表现 | 处理 |
 | --- | --- | --- |
 | A 正常 | 能进拍摄界面、能拍照 | 失败发生在“接受更新包”阶段，旧固件仍在，无需恢复 |
-| B 卡在更新画面 | 反复提示更新 | 卡格式化为 FAT32，只放安装器生成的 `EG165050.BIN`（见 [刷回原厂须知](restore-stock.md)） |
-| C 完全无反应 | 黑屏、镜头不动 | 换满电电池；长按电源 15 s 放电；插只含官方件的卡开机等 30 s；若仍黑屏且三键能进 SAPP，见 [SAPP 救援](sapp-rescue.md) |
+| B 卡在更新画面 | 反复提示更新 | 卡格式化为 FAT32，只放安装器生成的 `EG165050.BIN`（见 [刷回原厂须知](RESTORE_STOCK.md)） |
+| C 完全无反应 | 黑屏、镜头不动 | 换满电电池；长按电源 15 s 放电；插只含官方件的卡开机等 30 s；若仍黑屏且三键能进 SAPP，见 [SAPP 救援](SAPP_RESCUE.md) |
 
 ### 6.2 恢复官方固件（只写 MAIN）
 
@@ -112,7 +112,7 @@ PowerShell 7 用 `Get-FileHash` 同样可用；Linux/macOS 用 `sha256sum`。
 **不要用尼康官网整包 `Z_5_0150.bin` / `Z_5_0140.bin` 做恢复**：整包会连副处理器（EX）、
 机身防抖、触摸屏等子模块一起重写，这些都排在更新**进度条第 1 格**里，可能停留很久；
 此时取电池会让相机彻底无法开机（已有用户在第 1 格约 20 分钟后取电池，相机报废）。
-详见 [刷回原厂须知](restore-stock.md)。
+详见 [刷回原厂须知](RESTORE_STOCK.md)。
 
 **不要反复重试同一个失败文件**：每次失败都可能重写一部分 flash。
 
@@ -144,7 +144,7 @@ PowerShell 7 用 `Get-FileHash` 同样可用；Linux/macOS 用 `sha256sum`。
 
 如果相机黑屏、无菜单、USB 不识别，插官方恢复卡也没有更新提示，但按住 **OK + 放大 + 菜单** 装电池能出现 `Z5 MAIN RESCUE` 画面，可以用 SAPP 从卡上的 `Z5MAIN.BIN`（官方 1.50 MAIN）写回 MAIN。
 
-- 需要的 `SAPP.BIN` / `Z5MAIN.BIN`、卡准备、写入过程、错误判读和恢复后清理，见 [SAPP 救援](sapp-rescue.md)。
+- 需要的 `SAPP.BIN` / `Z5MAIN.BIN`、卡准备、写入过程、错误判读和恢复后清理，见 [SAPP 救援](SAPP_RESCUE.md)。
 - 不要在 SAPP 显示 `DO NOT POWER OFF` 时拔电池或卡。
 - SAPP 不是安全网：三键进不去时，软件恢复就结束了；只能走维修/硬件 NOR 恢复。
 
@@ -168,4 +168,4 @@ v1.2 的安装分两步：
 2. 把 `Z5APP.BIN` 与 `SHUTTER/`、`Z5LOG/` 拷到卡根目录——扩展功能生效。
 
 没有 `Z5APP.BIN` 时相机按原厂逻辑运行；删掉它即可临时停用扩展。
-详见 [extensions.md](extensions.md)。
+详见 [EXTENSIONS.md](EXTENSIONS.md)。

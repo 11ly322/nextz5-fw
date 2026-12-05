@@ -1,0 +1,36 @@
+# 文档索引
+
+按用途分四组：格式与原理 / 刷机与恢复 / 功能说明 / 发布记录。
+
+## 格式与原理
+
+| 文档 | 内容 |
+| --- | --- |
+| [FORMAT.md](FORMAT.md) | 容器与模块格式、CRC 约定、字段表 |
+| [DIGEST.md](DIGEST.md) | 头部摘要链、EXPEED 6 KDF、加载基址 |
+| [PATCHES.md](PATCHES.md) | 常用补丁位：verify、900 s、24 h、码率表、代码空洞 |
+
+## 刷机与恢复
+
+先读 [RESTORE_STOCK.md](RESTORE_STOCK.md) 再动相机。
+
+| 文档 | 内容 |
+| --- | --- |
+| [RESTORE_STOCK.md](RESTORE_STOCK.md) | **刷回原厂须知**：只刷只含 MAIN 的 `EG165050.BIN`，不要用官网整包；刷机红线与镜头兼容性 |
+| [FLASHING.md](FLASHING.md) | 裸模块刷写流程：文件命名、放置位置、版本比较语义、失败判读 |
+| [SAPP_RESCUE.md](SAPP_RESCUE.md) | SAPP（CA73）黑屏救援：MAIN 恢复、卡准备、错误判读（救援程序不随仓库发布） |
+
+## 功能说明
+
+| 文档 | 内容 |
+| --- | --- |
+| [EXTENSIONS.md](EXTENSIONS.md) | Z5 Extensions 全功能集成、菜单路径、已知问题与署名 |
+| [LUT.md](LUT.md) | 机内 3D LUT：WL3L 格式、菜单、九预设、实现与排错 |
+| [SOFT_FOCUS.md](SOFT_FOCUS.md) | 机内柔光：白柔/黑柔算法、菜单、配置、性能与已知问题 |
+| [ATTRIBUTION.md](ATTRIBUTION.md) | 第三方代码、字体与数据的署名 |
+
+## 发布记录
+
+| 文档 | 内容 |
+| --- | --- |
+| [releases/README.md](releases/README.md) | 版本一览与各版本说明入口 |

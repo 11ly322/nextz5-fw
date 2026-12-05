@@ -77,5 +77,5 @@ VUI 及 `z5mod` SDK 参考并复用了
 [WonderLantern/z5-qemu](https://github.com/WonderLantern/z5-qemu)。
 
 我们的改动是增量的；上游代码按其 MIT/GPL 许可使用，详见
-[docs/ATTRIBUTION.md](ATTRIBUTION.md) 与 [NOTICE.md](../NOTICE.md)。
+[docs/ATTRIBUTION.md](../ATTRIBUTION.md) 与 [NOTICE.md](../../NOTICE.md)。
 本项目与尼康、WonderLantern 无隶属关系。

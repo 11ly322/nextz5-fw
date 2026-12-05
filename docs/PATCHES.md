@@ -180,7 +180,7 @@ python -c "import binascii;d=open('EG165051.BIN','rb').read();print(hex(binascii
 
 ## 8. 与扩展功能的关系
 
-`docs/extensions.md` 中的 20 项功能位于**上游 B47 的 105 处钩子 + 6 段追加代码**，
+`docs/EXTENSIONS.md` 中的 20 项功能位于**上游 B47 的 105 处钩子 + 6 段追加代码**，
 与本文件的补丁位互不重叠（已逐字节核对）。合并顺序：
 
 ```

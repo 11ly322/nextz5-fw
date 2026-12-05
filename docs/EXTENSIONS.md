@@ -59,7 +59,7 @@ Z 5 是裸机 RTOS（ARMv7-A / Thumb-2），没有 Android 或 Windows 运行时
 | 18 | 双卡/慢卡开机加载 | 自动 | 开机加载重试 100 ms × 40，双卡与慢卡更可靠（B47） |
 | 19 | USB 直连（实验） | PTP 厂商命令 0x9FF0–0x9FF7 | USB 连电脑可读写卡上 `Z5APP.BIN` 等文件；本发布不附电脑端工具 |
 | 20 | 连拍提速（测试） | 扩展功能 → 连拍提速 | 机械约 233→195 ms/张；**仅 AF-S**；每次开机默认关；静音模式未提速 |
-| 21 | 机内 3D LUT（实验，1.7 起） | 设定菜单最下面两行 `LUT` / `LUT强度` | 对拍出的 JPEG（S1+S3/S4/S5）套 3D LUT；卡上 `A:\LUT\LUT.CFG` + `1..9.WL3L`；只处理 JPEG 单张，约 10 s/张，实时取景不受影响；关闭时不增加耗时；详见 [lut.md](lut.md) |
+| 21 | 机内 3D LUT（实验，1.7 起） | 设定菜单最下面两行 `LUT` / `LUT强度` | 对拍出的 JPEG（S1+S3/S4/S5）套 3D LUT；卡上 `A:\LUT\LUT.CFG` + `1..9.WL3L`；只处理 JPEG 单张，约 10 s/张，实时取景不受影响；关闭时不增加耗时；详见 [LUT.md](LUT.md) |
 
 ---
 
@@ -170,7 +170,7 @@ A:\Z5LOG\DIAG01.BIN … DIAG20.BIN
 | 快门声音不响 | WAV 格式不符或文件缺失 | 按 §5.2 重新转换；确认 `1.WAV` 存在 |
 | 死机/黑屏 | 卡上模块或钩子异常 | 取电池 → 拔卡（或删 `Z5APP.BIN`）→ 开机 |
 | 想临时停用 | — | 删除卡上 `Z5APP.BIN`，回到原厂行为 |
-| 想彻底恢复 | — | 刷官方 `Z_5_0150.bin`；黑屏且三键能进 SAPP 时见 [SAPP 救援](sapp-rescue.md) |
+| 想彻底恢复 | — | 刷官方 `Z_5_0150.bin`；黑屏且三键能进 SAPP 时见 [SAPP 救援](SAPP_RESCUE.md) |
 
 ---
 
@@ -235,4 +235,4 @@ A:\Z5LOG\DIAG01.BIN … DIAG20.BIN
 
 1.3 的 B50 源码、d8 网格扩页、custom_disp/native_level、VUI 与 z5-qemu 参考，
 完整来源与许可见 [ATTRIBUTION.md](ATTRIBUTION.md)；发布说明见
-[RELEASE-1.3.md](RELEASE-1.3.md)。
+[RELEASE-1.3.md](releases/RELEASE-1.3.md)。

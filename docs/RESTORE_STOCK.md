@@ -48,7 +48,7 @@
 
 1. 版本页应显示 **C 1.50**；
 2. 确认能拍照、回放、进菜单；
-3. 卡根删掉 `Z5APP.BIN` 即回到原厂行为；要重新装扩展，见 [extensions.md](extensions.md)。
+3. 卡根删掉 `Z5APP.BIN` 即回到原厂行为；要重新装扩展，见 [EXTENSIONS.md](EXTENSIONS.md)。
 
 ## 6. 出问题怎么办
 
@@ -56,7 +56,7 @@
 | --- | --- |
 | 更新页报「文件损坏 / 无效」 | 文件不对或 CRC 错；换回安装器生成的原件，**不要反复重试** |
 | 更新失败但相机还能进界面 | 旧固件仍在；按上面的正确文件再试一次 |
-| 黑屏、无菜单、USB 不识别 | 先试 [SAPP 救援](sapp-rescue.md)；三键进不去就要送修 |
+| 黑屏、无菜单、USB 不识别 | 先试 [SAPP 救援](SAPP_RESCUE.md)；三键进不去就要送修 |
 | 绝对不要做 | **用官网整包去“修复”**；在进度中拔电池 |
 
 ## 7. 镜头兼容性
@@ -68,7 +68,7 @@
 
 ## 8. 相关文档
 
-- [裸模块刷写流程](flashing.md)
-- [SAPP 救援](sapp-rescue.md)
-- [扩展安装与署名](extensions.md)
-- [已知限制：录制 29:59](RECORDING-LIMIT.md)
+- [裸模块刷写流程](FLASHING.md)
+- [SAPP 救援](SAPP_RESCUE.md)
+- [扩展安装与署名](EXTENSIONS.md)
+- [已知限制：录制 29:59](RECORDING_LIMIT.md)
