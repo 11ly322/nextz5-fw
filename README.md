@@ -94,7 +94,6 @@ python tools/mkmodule.py --payload eg1650_015001.bi --ver 1.52.0 \
 | [tools/decrypt.py](tools/decrypt.py) | 容器 → 解密镜像（`.dec`） |
 | [tools/verify.py](tools/verify.py) | 只读校验：目录、模块 CRC、尾部 CRC |
 | [tools/mkmodule.py](tools/mkmodule.py) | payload → 可刷写模块（改版本、打补丁、追加 CRC） |
-| [tools/sapp/SAPP.BIN](tools/sapp/SAPP.BIN) | CA73 SAPP 黑屏救援程序（15,384 B；用法见 `docs/sapp-rescue.md`） |
 | [tools/lut_wl3l.py](tools/lut_wl3l.py) | WL3L 3D LUT 容器：identity / from-cube / info |
 | [tools/lut_presets.py](tools/lut_presets.py) | 九个机内 LUT 预设的生成器（17³ WL3L） |
 | [masks/z5_xor_tables.json](masks/z5_xor_tables.json) | 从固件恢复的 XOR 掩码表（T1/T2/T3，各 256 B） |
@@ -103,7 +102,7 @@ python tools/mkmodule.py --payload eg1650_015001.bi --ver 1.52.0 \
 | [docs/digest.md](docs/digest.md) | 头部摘要链、EXPEED 6 KDF、加载基址 |
 | [docs/patches.md](docs/patches.md) | 常用补丁位：verify、900 s、24 h、码率表、空洞 |
 | [docs/flashing.md](docs/flashing.md) | 裸模块刷写流程、失败判读与恢复 |
-| [docs/sapp-rescue.md](docs/sapp-rescue.md) | SAPP（CA73）黑屏救援：MAIN 恢复、卡准备、错误判读 |
+| [docs/sapp-rescue.md](docs/sapp-rescue.md) | SAPP（CA73）黑屏救援文档：MAIN 恢复、卡准备、错误判读（救援程序不随仓库发布） |
 | [docs/extensions.md](docs/extensions.md) | Z5 Extensions 全功能集成、安装与署名 |
 | [docs/lut.md](docs/lut.md) | 机内 3D LUT（实验）：WL3L 格式、菜单、九预设、实现与排错 |
 | [LICENSE](LICENSE) / [NOTICE.md](NOTICE.md) | MIT 许可证 / 版权、商标与第三方声明 |
