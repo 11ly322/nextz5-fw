@@ -13,11 +13,30 @@ accepts, and ships the **Z5 Extensions** integration package on top of that.
 > Interoperability research and firmware-format documentation only. Modifying firmware is
 > risky; use your own hardware.
 
-> **Restoring stock: use only the `EG165050.BIN` that the installer writes into the
-> “刷回原厂用这个（只含原厂MAIN）” folder. Never use Nikon's full package `Z_5_0150.bin`.**
-> The full package also rewrites sub-processors (EX), stabilisation and the touch controller
-> inside progress block 1; pulling the battery there can brick the camera beyond software
-> recovery. Details: [docs/RESTORE_STOCK.md](docs/RESTORE_STOCK.md).
+**Restoring stock — read this first (updated 2026-12-05)**
+
+Use the `EG165050.BIN` from the installer's “刷回原厂用这个（只含原厂MAIN）” folder.
+**Never use Nikon's full package `Z_5_0150.bin`.**
+
+- **Why**: this project only touches MAIN, and the bare MAIN file rewrites MAIN alone — the EX
+  sub-processor and everything else stay untouched. Verified on hardware in both directions:
+  back to stock, then back to the extension firmware.
+- **The full package**: besides MAIN it rewrites the EX sub-processor, the VR stabilisation unit
+  and the touch controller. All of that happens inside progress block 1 and can take a very long
+  time; pulling the battery there can leave the camera unable to boot, with no software recovery
+  — only disassembly or Nikon service.
+- **Already happened**: one user restored with the full package, waited about 20 minutes in
+  block 1, pulled the battery, and the camera was dead.
+- **Before flashing**: battery full; third-party lens off, Nikon lens or body cap on; one
+  firmware file on the card.
+- **While flashing**: do not power off, do not remove the battery or card, do not press buttons.
+  If the progress bar stalls, keep waiting, photograph the screen and contact the maintainer —
+  **never pull the battery**.
+- **Lens compatibility**: tested with Nikon, Tamron and Viltrox only; other third-party lenses are
+  not guaranteed (one Yongnuo 85 mm currently fails to detect its aperture ring).
+- **Rescue scope**: the SAPP rescue can only restore MAIN; a damaged EX is beyond it.
+
+Full checklist: [docs/RESTORE_STOCK.md](docs/RESTORE_STOCK.md).
 
 ## Features
 

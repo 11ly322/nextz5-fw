@@ -823,7 +823,21 @@
         <div class="section-head">
           <h2>使用教程</h2>
           <p>按顺序执行；命令保留原样，可直接复制。</p>
-          <p class="warning-note" style="border-left:3px solid #c33;padding:8px 12px;margin:12px 0;background:#fdf3f3"><strong>刷回原厂须知：</strong>只刷新版安装器生成的「刷回原厂用这个（只含原厂MAIN）」里的 <code>EG165050.BIN</code>，<strong>不要用尼康官网整包 <code>Z_5_0150.bin</code></strong>（整包会重写副处理器，进度条第 1 格内取电池会导致相机无法开机）。详见 <a href="https://github.com/11ly322/nextz5-fw/blob/main/docs/RESTORE_STOCK.md">刷回原厂须知</a>。</p>
+          <div class="warning-note" style="border-left:3px solid #c33;padding:10px 14px;margin:12px 0;background:#fdf3f3;line-height:1.7">
+            <strong>⚠️ 刷回原厂必读（2026-12-05 更新）</strong><br>
+            请用安装器生成的「刷回原厂用这个（只含原厂MAIN）」文件夹里的 <code>EG165050.BIN</code> 恢复原厂，
+            <strong>不要用尼康官网的完整包 <code>Z_5_0150.bin</code></strong>。
+            <ul style="margin:8px 0 0 18px;padding:0">
+              <li><strong>为什么</strong>：本项目只改 MAIN；原厂 MAIN 单文件只重写 MAIN，副处理器 EX 等都不动（作者实机双向验证）。</li>
+              <li><strong>完整包</strong>：还会重写副处理器 EX、机身防抖 VR、触摸屏，都在进度条<strong>第 1 格</strong>；此时取电池，相机可能完全无法开机、只能拆机或送修。</li>
+              <li><strong>已经发生过</strong>：一位用户在第 1 格停约 20 分钟后取电池，相机无法使用。</li>
+              <li><strong>刷机前</strong>：电池充满；取下第三方镜头，装尼康镜头或机身盖；卡上只放一个固件文件。</li>
+              <li><strong>刷机中</strong>：不要关机/取电池/取卡/按键；进度不动就继续等，拍屏幕联系维护者，<strong>不要取电池</strong>。</li>
+              <li><strong>镜头兼容性</strong>：只测过尼康原厂、腾龙、唯卓仕；永诺 85 mm 无法识别光圈环，调查中。</li>
+              <li><strong>救砖范围</strong>：SAPP 救援只能救 MAIN，EX 损坏无能为力。</li>
+            </ul>
+            详见 <a href="https://github.com/11ly322/nextz5-fw/blob/main/docs/RESTORE_STOCK.md">docs/RESTORE_STOCK.md</a>。
+          </div>
         </div>
 
         <div class="steps">
