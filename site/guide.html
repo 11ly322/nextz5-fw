@@ -493,7 +493,7 @@ Get-FileHash .\EG165099.BIN -Algorithm SHA256
             <p>推荐先切 <code>LUT：1</code>，强度保持 100%，算法用快速，拍一张 JPEG 单张试试。相机写入存储卡时不要断电。</p>
 
             <h3>6.3 预设表</h3>
-            <p class="dim">资产 LUT-10 的 WL3L 头部声明 size=17，但实际载荷长度与 17³ 不符（31,240 B，工具解析报错）。先按 1–9 使用，LUT-10 待上游/发布方确认。</p>
+            <p class="dim">发布资产 LUT-n.WL3 = 裸 WL3L 核心（29,500 B）+ Z5NM 名称 + Z5TH 缩略图（约 31 KB）。工具 info 只接受裸 WL3L，报长度不符属限制，不是损坏；不要截断，直接改名使用。LUT-10 = WARM NEG。</p>
             <div class="table-wrap">
               <table>
                 <thead><tr><th>槽</th><th>名称</th><th>风格</th><th>建议</th></tr></thead>
@@ -507,6 +507,7 @@ Get-FileHash .\EG165099.BIN -Algorithm SHA256
                   <tr><td>7</td><td>冷峻蓝调 COOL</td><td>蓝暗部、清冷中性灰</td><td>夜景、阴天、建筑</td></tr>
                   <tr><td>8</td><td>黑白经典 MONO</td><td>中性黑白 + 中对比</td><td>纪实、人像</td></tr>
                   <tr><td>9</td><td>哑光褪色 MATTE</td><td>抬黑位、收高光、低饱和</td><td>街拍、胶片感</td></tr>
+                  <tr><td>10</td><td>暖调负片 WARM NEG</td><td>名称来自发布资产；风格以实拍为准</td><td>待试拍</td></tr>
                 </tbody>
               </table>
             </div>

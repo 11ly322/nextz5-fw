@@ -38,7 +38,7 @@
 | 模块构建 | [`tools/mkmodule.py`](tools/mkmodule.py) | `.bi` 载荷 → 可刷写 `EG1650??.BIN`（版本/补丁/CRC） |
 | 仅 MAIN 回滚 | [`tools/mkrollback.py`](tools/mkrollback.py) | 官方 MAIN → 只含 MAIN 的裸模块，刷回原厂用 |
 | 容器库 | [`tools/z5fw.py`](tools/z5fw.py) | CRC16、XOR 掩码、解析、校验、加解密、重打包 |
-| LUT 工具 | [`tools/lut_wl3l.py`](tools/lut_wl3l.py) / [`tools/lut_presets.py`](tools/lut_presets.py) | WL3L 3D-LUT 容器与九个机内预设 |
+| LUT 工具 | [`tools/lut_wl3l.py`](tools/lut_wl3l.py) / [`tools/lut_presets.py`](tools/lut_presets.py) | WL3L 3D-LUT 容器与十个机内预设 |
 | 胶片配方 | [`tools/np3_gen.py`](tools/np3_gen.py) | NP3 写入器（侧载胶片配方） |
 | 文档自检 | [`tools/check_docs_links.py`](tools/check_docs_links.py) | 检查 README/docs/site 的相对链接，防死链 |
 | 掩码数据 | [`masks/z5_xor_tables.json`](masks/z5_xor_tables.json) | T1/T2/T3（各 256 B），XOR 周期 16 MiB |

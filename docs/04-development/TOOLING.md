@@ -100,6 +100,9 @@ python tools/mkmodule.py --payload eg1650_015001.bi --ver 1.52.0 \
 - **注意**：文件头为 22 B（`WL3L`、version=1、size、domain、reserved），其余为
   `size³ × 3 × u16`，红通道最快；详见脚本头部注释与 `docs/03-features/LUT.md`。
 
+> **扩展 `.WL3`**：Release 的 LUT 文件在裸 WL3L 后追加 `Z5NM` 名称与 `Z5TH` PNG 缩略图，
+> 约 31 KB。`info` 只接受裸 WL3L；对发布文件报长度不符是工具限制，不是文件损坏。
+
 ### lut_presets.py
 
 - **用途**：生成九个实用的机内 LUT 预设。

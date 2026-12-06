@@ -1,6 +1,6 @@
 # 机内 LUT 预设（Z 5 / C 1.50 实验）
 
-九个 17³ WL3L 表，对应机内菜单 `LUT` 模式 1–9。文件格式与用法见 [docs/03-features/LUT.md](..\..\docs\03-features\LUT.md)。
+十个 17³ WL3L 表，对应机内菜单 `LUT` 模式 1–10。其中 10 号（WARM NEG）随 Release 的扩展 `.WL3` 提供，本目录放其裸核心 10.WL3L。文件格式与用法见 [docs/03-features/LUT.md](..\..\docs\03-features\LUT.md)。
 
 | 文件 | 槽 | 风格 |
 | --- | --- | --- |
@@ -13,10 +13,11 @@
 | `7.WL3L` | 7 | 冷峻蓝调：强蓝、压暗、低饱和 |
 | `8.WL3L` | 8 | 黑白经典：中性黑白、高对比 |
 | `9.WL3L` | 9 | 哑光褪色：重抬黑位、收高光 |
+| `10.WL3L` | 10 | 暖调负片 WARM NEG（名称来自发布资产；风格以实拍为准） |
 
 ## 安装
 
-把 `1.WL3L … 9.WL3L` 复制到卡上 `A:\LUT\`，`LUT.CFG` 写 12 字节：
+把 `1.WL3L … 10.WL3L` 复制到卡上 `A:\LUT\`，`LUT.CFG` 写 12 字节：
 
 ```text
 4C 55 54 43  01 00 00 00  00 00 00 00
@@ -32,3 +33,10 @@ python tools/lut_presets.py gen --out-dir presets/lut
 ```
 
 默认输出就是本目录；改 `tools/lut_presets.py` 里的 `LOOKS` 参数可生成新的表。
+
+## 发布资产里的 `.WL3`
+
+Release 中的 `LUT-n.WL3` 不是裸 WL3L：核心 29,500 B 之后还有
+`Z5NM`（名称）与 `Z5TH`（72×36 PNG 缩略图）元数据，所以文件约 31 KB。
+`python tools/lut_wl3l.py info` 只接受裸 WL3L；对发布 `.WL3` 报“长度不符”
+是工具限制，不是文件损坏，**不要截断**，直接按发布文件使用。

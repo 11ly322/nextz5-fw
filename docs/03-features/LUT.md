@@ -4,7 +4,7 @@
 
 
 > **状态：实验性，1.8 起并入正式发布；1.9 起与上游 B52 合并。** 已在作者的一台 Z 5
-> （C 1.50 / 1.99 固件）上验证到 r40 的构建检查：JPEG 单张、全图 LUT、九个预设、
+> （C 1.50 / 1.99 固件）上验证到 r40 的构建检查：JPEG 单张、全图 LUT、十个预设、
 > 机内快速/标准切换；快速约 5 s/张、标准约 12 s/张。尚未做多场景与色卡标定。
 > 本仓库提供格式工具、预设与文档；卡上模块从 Release 下载。
 
@@ -63,7 +63,7 @@ python tools/lut_wl3l.py from-cube --cube look.cube --size 17 -o look.WL3L   # �
 python tools/lut_wl3l.py info presets/lut/1.WL3L
 ```
 
-## 5. 九个预设（`presets/lut/1..9.WL3L`）
+## 5. 十个预设（`presets/lut/1..10.WL3L`）
 
 | 槽 | 名称 | 风格 |
 | --- | --- | --- |
@@ -76,6 +76,11 @@ python tools/lut_wl3l.py info presets/lut/1.WL3L
 | 7 | 冷峻蓝调 COOL | 强蓝、压暗、低饱和 |
 | 8 | 黑白经典 MONO | 中性黑白、高对比 |
 | 9 | 哑光褪色 MATTE | 重抬黑位、收高光、中性灰 |
+| 10 | 暖调负片 WARM NEG | 名称来自发布资产；风格以实拍为准 |
+
+> Release 的 `LUT-n.WL3` = 裸 WL3L 核心（29,500 B）+ `Z5NM` 名称 + `Z5TH` 72×36 PNG
+> 缩略图，约 31 KB。`lut_wl3l.py info` 只接受裸 WL3L，报长度不符属工具限制，不是文件损坏；
+> 不要截断，直接按发布文件使用。
 
 需要更淡的效果，在相机里把强度切到 75/50/25%。
 
