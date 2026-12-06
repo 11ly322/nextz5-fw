@@ -1,11 +1,8 @@
 # 裸模块刷写流程
 
 <!-- risk-banner -->
-<div style="background:#fdedec;border-left:4px solid #c0392b;padding:12px 16px;margin:16px 0;">
-⚠️ <strong>刷机有风险，请先读完再动手。</strong> 操作前确认已读 <a href="RESTORE_STOCK.md">刷回原厂指南</a>；<strong>刷机中不要关机、不要取电池</strong>。失败时按 <a href="SAPP_RESCUE.md">救援/恢复文档</a> 处理。
-</div>
-
-
+> [!CAUTION]
+> ⚠️ **刷机有风险，请先读完再动手。** 操作前确认已读 [刷回原厂指南](RESTORE_STOCK.md)；**刷机中不要关机、不要取电池**。失败时按 [救援/恢复文档](SAPP_RESCUE.md) 处理。
 > 文档状态：2026-12-06 随 v3.0.0 文档重组迁移；技术内容保持原文，最后核对日期以 git 历史为准。
 
 

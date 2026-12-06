@@ -11,8 +11,8 @@
 > [!CAUTION]
 > **刷机有风险，请先读完再动手。**
 >
-> - **刷回原厂只用安装器生成的 `EG165050.BIN`（只含 MAIN）**，<span style="color:#e74c3c;font-weight:bold;">不要用尼康官网整包 `Z_5_0150.bin`</span>。完整包会重写 EX、防抖、触摸等副处理器，中断可能造成不可软件恢复的损坏。
-> - <span style="color:#e74c3c;font-weight:bold;">刷机中不要关机、不要取电池或存储卡、不要按键。</span>进度长时间不动时继续等待并记录屏幕；**不要拔电池**。
+> - **刷回原厂只用安装器生成的 `EG165050.BIN`（只含 MAIN）**，![stock restore: EG165050 only](https://img.shields.io/badge/stock%20restore-EG165050%20only-c0392b?style=flat-square) 不要用尼康官网整包 `Z_5_0150.bin`。完整包会重写 EX、防抖、触摸等副处理器，中断可能造成不可软件恢复的损坏。
+> - ![flashing: do not power off or remove battery](https://img.shields.io/badge/flashing-do%20not%20remove%20battery-c0392b?style=flat-square) 刷机中不要关机、不要取电池或存储卡、不要按键。进度长时间不动时继续等待并记录屏幕；**不要拔电池**。
 > - 只在**自有设备**上操作；第三方镜头兼容性有限（仅实测尼康、腾龙、唯卓仕；已有永诺 85 mm 异常案例）。
 > - SAPP 救援**只能恢复 MAIN**；EX 损坏超出其能力，三键进不去就要送修。
 > - 固件与卡模块必须成对使用；主线（B113）与历史线（1.9.x）不能混搭。
