@@ -1,5 +1,8 @@
 # Z5 Extensions 功能集成（v1.2）
 
+> 本页描述 **1.9.x 主线**（1.99 固件 + r55 模块）。v2.0.0 起的 B113 功能线见
+> [B113_LINE.md](B113_LINE.md)，两条线的固件与模块不能混搭。
+
 本项目从 **[Wonder Lantern Z5 Extensions](https://github.com/WonderLantern/wonder-lantern-z5)**
 （B47，commit `fbba9a6`）完整接入 20 项机身扩展，并叠加本工程已验证的额外补丁。
 

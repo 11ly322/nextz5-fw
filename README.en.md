@@ -55,6 +55,13 @@ Starting with v1.2 every release ships a complete installable package: integrate
 from the card module, so deleting `Z5APP.BIN` returns the camera to stock behaviour.
 See [docs/EXTENSIONS.md](docs/EXTENSIONS.md).
 
+v2.0.0 adds a second, parallel line aligned with upstream B113: firmware B108 (internal
+`01.50.01`, shipped as `EG165099.BIN`) plus the upstream B113 card module (174,244 B, MIT).
+It brings wide-area AF subject detection, live-view 3D LUT preview, soft focus, skin
+softening, i-menu page 2, a larger built-in font set, video bitrate and burst options.
+The 1.9.x line stays available; the two lines' firmware and modules must not be mixed.
+Sources, limits and rollback: [docs/B113_LINE.md](docs/B113_LINE.md).
+
 ## Usage
 
 ```bash
@@ -102,9 +109,10 @@ to stock, SAPP rescue, extensions, LUT, importing custom LUTs, soft focus, attri
 | --- | --- |
 | Target body | Nikon Z 5 |
 | Firmware base | C 1.50 (`Z_5_0150.bin`) |
-| Integrated firmware | 1.99 (since v1.3) |
-| Latest release | v1.9.2 (soft focus) |
-| Card module | `Z5APP.BIN`, r55, 127,984 B, `b7833637…` |
+| 1.99 line firmware | 1.99 (`76162001…`, v1.3–v1.9.2) |
+| B113 line firmware | B108 (`2427efaa…`, v2.0.0; internal `01.50.01`, shipped as `EG165099.BIN`) |
+| Latest release | v2.0.0 (B113 line) / v1.9.2 (1.99 line) |
+| Card module | `Z5APP.BIN`: B113 174,244 B (`decac246…`) for v2.0.0; r55 127,984 B (`b7833637…`) for v1.9.2 |
 | Verified bodies | Z 5 (hardware); mask tables cross-checked on other EXPEED 6 bodies |
 
 ## Development

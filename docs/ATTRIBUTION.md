@@ -59,3 +59,19 @@
   - 保留本项目新增的胶片色彩侧载：首次进 FILM 自动导入 CUSTOMPC → C-1 起，
     Color 1–4 → C-1..C-4（fix34/35 的逻辑）。
 - 以上改动与 WonderLantern、尼康均无隶属关系；`camera_verified` 以实机测试记录为准。
+
+## 5. B113 功能线（v2.0.0）
+
+- 上游：<https://github.com/WonderLantern/wonder-lantern-z5>，
+  `b113-20261206`（commit `0aef90db1cc987d6677d0a9bf21fd3b110193491`），MIT；
+- **B113 卡模块**：上游 `card/Z5APP.BIN`（174,244 B，`decac246…`）**原样转载**。
+  上游源码树缺少该模块的接线代码（`main.c`/`vui_card.inc` 无 LUT/IMENU/SOFT_FOCUS/
+  skin 引用），按仓库源码只能构建基础模块，因此本项目不声称重建，只转载其按 MIT
+  发布的二进制；依据见 [WL_B113_SYNC.md](WL_B113_SYNC.md)；
+- **B108 固件**：用尼康官方 `Z_5_0150.bin` + 上游 `patch.py`、`patch_data/patches.json`
+  与 `src/firmware_hooks/` 在本机重建，结果 34,614,926 B，SHA-256 `2427efaa…`，
+  与上游发布清单一致。文件名改为 `EG165099.BIN` 以沿用本项目 099 槽位（字节不变）；
+- **九个 LUT 预设**：本项目 `tools/lut_wl3l.py` 生成，17³、每个 29,500 B，
+  上游 LUT 引擎读取同一 WL3L 格式；
+- 上游 `NOTICE.md` 要求不转发生成的 `EG165050.BIN`；本发布不含该文件，固件为本项目
+  独立重建结果（内容与上游生成结果逐字节相同，来源与校验方法如上）。

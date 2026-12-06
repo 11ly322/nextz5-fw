@@ -48,6 +48,10 @@
   来源、差异与校验方法见 [docs/EXTENSIONS.md](docs/EXTENSIONS.md)。
 - 本仓库随 Release 分发上游的 `Z5APP.BIN` 与音效，并附其 `LICENSE`/`NOTICE` 副本
   （`UPSTREAM-LICENSE.txt`、`UPSTREAM-NOTICE.md`），以满足署名要求。
+- v2.0.0（B113 线）：卡模块 `card/Z5APP.BIN`（174,244 B，`decac246…`）为上游按 MIT
+  发布的二进制**原样转载**（上游源码树缺接线代码，未重建）；B108 固件
+  （`2427efaa…`）用上游公开补丁数据在本机重建，以 `EG165099.BIN` 分发。
+  详见 [docs/B113_LINE.md](docs/B113_LINE.md) 与 [docs/ATTRIBUTION.md](docs/ATTRIBUTION.md#5-b113-功能线v200)。
 
 ### 4.2 z5mod（模块加载器 / SDK / 构建期解码器）
 
