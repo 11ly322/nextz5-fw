@@ -7,8 +7,9 @@
 
 ```text
 site/
-├─ index.html          概览 / 功能 / 下载
-├─ guide.html          完整使用教程
+├─ index.html          概览 / 三张决策卡 / 功能 / 下载
+├─ guide.html          完整使用教程（左侧常驻文档导航 + 搜索）
+├─ docs.html           文档索引（按安全/功能/格式/开发分组，可筛选）
 ├─ disclaimer.html     免责声明
 ├─ 404.html
 ├─ robots.txt / sitemap.xml / .nojekyll
@@ -17,6 +18,14 @@ site/
 ├─ assets/img/favicon.svg, og.png
 └─ tools/og.html       OG 图模板
 ```
+
+## 实用化改造
+
+- 首页 hero 下方有 3 张决策卡：相机用户（绿）、开发者（蓝）、救砖/回原厂（红）；
+- `guide.html` 与 `docs.html` 左侧有常驻文档导航（≥1200px 显示，移动端用“☰ 文档导航”抽屉）；
+- 导航/文档索引支持关键字筛选（纯前端，不联网、无依赖）；
+- 稿件的安全横幅使用 `#c0392b`，只用于风险；同一屏语义色不超过 3 处；
+- 所有文档链接指向 GitHub 仓库实际路径，站内不复制文档正文。
 
 ## 本地预览
 

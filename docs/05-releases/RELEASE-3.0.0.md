@@ -89,3 +89,7 @@ v3.1 计划：i 菜单页数显示（常驻、不做可选开关）。
 
 主线部分来自 WonderLantern/wonder-lantern-z5（MIT）；本项目代码 MIT。
 不重分发尼康原厂固件或密钥；固件由用户自备原厂包本地生成。
+---
+
+<!-- doc-footer -->
+[← 返回文档中心](../README.md) · [文档索引](../README.md)

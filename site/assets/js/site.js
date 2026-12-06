@@ -263,4 +263,60 @@
   $$("[data-year]").forEach((el) => {
     el.textContent = String(new Date().getFullYear());
   });
+
+/* ---------- Doc rail (guide/docs pages) ---------- */
+  const railToggle = $("[data-rail-toggle]");
+  const railClose = $("[data-rail-close]");
+  function setRail(open) {
+    document.body.classList.toggle("rail-open", open);
+    if (railToggle) railToggle.setAttribute("aria-expanded", String(open));
+  }
+  if (railToggle) railToggle.addEventListener("click", () => setRail(!document.body.classList.contains("rail-open")));
+  if (railClose) railClose.addEventListener("click", () => setRail(false));
+  $$(".doc-rail a").forEach((a) => a.addEventListener("click", () => setRail(false)));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setRail(false);
+  });
+
+  /* ---------- Docs search filter (no full-text index needed) ---------- */
+  const searchInputs = $$("[data-doc-search]");
+  const docItems = $$("[data-doc-item]");
+  const countEl = $("[data-doc-count]");
+  function applyDocFilter(query) {
+    const q = query.trim().toLowerCase();
+    let visible = 0;
+    docItems.forEach((item) => {
+      const hit = !q || item.textContent.toLowerCase().includes(q);
+      item.hidden = !hit;
+      if (hit) visible += 1;
+    });
+    if (countEl) countEl.textContent = q ? `匹配 ${visible} 篇` : `共 ${docItems.length} 篇文档`;
+  }
+  searchInputs.forEach((input) => {
+    input.addEventListener("input", () => {
+      const value = input.value;
+      searchInputs.forEach((other) => { if (other !== input) other.value = value; });
+      applyDocFilter(value);
+    });
+  });
+
+  /* ---------- Scrollspy for in-page rail links ---------- */
+  const sectionLinks = $$(".doc-rail a[data-section]");
+  if (sectionLinks.length && "IntersectionObserver" in window) {
+    const map = new Map();
+    sectionLinks.forEach((a) => {
+      const el = document.getElementById(a.getAttribute("data-section"));
+      if (el) map.set(el, a);
+    });
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const link = map.get(entry.target);
+        if (!link) return;
+        sectionLinks.forEach((a) => a.classList.remove("is-current"));
+        link.classList.add("is-current");
+      });
+    }, { rootMargin: "-30% 0px -60% 0px", threshold: 0 });
+    map.forEach((_, el) => observer.observe(el));
+  }
 })();

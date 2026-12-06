@@ -1,5 +1,11 @@
 # 裸模块刷写流程
 
+<!-- risk-banner -->
+<div style="background:#fdedec;border-left:4px solid #c0392b;padding:12px 16px;margin:16px 0;">
+⚠️ <strong>刷机有风险，请先读完再动手。</strong> 操作前确认已读 <a href="RESTORE_STOCK.md">刷回原厂指南</a>；<strong>刷机中不要关机、不要取电池</strong>。失败时按 <a href="SAPP_RESCUE.md">救援/恢复文档</a> 处理。
+</div>
+
+
 > 文档状态：2026-12-06 随 v3.0.0 文档重组迁移；技术内容保持原文，最后核对日期以 git 历史为准。
 
 
@@ -172,3 +178,7 @@ v1.2 的安装分两步：
 
 没有 `Z5APP.BIN` 时相机按原厂逻辑运行；删掉它即可临时停用扩展。
 详见 [EXTENSIONS.md](..\03-features\EXTENSIONS.md)。
+---
+
+<!-- doc-footer -->
+**下一步：** [继续阅读](SAPP_RESCUE.md) · [返回文档中心](../README.md)

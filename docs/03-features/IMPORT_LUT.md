@@ -115,3 +115,7 @@ Get-ChildItem *.cube | ForEach-Object {
 - 机内 LUT 的实现、性能与排错：[LUT.md](LUT.md)
 - WL3L 容器字段表：[LUT.md 第 4 节](LUT.md)
 - 柔光：[SOFT_FOCUS.md](SOFT_FOCUS.md)
+---
+
+<!-- doc-footer -->
+[← 返回文档中心](../README.md) · [文档索引](../README.md)

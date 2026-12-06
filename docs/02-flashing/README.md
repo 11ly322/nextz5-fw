@@ -1,5 +1,11 @@
 # 02-flashing：刷机与恢复
 
+<!-- risk-banner -->
+<div style="background:#fdedec;border-left:4px solid #c0392b;padding:12px 16px;margin:16px 0;">
+⚠️ <strong>刷机有风险，请先读完再动手。</strong> 操作前确认已读 <a href="RESTORE_STOCK.md">刷回原厂指南</a>；<strong>刷机中不要关机、不要取电池</strong>。失败时按 <a href="SAPP_RESCUE.md">救援/恢复文档</a> 处理。
+</div>
+
+
 **本组文档涉及真实设备操作。先读安全流程，再动相机。**
 
 ## 文件
@@ -39,3 +45,7 @@
 - SAPP 只能恢复 MAIN；EX 损坏无法用它修复。
 
 > 本组不提供官方固件下载或镜像；你需要自备官方升级包，并只在自有设备上操作。
+---
+
+<!-- doc-footer -->
+**下一步：** [继续阅读](FLASHING.md) · [返回文档中心](../README.md)

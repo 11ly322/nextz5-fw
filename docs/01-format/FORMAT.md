@@ -208,3 +208,7 @@ python tools/mkmodule.py --payload eg1650_015001.bi --ver 1.51.0 -o EG165051.BIN
 | 空洞（cave） | 模块末尾 4096 B 全零可执行区 |
 | K8 | 摘要链用的 8 字节密钥，`ROM[0x10000088] XOR keystream` |
 | 基址 | 模块运行基址 `0x10020000` |
+---
+
+<!-- doc-footer -->
+[← 返回文档中心](../README.md) · [文档索引](../README.md)

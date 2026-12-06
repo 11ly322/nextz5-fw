@@ -62,3 +62,7 @@ git diff --check
 ```
 
 确保没有实验文件、私有输入、`site/`/`.github/` 等未跟踪目录被误加入（除非明确要求纳入）。
+---
+
+<!-- doc-footer -->
+[← 返回文档中心](../README.md) · [文档索引](../README.md)

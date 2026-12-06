@@ -243,3 +243,7 @@ A:\Z5LOG\DIAG01.BIN … DIAG20.BIN
 1.3 的 B50 源码、d8 网格扩页、custom_disp/native_level、VUI 与 z5-qemu 参考，
 完整来源与许可见 [ATTRIBUTION.md](..\07-legal\ATTRIBUTION.md)；发布说明见
 [RELEASE-1.3.md](..\05-releases\RELEASE-1.3.md)。
+---
+
+<!-- doc-footer -->
+[← 返回文档中心](../README.md) · [文档索引](../README.md)

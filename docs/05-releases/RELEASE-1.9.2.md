@@ -65,3 +65,7 @@
 | `ATTRIBUTION.md` / `UPSTREAM-NOTICE.md` | 来源与许可 |
 | `NP3/FC01–FC04.NP3` | 胶片预设 |
 | `1.WL3L … 9.WL3L` | 九个机内 LUT 预设（17³，每个 29,500 B） |
+---
+
+<!-- doc-footer -->
+[← 返回文档中心](../README.md) · [文档索引](../README.md)

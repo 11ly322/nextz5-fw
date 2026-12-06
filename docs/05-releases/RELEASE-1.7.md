@@ -81,3 +81,7 @@ LUT 表，所以本版关闭）。
 的公开源码与研究结论（B50，`e541fd0`）；NP3 记录结构参考了 justinthevoid/recipe 的公开
 格式笔记。我们的改动是增量的，见 `ATTRIBUTION.md` 与 `UPSTREAM-NOTICE.md`。
 WL3L 容器、预设生成器与预览工具见本仓库 `tools/lut_*.py` 与 `docs/03-features/LUT.md`。
+---
+
+<!-- doc-footer -->
+[← 返回文档中心](../README.md) · [文档索引](../README.md)

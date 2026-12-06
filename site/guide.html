@@ -29,7 +29,7 @@
   </script>
   <script src="assets/js/site.js" defer></script>
 </head>
-<body class="page-guide">
+<body class="page-guide doc-page">
   <a class="skip-link" href="#main">跳到主要内容</a>
 
   <header class="site-header">
@@ -54,6 +54,7 @@
         <a href="guide.html" class="is-active">教程</a>
         <a href="index.html#download">下载</a>
         <a href="disclaimer.html">免责声明</a>
+              <a href="docs.html">文档</a>
       </nav>
 
       <div class="header-actions">
@@ -75,6 +76,66 @@
   </header>
 
   <main id="main">
+
+    <div class="container">
+      <div class="risk-banner" role="note">
+        ⚠️ <strong>刷机有风险。</strong> 操作前请确认已读
+        <a href="https://github.com/11ly322/nextz5-fw/blob/main/docs/02-flashing/RESTORE_STOCK.md">刷回原厂指南</a>；
+        <strong>刷机中不要关机、不要取电池</strong>，失败时按
+        <a href="https://github.com/11ly322/nextz5-fw/blob/main/docs/02-flashing/SAPP_RESCUE.md">SAPP 救援</a>处理。
+      </div>
+    </div>
+
+
+  <aside class="doc-rail" id="doc-rail" aria-label="教程与文档导航">
+    <div class="rail-head">
+      <strong>文档导航</strong>
+      <button class="rail-close" type="button" data-rail-close aria-label="关闭文档导航">×</button>
+    </div>
+    <input class="rail-search" type="search" placeholder="筛选章节 / 文档…" data-doc-search aria-label="筛选章节或文档">
+    <details class="rail-group" open>
+      <summary>本页章节</summary>
+      <nav>
+        <a href="#before" data-section="before">00 开始之前</a>
+        <a href="#files" data-section="files">01 认识两个文件</a>
+        <a href="#prepare" data-section="prepare">02 准备与校验</a>
+        <a href="#flash" data-section="flash">03 刷入固件</a>
+        <a href="#card" data-section="card">04 安装卡上模块</a>
+        <a href="#verify" data-section="verify">05 验证是否生效</a>
+        <a href="#lut" data-section="lut">06 使用机内 LUT</a>
+        <a href="#film" data-section="film">07 胶片颗粒与 NP3</a>
+        <a href="#rollback" data-section="rollback">09 更新与回退</a>
+        <a href="#troubleshoot" data-section="troubleshoot">10 故障排查</a>
+      </nav>
+    </details>
+    <details class="rail-group">
+      <summary>安全与刷机</summary>
+      <nav>
+        <a href="https://github.com/11ly322/nextz5-fw/blob/main/docs/02-flashing/RESTORE_STOCK.md">刷回原厂必读</a>
+        <a href="https://github.com/11ly322/nextz5-fw/blob/main/docs/02-flashing/FLASHING.md">裸模块刷写</a>
+        <a href="https://github.com/11ly322/nextz5-fw/blob/main/docs/02-flashing/SAPP_RESCUE.md">SAPP 救援</a>
+      </nav>
+    </details>
+    <details class="rail-group">
+      <summary>开发者</summary>
+      <nav>
+        <a href="https://github.com/11ly322/nextz5-fw/blob/main/docs/01-format/FORMAT.md">容器格式</a>
+        <a href="https://github.com/11ly322/nextz5-fw/blob/main/docs/04-development/TOOLING.md">工具说明</a>
+        <a href="https://github.com/11ly322/nextz5-fw/blob/main/docs/04-development/CONTRIBUTING.md">贡献指南</a>
+      </nav>
+    </details>
+    <details class="rail-group">
+      <summary>更多</summary>
+      <nav>
+        <a href="docs.html">全部文档（可搜索）</a>
+        <a href="index.html#download">下载 v3.0.0</a>
+        <a href="disclaimer.html">免责声明</a>
+      </nav>
+    </details>
+  </aside>
+  <button class="rail-toggle" type="button" data-rail-toggle aria-expanded="false" aria-controls="doc-rail">☰ 文档导航</button>
+
+
     <section class="page-hero">
       <div class="container">
         <div class="breadcrumb"><a href="index.html">首页</a><span>/</span><span>使用教程</span></div>
@@ -672,6 +733,18 @@ Get-FileHash .\EG165099.BIN -Algorithm SHA256
           </section>
         </article>
       </div>
+    </div>
+
+    <div class="container">
+      <div class="risk-banner" role="note">
+        ⚠️ 已经刷完？先核对版本与回退路径，再开始拍。不要跳过
+        <a href="https://github.com/11ly322/nextz5-fw/blob/main/docs/02-flashing/RESTORE_STOCK.md">刷回原厂指南</a>。
+      </div>
+      <nav class="doc-next" aria-label="继续阅读">
+        下一步：<a href="docs.html">全部文档（可搜索）</a> ·
+        <a href="index.html">回到首页</a> ·
+        <a href="https://github.com/11ly322/nextz5-fw/blob/main/docs/02-flashing/FLASHING.md">刷写细节</a>
+      </nav>
     </div>
   </main>
 

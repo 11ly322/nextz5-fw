@@ -82,3 +82,7 @@ VUI 及 `z5mod` SDK 参考并复用了
 我们的改动是增量的；上游代码按其 MIT/GPL 许可使用，详见
 [docs/07-legal/ATTRIBUTION.md](..\07-legal\ATTRIBUTION.md) 与 [NOTICE.md](../../NOTICE.md)。
 本项目与尼康、WonderLantern 无隶属关系。
+---
+
+<!-- doc-footer -->
+[← 返回文档中心](../README.md) · [文档索引](../README.md)

@@ -1,5 +1,11 @@
 # 刷回原厂必读（2026-12-05 更新）
 
+<!-- risk-banner -->
+<div style="background:#fdedec;border-left:4px solid #c0392b;padding:12px 16px;margin:16px 0;">
+⚠️ <strong>刷机有风险，请先读完再动手。</strong> 操作前确认已读 <a href="FLASHING.md">刷回原厂指南</a>；<strong>刷机中不要关机、不要取电池</strong>。失败时按 <a href="SAPP_RESCUE.md">救援/恢复文档</a> 处理。
+</div>
+
+
 > 文档状态：2026-12-06 随 v3.0.0 文档重组迁移；技术内容保持原文，最后核对日期以 git 历史为准。
 
 
@@ -70,3 +76,7 @@
 - [SAPP 救援](SAPP_RESCUE.md)
 - [扩展安装与署名](..\03-features\EXTENSIONS.md)
 - [已知限制：录制 29:59](..\06-research\RECORDING_LIMIT.md)
+---
+
+<!-- doc-footer -->
+**下一步：** [继续阅读](FLASHING.md) · [返回文档中心](../README.md)

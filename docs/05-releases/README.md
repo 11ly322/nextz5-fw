@@ -45,3 +45,7 @@
 > 发布说明中的“已验证/未验证”、耗时与兼容性状态均为当次记录，保持原文。刷回原厂见
 > [../02-flashing/RESTORE_STOCK.md](../02-flashing/RESTORE_STOCK.md)；主线差异见
 > [../03-features/MAINLINE.md](../03-features/MAINLINE.md)。
+---
+
+<!-- doc-footer -->
+[← 返回文档中心](../README.md) · [文档索引](../README.md)

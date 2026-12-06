@@ -1,5 +1,11 @@
 # SAPP 救援：Z5 MAIN 黑屏恢复（CA73）
 
+<!-- risk-banner -->
+<div style="background:#fdedec;border-left:4px solid #c0392b;padding:12px 16px;margin:16px 0;">
+⚠️ <strong>刷机有风险，请先读完再动手。</strong> 操作前确认已读 <a href="RESTORE_STOCK.md">刷回原厂指南</a>；<strong>刷机中不要关机、不要取电池</strong>。失败时按 <a href="SAPP_RESCUE.md">救援/恢复文档</a> 处理。
+</div>
+
+
 > 文档状态：2026-12-06 随 v3.0.0 文档重组迁移；技术内容保持原文，最后核对日期以 git 历史为准。
 
 
@@ -146,3 +152,7 @@ SAPP 会显示以下错误之一：
 - `camera_verified: true`（仅指这次恢复流程；不是实验功能成功）。
 
 这次记录同时说明：5a 探针的实验路径（4096 B 代码空洞）不可用，相关实验已停止。
+---
+
+<!-- doc-footer -->
+**下一步：** [继续阅读](README.md) · [返回文档中心](../README.md)

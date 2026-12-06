@@ -150,3 +150,7 @@ python tools/mkmodule.py --payload eg1650_015001.bi --ver 1.52.0 \
 - 如需长期维护，可增加 `tests/` 与真实固件的只读回归（需要自备官方包）。
 
 > 以上建议不改变现有行为；本次文档重组没有修改任何脚本逻辑。
+---
+
+<!-- doc-footer -->
+[← 返回文档中心](../README.md) · [文档索引](../README.md)

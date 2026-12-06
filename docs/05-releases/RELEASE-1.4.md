@@ -74,3 +74,7 @@ fix33 把 Overlays 移到 **294–299**（入口 294、Golden 297、Diagonal 298
 [WonderLantern/wonder-lantern-z5](https://github.com/WonderLantern/wonder-lantern-z5)
 的公开源码与研究结论（B50，`e541fd0`）。我们的改动是增量的，许可与上游声明见
 `ATTRIBUTION.md` 与 `UPSTREAM-NOTICE.md`。本项目与尼康、WonderLantern 无隶属关系。
+---
+
+<!-- doc-footer -->
+[← 返回文档中心](../README.md) · [文档索引](../README.md)

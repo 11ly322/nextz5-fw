@@ -58,3 +58,7 @@ bvr_struct_dump.py  BVR 传输对象/请求结构
 - `upstream/` 只读，不要在其中改动；
 - 卡模块构建链与 SDK 不在本仓库内；需要构建模块时按上游仓库文档进行（见
   [../03-features/MAINLINE.md](../03-features/MAINLINE.md)）。
+---
+
+<!-- doc-footer -->
+[← 返回文档中心](../README.md) · [文档索引](../README.md)

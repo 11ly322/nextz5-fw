@@ -191,3 +191,7 @@ python -c "import binascii;d=open('EG165051.BIN','rb').read();print(hex(binascii
 ```
 
 合并后的 1.96 模块由 `tools/wl_merge.py` 生成、`tools/wl_verify.py` 校验（29 项）。
+---
+
+<!-- doc-footer -->
+[← 返回文档中心](../README.md) · [文档索引](../README.md)

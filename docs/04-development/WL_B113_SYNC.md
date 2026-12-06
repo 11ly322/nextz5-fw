@@ -49,3 +49,7 @@ python src/card_module/build.py --sdk <patched-sdk> --firmware <baseline-MAIN> -
 - 待上游补全接线代码后，可再按 B113 源码树重建并对比 `decac246…`；若能复现，再把
   B113 功能并回自有 1.99 线（届时可恢复 NP3 胶片配方）。
 - 研究工具：`tools/bvr_disasm.py`、`tools/bvr_dump_parse.py`、`tools/bvr_struct_dump.py`。
+---
+
+<!-- doc-footer -->
+[← 返回文档中心](../README.md) · [文档索引](../README.md)

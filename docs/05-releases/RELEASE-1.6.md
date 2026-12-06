@@ -60,3 +60,7 @@
 NP3 记录结构参考了 justinthevoid/recipe 的公开格式笔记。我们的改动（胶片色彩导入与
 Color 映射）是增量的，见 `ATTRIBUTION.md` 与 `UPSTREAM-NOTICE.md`。
 本项目与尼康、WonderLantern 无隶属关系。
+---
+
+<!-- doc-footer -->
+[← 返回文档中心](../README.md) · [文档索引](../README.md)

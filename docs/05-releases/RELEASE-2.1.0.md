@@ -51,3 +51,7 @@ git archive --format=tar origin/main -o wl-main.tar
 
 - 回历史线：刷 v1.9.2 的 `EG165099.BIN`（内部 01.99.00）+ 其 `Z5APP.BIN`；
 - 回原厂：用工具生成的只含原厂 MAIN 的 `EG165050.BIN`，不要用尼康官网整包。
+---
+
+<!-- doc-footer -->
+[← 返回文档中心](../README.md) · [文档索引](../README.md)
