@@ -10,6 +10,7 @@
 | [DIGEST.md](DIGEST.md) | 头部摘要链、EXPEED 6 KDF、加载基址 |
 | [PATCHES.md](PATCHES.md) | 常用补丁位：verify、900 s、24 h、码率表、代码空洞 |
 | [BVR_PROTOCOL.md](BVR_PROTOCOL.md) | BVR 防抖协议研究：线格式、方法表、真机注入实验与像素变化可行性结论 |
+| [WL_B113_SYNC.md](WL_B113_SYNC.md) | WonderLantern B113 同步与源码重建报告：产物哈希、构建链、上游源码接线缺失 |
 
 ## 刷机与恢复
 
