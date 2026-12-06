@@ -20,7 +20,7 @@
   - `masks/z5_xor_tables.json`：从固件中恢复的 XOR 掩码常量（`T1/T2/T3` 各 256 字节）。
     它是**对称掩码**，不是非对称私钥；单独持有它无法重建固件，只能配合用户自备的官方
     升级包完成解密/校验。掩码来源与自检值记录在 JSON 的 `sources` 与 `self_check` 字段。
-  - `docs/PATCHES.md` 中的十六进制片段**最长 8 字节**，仅用于说明补丁位置与效果；
+  - `docs/01-format/PATCHES.md` 中的十六进制片段**最长 8 字节**，仅用于说明补丁位置与效果；
     不构成可还原的固件代码。
   - 各文档中的偏移、地址、结构字段：均为分析得到的事实数据。
 - 固件版权归尼康所有。请只在你**合法取得**的官方固件上、在你**拥有**的设备上使用本工具，
@@ -45,7 +45,7 @@
 - 内容：固件钩子数据（`patches.json`）、卡上模块 `Z5APP.BIN`、默认快门音效 `1.WAV`–`5.WAV`
 - **上游限制**：其 `NOTICE.md` 明确要求不要分发它生成的 `EG165050.BIN`。
   本项目发布的 `EG165096.BIN` 是用其公开补丁数据在本机**独立重建**的合并件，
-  来源、差异与校验方法见 [docs/EXTENSIONS.md](docs/EXTENSIONS.md)。
+  来源、差异与校验方法见 [docs/03-features/EXTENSIONS.md](docs/03-features/EXTENSIONS.md)。
 - 本仓库随 Release 分发上游的 `Z5APP.BIN` 与音效，并附其 `LICENSE`/`NOTICE` 副本
   （`UPSTREAM-LICENSE.txt`、`UPSTREAM-NOTICE.md`），以满足署名要求。
 - v2.0.0（主线）：卡模块 `card/Z5APP.BIN`（174,244 B，`decac246…`）为上游按 MIT
@@ -53,7 +53,7 @@
   （`2427efaa…`）用上游公开补丁数据在本机重建，以 `EG165099.BIN` 分发。
 - v2.1.0：上游 `main`（`0aef90d`）的完整源码快照合并到 `upstream/wonder-lantern-z5/`，
   按上游 MIT 许可保留其 `LICENSE`/`NOTICE`。该快照只作只读基线，不含尼康固件本体。
-  详见 [docs/MAINLINE.md](docs/MAINLINE.md)、[upstream/README.md](upstream/README.md)。
+  详见 [docs/03-features/MAINLINE.md](docs/03-features/MAINLINE.md)、[upstream/README.md](upstream/README.md)。
 
 ### 4.2 z5mod（模块加载器 / SDK / 构建期解码器）
 
@@ -84,7 +84,7 @@
 - 我们在本地对工具做了少量修改（`launcher.py` 的 startup-assist 参数、
   `q3_display.py` 的启动故障标志与交互屏障时限）；这些修改不改变上游模型代码的许可，
   也不随本项目 Release 分发。
-- 详细来源与修改见 [docs/ATTRIBUTION.md](docs/ATTRIBUTION.md)。
+- 详细来源与修改见 [docs/07-legal/ATTRIBUTION.md](docs/07-legal/ATTRIBUTION.md)。
 
 ## 5. 许可范围
 

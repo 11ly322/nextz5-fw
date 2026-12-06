@@ -31,10 +31,10 @@
   # 解包并整体替换 upstream/wonder-lantern-z5/
   ```
 
-  然后更新上表的 commit 与日期，并在 `docs/MAINLINE.md` 记录版本变化。
+  然后更新上表的 commit 与日期，并在 `docs/03-features/MAINLINE.md` 记录版本变化。
 
 ## 与发布资产的关系
 
 主线发布使用 B108 固件（本地重建，`2427efaa…`）与 B113 卡模块（上游发布的二进制，
 `decac246…`）。上游源码缺少该模块的接线代码，无法按源码重建；详见
-[../docs/WL_B113_SYNC.md](../docs/WL_B113_SYNC.md)。
+[../docs/04-development/WL_B113_SYNC.md](../docs/04-development/WL_B113_SYNC.md)。

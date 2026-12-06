@@ -1,6 +1,6 @@
 # 机内 LUT 预设（Z 5 / C 1.50 实验）
 
-九个 17³ WL3L 表，对应机内菜单 `LUT` 模式 1–9。文件格式与用法见 [docs/LUT.md](../../docs/LUT.md)。
+九个 17³ WL3L 表，对应机内菜单 `LUT` 模式 1–9。文件格式与用法见 [docs/03-features/LUT.md](..\..\docs\03-features\LUT.md)。
 
 | 文件 | 槽 | 风格 |
 | --- | --- | --- |

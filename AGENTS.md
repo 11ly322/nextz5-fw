@@ -9,13 +9,13 @@
 
 `upstream/` 是上游 **WonderLantern/wonder-lantern-z5** 主线的**只读源码快照**（MIT）：
 不要修改其中文件；升级时从上游 `main` 重新导出快照并整体替换，同步更新
-`upstream/README.md` 的 commit/日期与 `docs/MAINLINE.md`。
+`upstream/README.md` 的 commit/日期与 `docs/03-features/MAINLINE.md`。
 
 ## 语言与命名
 
 - 文档用中文；`README.en.md` 为英文版，两者不要互相矛盾。
 - 文件名 ASCII；`docs/` 下统一 **大写 + 下划线**（`RESTORE_STOCK.md`），发布记录放
-  `docs/releases/RELEASE-x.y.z.md`。
+  `docs/05-releases/RELEASE-x.y.z.md`。
 - 命令、路径、哈希写进代码块，不写本机绝对路径。
 
 ## 绝不提交
@@ -40,7 +40,7 @@ python tools/decrypt.py <官方 Z_5_0150.bin> -o a.dec
 ## 发布流程
 
 1. 生成并核对资产（模块 `Z5APP.BIN`、固件 `EG165099.BIN`、预设、安装说明、`SHA256SUMS.txt`）；
-2. 更新 `README.md` 版本表、新增 `docs/releases/RELEASE-x.y.z.md`、同步 `index.html` 版本号；
+2. 更新 `README.md` 版本表、新增 `docs/05-releases/RELEASE-x.y.z.md`、同步 `index.html` 版本号；
 3. 提交文档 → 打 tag → 上传 Release 资产；
 4. Pages 会自动重建，确认落地页显示新版本号后再算发布完成。
 
