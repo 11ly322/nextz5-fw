@@ -763,7 +763,7 @@
 
         <p class="repo">
           <a href="https://github.com/11ly322/nextz5-fw" target="_blank" rel="noopener">github.com/11ly322/nextz5-fw</a>
-          · <a href="https://github.com/11ly322/nextz5-fw/releases/tag/v2.2.0" target="_blank" rel="noopener">下载 v2.2.0</a>
+          · <a href="https://github.com/11ly322/nextz5-fw/releases/tag/v3.0.0" target="_blank" rel="noopener">下载 v3.0.0</a>
           · <a href="https://github.com/11ly322/nextz5-fw/blob/main/docs/releases/RELEASE-1.8.md" target="_blank" rel="noopener">v1.8 说明</a>
         </p>
 
@@ -791,17 +791,17 @@
           </article>
 
           <article class="card">
-            <h3>主线：WonderLantern B113（<span class="card-note">v2.2 加入 NP3</span>）</h3>
+            <h3>主线：WonderLantern B113（<span class="card-note">v3.0 统一模块</span>）</h3>
             <ul class="plain-list">
-              <li>主线固件 <strong>B108</strong>（<code>EG165099.BIN</code>，内部 01.50.01）+ 卡上模块 <code>Z5APP.BIN</code>（174,244 B）</li>
+              <li>主线固件 <strong>B108</strong>（<code>EG165099.BIN</code>，内部 01.50.01）+ 卡上模块 <code>Z5APP.BIN</code>（v3.0.0 p3k，156,296 B）</li>
               <li>
                 <strong>v2.0.0 新增</strong>：宽区域 AF（L/S）主体识别、机内 3D LUT 实时取景预览、
                 机内柔焦（白柔/黑柔）、人像美颜磨皮、照片 i 菜单第 2 页与 <code>f1</code> 42 行、
                 内置汉字字库、视频码率与连拍定格。
               </li>
               <li>v2.1.0 起上游 <code>main</code> 源码快照合并到 <code>upstream/wonder-lantern-z5/</code>（0aef90d，MIT）。</li>
-              <li><strong>v2.2.0 加入 NP3 胶片配方</strong>（<code>NP3/FC01–FC04.NP3</code>）：主线不自动导入，用原厂「管理优化校准 → 从卡载入」载入 C-1…C-4 即可。</li>
-              <li>历史线 1.9.x 保留（固件 1.99 + 模块 r55，含 <code>FILM → Color</code> 自动导入）；主线与历史线的固件/模块不能混搭。</li>
+              <li><strong>v3.0.0 合并本项目能力</strong>：<code>FILM → Color</code> 自动导入 <code>NIKON\CUSTOMPC\FC01–FC04.NP3</code> 到 C-1…C-4，新增黄金比例/对角线辅助构图；照片 i 菜单第 2 页实机通过。</li>
+              <li>历史线 1.9.x 保留（固件 1.99 + 模块 r55）；主线与历史线的固件/模块不能混搭。</li>
               <li>删除 <code>Z5APP.BIN</code> 即回到原厂行为（钩子仍在但不生效）。</li>
             </ul>
           </article>
@@ -813,7 +813,7 @@
               <div><dt>固件基础</dt><dd>C 1.50（<code>Z_5_0150.bin</code>）</dd></div>
               <div><dt>主线源码</dt><dd><code>upstream/wonder-lantern-z5/</code>（0aef90d，MIT）</dd></div>
               <div><dt>主线固件</dt><dd>B108（<code>EG165099.BIN</code>，内部 01.50.01）</dd></div>
-              <div><dt>项目版本</dt><dd>v2.2.0（Release 标签；1.9.x 为历史线）</dd></div>
+              <div><dt>项目版本</dt><dd>v3.0.0（Release 标签；1.9.x 为历史线）</dd></div>
               <div><dt>已验证机型</dt><dd>Z 5（真机）；掩码表对 E6 其他机型做过解密验证</dd></div>
             </dl>
           </article>
@@ -903,27 +903,28 @@
           <article class="step">
             <div class="step-label">
               <span class="step-no">Step 5</span>
-              <span class="step-title">安装扩展（v2.2）</span>
+              <span class="step-title">安装扩展（v3.0）</span>
             </div>
             <div class="step-content">
               <ol class="install-list">
                 <li>
-                  从 <a href="https://github.com/11ly322/nextz5-fw/releases/tag/v2.2.0" target="_blank" rel="noopener">v2.2.0 Release</a>
-                  下载资产；固件与卡模块与 v2.1.0 相同（哈希不变）。首次安装需要刷一次
-                  B108 固件（<code>EG165099.BIN</code>，内部 01.50.01），再换 B113 卡模块（174,244 B）。
+                  从 <a href="https://github.com/11ly322/nextz5-fw/releases/tag/v3.0.0" target="_blank" rel="noopener">v3.0.0 Release</a>
+                  下载资产；首次安装需要刷一次 B108 固件（<code>EG165099.BIN</code>，内部 01.50.01），
+                  再换统一卡模块 <code>Z5APP.BIN</code>（156,296 B）；已是 B113 的可只换卡模块。
                 </li>
                 <li>
-                  把 <code>Z5APP.BIN</code> 覆盖到卡根目录；卡上建 <code>A:\LUT\</code>，放入
-                  <code>1.WL3 … 9.WL3</code>；把 <code>NP3/FC01–FC04.NP3</code> 放到
-                  <code>A:\NIKON\CUSTOMPC\</code>。
+                  把 <code>Z5APP.BIN</code> 覆盖到卡根目录；卡上建 <code>LUT\</code>，放入
+                  <code>1.WL3 … 10.WL3</code>；把 <code>FC01–FC04.NP3</code> 放到
+                  <code>NIKON\CUSTOMPC\</code>（模块在 <code>FILM → Color</code> 时自动导入）。
                 </li>
                 <li>
-                  冷启动后设定菜单出现「扩展功能 / 连拍提速 / 保存测试记录」；再用
-                  「管理优化校准 → 载入/保存 → 从卡载入」把 FC01–FC04 载入 C-1…C-4。
+                  冷启动后设定菜单出现「扩展功能 / 连拍提速 / 保存测试记录」；NP3 配方在
+                  <code>FILM → Color</code> 时由模块自动写入 C-1…C-4，也可继续用
+                  「管理优化校准 → 从卡载入」。
                 </li>
               </ol>
               <p class="release-note">
-                完整步骤见 Release 中的 <code>INSTALL-zh.md</code>；LUT 格式、菜单与排错见
+                完整步骤见 Release 中的 <code>README.md</code>；LUT 格式、菜单与排错见
                 <a href="https://github.com/11ly322/nextz5-fw/blob/main/docs/LUT.md" target="_blank" rel="noopener">docs/LUT.md</a>，自定义 LUT 见 <a href="https://github.com/11ly322/nextz5-fw/blob/main/docs/IMPORT_LUT.md" target="_blank" rel="noopener">docs/IMPORT_LUT.md</a>，
                 逐项功能见
                 <a href="https://github.com/11ly322/nextz5-fw/blob/main/docs/EXTENSIONS.md" target="_blank" rel="noopener">docs/EXTENSIONS.md</a>。
