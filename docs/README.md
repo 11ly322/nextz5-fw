@@ -9,6 +9,7 @@
 | [FORMAT.md](FORMAT.md) | 容器与模块格式、CRC 约定、字段表 |
 | [DIGEST.md](DIGEST.md) | 头部摘要链、EXPEED 6 KDF、加载基址 |
 | [PATCHES.md](PATCHES.md) | 常用补丁位：verify、900 s、24 h、码率表、代码空洞 |
+| [BVR_PROTOCOL.md](BVR_PROTOCOL.md) | BVR 防抖协议研究：线格式、方法表、真机注入实验与像素变化可行性结论 |
 
 ## 刷机与恢复
 
