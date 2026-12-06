@@ -67,7 +67,7 @@ v1.2 起，Release 提供**完整可安装包**：集成固件 + 卡上模块 `Z
 > 架构要点：固件只保留很小的钩子；功能代码在卡上的 `Z5APP.BIN`。
 > 删掉 `Z5APP.BIN` 相机即回到原厂行为（钩子仍在但不生效）。
 
-### 主线：WonderLantern B113（v2.0.0 起，v2.1.0 合并源码）
+### 主线：WonderLantern B113（v2.0.0 起）
 
 本项目以 **WonderLantern/wonder-lantern-z5** 为主线。v2.1.0 起把上游 `main` 的完整
 源码快照合并进仓库 `upstream/wonder-lantern-z5/`（commit `0aef90d`，MIT）；发布资产为
@@ -76,9 +76,12 @@ B108 固件（`EG165099.BIN`，内部 `Ver.01.50.01`，本机重建 `2427efaa…
 3D LUT 实时取景预览、机内柔焦（白柔/黑柔）、人像美颜磨皮、照片 i 菜单第 2 页与
 `f1` 42 行、固件内置汉字字库、视频码率、连拍定格等。
 
-1.9.x（1.99 固件 + r55 模块）是历史线，保留发布资产与 `LUT设置` / `柔光设置`、
-NP3 胶片配方；**NP3 在主线暂不支持**。主线与历史线的固件/模块不能混搭。来源、
-可复现性、限制与回退见 **[docs/MAINLINE.md](docs/MAINLINE.md)**。
+1.9.x（1.99 固件 + r55 模块）是历史线，保留发布资产与 `LUT设置` / `柔光设置`，
+以及 NP3 的**自动导入**（`FILM → Color` 1–4 档）。主线不自动导入 NP3，但提供同一批
+配方文件（Release 的 `NP3/`、仓库 `presets/np3/`）：用相机原厂
+「管理优化校准 → 载入/保存 → 从卡载入」把 `FC01–FC04.NP3` 载入 C-1…C-4 即可，
+载入后保存在机内，两条线都能直接选 C-1…C-4 使用。主线与历史线的固件/模块不能混搭。
+来源、可复现性、限制与回退见 **[docs/MAINLINE.md](docs/MAINLINE.md)**。
 
 ---
 
@@ -157,6 +160,7 @@ python tools/mkrollback.py --main MAIN.BIN --eg EG165096.BIN -o EG165099.BIN
 | [tools/](tools/) | Python CLI（仅标准库）与 Windows 打包工具 |
 | [masks/](masks/) | 从固件恢复的 XOR 掩码表 |
 | [presets/lut/](presets/lut/) | 九个机内 LUT 预设（`1.WL3L … 9.WL3L`） |
+| [presets/np3/](presets/np3/) | 四份 NP3 胶片配方（`FC01.NP3 … FC04.NP3`，主线上用原厂「从卡载入」） |
 | [upstream/](upstream/) | 上游主线源码快照 `upstream/wonder-lantern-z5/`（`0aef90d`，MIT，只读基线） |
 | [docs/](docs/) | 文档，索引见 [docs/README.md](docs/README.md) |
 | [docs/releases/](docs/releases/) | 各版本发布说明 |
@@ -187,12 +191,12 @@ python tools/mkrollback.py --main MAIN.BIN --eg EG165096.BIN -o EG165099.BIN
 | 主线源码 | `upstream/wonder-lantern-z5/`（上游 `main`，`0aef90d`，MIT） |
 | 主线固件 | **B108**（`2427efaa…`，v2.0.0 起；内部 `01.50.01`，以 `EG165099.BIN` 分发） |
 | 历史线固件 | **1.99**（`76162001…`，v1.3–v1.9.2） |
-| 最新发布 | **v2.1.0**（主线源码合并）／ v2.0.0（主线功能） |
+| 最新发布 | **v2.2.0**（主线 NP3 配方）／ v2.1.0（主线源码合并） |
 | 卡上模块 | `Z5APP.BIN`：主线 B113 174,244 B（`decac246…`）／ 历史线 r55 127,984 B（`b7833637…`） |
 | 已验证机型 | Z 5（真机）；掩码表对 EXPEED 6 其它机型做过解密验证 |
 
 > **主线 + 历史线**：主线（上游 B113，含宽区域 AF / LUT 实时预览 / 磨皮等）与历史线
-> 1.9.x（本项目自有功能，含 NP3 胶片配方）。固件与卡模块必须成对使用；固件版本 ≠ 项目版本。
+> 1.9.x（本项目自有功能，含 NP3 的 `FILM → Color` 自动导入）。固件与卡模块必须成对使用；固件版本 ≠ 项目版本。
 
 ---
 
@@ -282,6 +286,7 @@ python tools/decrypt.py <官方 Z_5_0150.bin> -o a.dec
 
 | Release | 内容 |
 | --- | --- |
+| v2.2.0 | **主线 NP3 胶片配方**：随发布提供 `NP3/FC01–FC04.NP3`，用原厂「管理优化校准 → 从卡载入」载入 C-1…C-4；固件/模块与 v2.1.0 相同 |
 | v2.1.0 | **合并上游主线源码**：`upstream/wonder-lantern-z5/`（`0aef90d`，MIT）；发布资产与 v2.0.0 相同（固件/模块哈希不变） |
 | v2.0.0 | **主线功能**：同步上游 B113（B108 固件 + B113 模块）；宽区域 AF 主体识别、LUT 取景预览、柔焦、美颜磨皮、i 菜单第 2 页等 |
 | v1.9.2 | 机内柔光（白柔/黑柔 × 三档），独立 `柔光设置` 菜单；模块 r55（历史线） |

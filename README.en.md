@@ -60,8 +60,12 @@ v2.0.0 makes upstream B113 the mainline: firmware B108 (internal `01.50.01`, shi
 subject detection, live-view 3D LUT preview, soft focus, skin softening, i-menu page 2, a
 larger built-in font set, video bitrate and burst options. From v2.1.0 the complete upstream
 `main` tree is vendored under `upstream/wonder-lantern-z5/` (commit `0aef90d`, MIT).
-The 1.9.x line is kept as a legacy line; mainline and legacy firmware/modules must not be
-mixed. Sources, limits and rollback: [docs/MAINLINE.md](docs/MAINLINE.md).
+The 1.9.x line is kept as a legacy line. NP3 film recipes are shipped in the release
+`NP3/` folder and in `presets/np3/`: the mainline does not auto-import them, but the camera's
+own 「管理优化校准 → 载入/保存 → 从卡载入」(Manage Picture Control → Load/save → Load from
+card) loads `FC01–FC04.NP3` into C-1…C-4 once, after which both lines can select them.
+Mainline and legacy firmware/modules must not be mixed.
+Sources, limits and rollback: [docs/MAINLINE.md](docs/MAINLINE.md).
 
 ## Usage
 
