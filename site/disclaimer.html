@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>免责声明 — NextZ5</title>
+  <meta name="description" content="NextZ5 免责声明：修改固件的风险、独立项目与商标关系、固件版权与数据边界、合规使用、无担保与责任限制、第三方许可。">
+  <meta name="theme-color" content="#0a0b0d">
+  <link rel="canonical" href="https://11ly322.github.io/nextz5-fw/disclaimer.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NextZ5">
+  <meta property="og:title" content="免责声明 — NextZ5">
+  <meta property="og:description" content="修改固件可能导致设备变砖、数据丢失与保修失效。使用前请完整阅读。">
+  <meta property="og:url" content="https://11ly322.github.io/nextz5-fw/disclaimer.html">
+  <meta property="og:image" content="https://11ly322.github.io/nextz5-fw/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("nextz5-theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+    } catch (error) {}
+    if (!location.search.includes("noanim")) {
+      document.documentElement.classList.add("js");
+    }
+  </script>
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body class="page-disclaimer">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="NextZ5 首页">
+        <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+          <rect x=".5" y=".5" width="35" height="35" rx="10" fill="#f4b860"/>
+          <circle cx="18" cy="18" r="9.6" fill="none" stroke="#161006" stroke-width="1.8"/>
+          <circle cx="18" cy="18" r="4.4" fill="none" stroke="#161006" stroke-width="1.3" opacity=".55"/>
+          <circle cx="18" cy="18" r="1.7" fill="#161006"/>
+          <g stroke="#161006" stroke-width="1.4" stroke-linecap="round" opacity=".8">
+            <path d="M18 5.8v3"/><path d="M18 27.2v3"/><path d="M5.8 18h3"/><path d="M27.2 18h3"/>
+            <path d="M9.4 9.4l2.1 2.1"/><path d="M24.5 24.5l2.1 2.1"/><path d="M26.6 9.4l-2.1 2.1"/><path d="M11.5 24.5l-2.1 2.1"/>
+          </g>
+        </svg>
+        <span class="brand-text"><strong>NextZ5</strong><small>Z5 FIRMWARE LAB</small></span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="主导航">
+        <a href="index.html#overview">概览</a>
+        <a href="index.html#features">功能</a>
+        <a href="guide.html">教程</a>
+        <a href="index.html#download">下载</a>
+        <a href="disclaimer.html" class="is-active">免责声明</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="gh-link" href="https://github.com/11ly322/nextz5-fw" target="_blank" rel="noopener" aria-label="GitHub 仓库">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.1 3.29 9.42 7.86 10.95.58.1.79-.25.79-.56v-2.17c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换到浅色模式" title="切换到浅色模式">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 13.2A8.6 8.6 0 1 1 10.8 3.2a6.9 6.9 0 0 0 10 10z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="main-nav" aria-label="打开菜单">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <section class="warning-hero">
+      <div class="container">
+        <div class="warning-card">
+          <div class="warning-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.8 19a1.5 1.5 0 0 0 1.3 2h15.8a1.5 1.5 0 0 0 1.3-2L12 3z"/><path d="M12 9v5M12 18v.01"/></svg>
+          </div>
+          <div class="warning-copy">
+            <p class="eyebrow">Disclaimer · 使用前必读</p>
+            <h1>修改固件有风险。</h1>
+            <p>
+              NextZ5 是一套修改 Nikon Z 5 固件与卡上模块的研究工具。它可以让相机获得新功能，也可能让相机无法开机。<br>
+              请只在你自己拥有的设备上、在你能承担损失的前提下使用。<br>
+              如果你不接受本页条件，请不要下载或使用本项目。
+            </p>
+            <div class="legal-meta">
+              <span class="tag">生效日期 2026-12-05</span>
+              <span class="tag">版本 v1.8.0</span>
+              <span class="tag tag-danger">风险自担</span>
+              <span class="tag">非尼康官方</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="risk-grid">
+          <div class="risk-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M9 6h6M12 9v5M12 17v.01"/></svg>
+            <h3>设备变砖</h3>
+            <p>刷写中断、错误文件或硬件异常都可能让相机无法开机。</p>
+          </div>
+          <div class="risk-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z"/><path d="M4 7v5c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12v5c0 1.7 3.6 3 8 3s8-1.3 8-3v-5"/></svg>
+            <h3>数据丢失</h3>
+            <p>设置、卡上文件与未备份的照片可能在操作中丢失。</p>
+          </div>
+          <div class="risk-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 7.6 8 9 4.6-1.4 8-4.5 8-9V6l-8-3z"/><path d="M9 9l6 6M15 9l-6 6"/></svg>
+            <h3>保修失效</h3>
+            <p>修改固件可能被厂商视为非授权改动，影响保修与官方支持。</p>
+          </div>
+          <div class="risk-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4M12 16v.01"/><path d="M4.5 19.5 19.5 4.5" opacity=".5"/></svg>
+            <h3>无官方支持</h3>
+            <p>本项目与尼康无关；尼康不会为修改后的固件提供支持。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container doc-layout">
+      <aside class="doc-toc" aria-label="本页目录">
+        <p class="toc-title">On this page</p>
+        <ul class="toc-list">
+          <li><a data-toc-link href="#summary">01 一句话总结</a></li>
+          <li><a data-toc-link href="#risk">02 风险自担</a></li>
+          <li><a data-toc-link href="#trademark">03 独立项目与商标</a></li>
+          <li><a data-toc-link href="#copyright">04 固件版权与数据边界</a></li>
+          <li><a data-toc-link href="#compliance">05 合规使用</a></li>
+          <li><a data-toc-link href="#warranty">06 无担保与责任限制</a></li>
+          <li><a data-toc-link href="#licenses">07 第三方组件与许可</a></li>
+          <li><a data-toc-link href="#safety">08 安全使用建议</a></li>
+          <li><a data-toc-link href="#contact">09 联系与下架</a></li>
+        </ul>
+        <div class="toc-note">
+          <strong>完整声明</strong>
+          另见仓库 <a href="https://github.com/11ly322/nextz5-fw/blob/main/NOTICE.md" target="_blank" rel="noopener">NOTICE.md</a> 与 <a href="https://github.com/11ly322/nextz5-fw/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a>。
+        </div>
+      </aside>
+
+      <div class="doc-content">
+        <details class="toc-mobile">
+          <summary>本页目录 <span>9 节</span></summary>
+          <ul class="toc-list">
+            <li><a data-toc-link href="#summary">01 一句话总结</a></li>
+            <li><a data-toc-link href="#risk">02 风险自担</a></li>
+            <li><a data-toc-link href="#trademark">03 独立项目与商标</a></li>
+            <li><a data-toc-link href="#copyright">04 固件版权与数据边界</a></li>
+            <li><a data-toc-link href="#compliance">05 合规使用</a></li>
+            <li><a data-toc-link href="#warranty">06 无担保与责任限制</a></li>
+            <li><a data-toc-link href="#licenses">07 第三方组件与许可</a></li>
+            <li><a data-toc-link href="#safety">08 安全使用建议</a></li>
+            <li><a data-toc-link href="#contact">09 联系与下架</a></li>
+          </ul>
+        </details>
+
+        <article class="prose">
+          <!-- 01 -->
+          <section class="doc-section" id="summary" data-doc-section>
+            <h2><span class="num">01</span>一句话总结</h2>
+            <ul>
+              <li>NextZ5 是<strong>独立研究项目</strong>，与尼康公司无隶属、授权、认可或支持关系。</li>
+              <li>只在你<strong>拥有</strong>的 Nikon Z 5 上使用，只使用你<strong>合法取得</strong>的官方固件。</li>
+              <li>修改固件可能导致<strong>设备变砖、数据丢失、保修失效</strong>；风险由操作者承担。</li>
+              <li>本项目<strong>不提供、不镜像</strong>官方固件，也不提供版权破解或硬件保险绕过。</li>
+              <li>软件按<strong>“现状”</strong>提供，不附带任何明示或暗示担保。</li>
+            </ul>
+            <div class="callout callout-danger">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.8 19a1.5 1.5 0 0 0 1.3 2h15.8a1.5 1.5 0 0 0 1.3-2L12 3z"/><path d="M12 9v5M12 18v.01"/></svg>
+              <div>
+                <span class="callout-title">请先确认你能接受最坏结果</span>
+                <p>如果相机变砖的损失对你不可接受，或者相机是租赁、借用、他人所有，请不要使用本项目。</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 02 -->
+          <section class="doc-section" id="risk" data-doc-section>
+            <h2><span class="num">02</span>风险自担</h2>
+            <p>修改固件、刷入自制模块、从卡上加载模块，都是对相机原厂状态的改动。可能发生的后果包括但不限于：</p>
+            <ul>
+              <li><strong>设备变砖</strong>：相机黑屏、无法开机、无法进菜单或 USB 不识别。</li>
+              <li><strong>数据丢失</strong>：设置、卡上文件或未备份的照片损坏或丢失。</li>
+              <li><strong>保修失效</strong>：厂商可能拒绝为修改过的设备提供保修或有偿维修。</li>
+              <li><strong>功能异常</strong>：菜单错乱、拍摄中断、耗电异常、回放异常等。</li>
+              <li><strong>不可完全恢复</strong>：部分子模块或引导区可能无法只靠软件恢复。</li>
+            </ul>
+            <p>
+              刷写过程中的<strong>断电、拔卡、电量不足、卡仓打开</strong>都会放大风险。
+              请使用满电电池、可靠读卡器与来源明确的文件，并全程不要触碰相机。
+            </p>
+            <p>
+              作者与本项目贡献者不对任何直接或间接损失负责，包括但不限于设备损坏、数据丢失、
+              拍摄延误、商业损失与维修费用。SAPP 救援流程也只覆盖特定情况，<strong>不是“永不砖”的保险</strong>。
+            </p>
+            <div class="callout callout-warn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.8 19a1.5 1.5 0 0 0 1.3 2h15.8a1.5 1.5 0 0 0 1.3-2L12 3z"/><path d="M12 9v5M12 18v.01"/></svg>
+              <div>
+                <span class="callout-title">不要在这些场景使用</span>
+                <p>重要拍摄任务前、租赁或借用的相机、你无法承担维修费用的设备、没有备份的存储卡。</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 03 -->
+          <section class="doc-section" id="trademark" data-doc-section>
+            <h2><span class="num">03</span>独立项目与商标</h2>
+            <p>
+              NextZ5 是<strong>独立研究项目</strong>，与尼康公司（Nikon Corporation）无任何隶属、授权、认可或支持关系。
+              本网站不是尼康官网，本项目也不是尼康官方工具。
+            </p>
+            <p>
+              “Nikon”“Z 5”“EXPEED”等名称是其各自权利人的商标。本项目仅在描述兼容性时使用这些名称，
+              不主张对上述商标的任何权利，也不暗示任何官方背书。请勿把本项目误认为官方固件或官方服务。
+            </p>
+            <p>
+              本网站与 Release 中的标志、图形与文案由本项目自行设计或来自注明许可的第三方，
+              不使用尼康商标作为项目标识。
+            </p>
+          </section>
+
+          <!-- 04 -->
+          <section class="doc-section" id="copyright" data-doc-section>
+            <h2><span class="num">04</span>固件版权与数据边界</h2>
+            <p>
+              相机固件是尼康的版权作品。本项目的<strong>代码仓库不包含</strong>以下内容：
+            </p>
+            <ul>
+              <li>Nikon 官方固件（原始或修改后的完整镜像）；</li>
+              <li>解密后的完整镜像（<code>.dec</code>）；</li>
+              <li>相机内存 dump、NAND / 固件转储；</li>
+              <li>厂商私钥、签名密钥或任何认证凭据。</li>
+            </ul>
+            <p>仓库包含的是分析得到的事实数据与自行编写的工具，例如：</p>
+            <ul>
+              <li><code>masks/z5_xor_tables.json</code>：从固件恢复的 XOR 掩码常量。它是对称掩码，不是非对称私钥；单独持有它无法重建固件，只能配合你自备的官方升级包完成解密与校验。</li>
+              <li>文档中的偏移、地址、结构字段与短十六进制片段：用于说明格式与补丁位置，不构成可还原的固件代码。</li>
+              <li><code>tools/sapp/SAPP.BIN</code>：本项目自行构建的 CA73 MAIN 救援程序，不是尼康固件。</li>
+            </ul>
+            <p>
+              Release 提供的是基于公开补丁数据独立构建的模块、卡上文件与预设，以及上游以 MIT 许可分发的卡上模块。
+              <strong>官方固件本体请从尼康官网自行下载</strong>；本项目不会提供、镜像或链接官方固件的下载。
+              固件的版权与许可条款仍归尼康所有，本项目不授予任何固件版权或商标使用权。
+            </p>
+          </section>
+
+          <!-- 05 -->
+          <section class="doc-section" id="compliance" data-doc-section>
+            <h2><span class="num">05</span>合规使用</h2>
+            <p>你需要在下载或使用前自行确认当地法律、尼康软件许可条款与设备保修政策。特别需要注意：</p>
+            <ul>
+              <li><strong>反规避条款</strong>：部分司法辖区对规避技术措施的工具或数据有额外限制。</li>
+              <li><strong>出口与再分发</strong>：不要向受制裁地区或个人提供本项目，也不要分发来源不明的固件。</li>
+              <li><strong>版权与商标</strong>：不要移除版权声明，不要把修改后的固件冒充官方固件出售或分发。</li>
+              <li><strong>设备所有权</strong>：只在你有权修改的设备上操作；不要未经允许修改他人的相机。</li>
+            </ul>
+            <p>
+              本项目不鼓励、也不支持任何违反当地法律、设备许可条款或他人权益的用法。
+              本页内容不构成法律意见；如有疑问，请咨询当地专业人士。
+            </p>
+          </section>
+
+          <!-- 06 -->
+          <section class="doc-section" id="warranty" data-doc-section>
+            <h2><span class="num">06</span>无担保与责任限制</h2>
+            <p>
+              本项目按<strong>“现状”</strong>提供，不附带任何明示或暗示担保，包括但不限于适销性、
+              特定用途适用性、权利完整性、不侵权与无错误担保。作者与贡献者不保证工具或固件模块
+              在任何相机、存储卡或系统上可用，也不保证操作不会造成损失。
+            </p>
+            <p>
+              在适用法律允许的最大范围内，作者与贡献者不对使用或无法使用本项目造成的任何直接、
+              间接、偶然、特殊、惩罚性或后果性损失承担责任，包括但不限于设备损坏、数据丢失、
+              利润损失、拍摄延误与第三方索赔。
+            </p>
+            <p>
+              若某些司法辖区不允许排除特定担保或限制特定责任，则上述条款在该辖区范围内按法律要求适用，
+              其余条款仍然有效。
+            </p>
+          </section>
+
+          <!-- 07 -->
+          <section class="doc-section" id="licenses" data-doc-section>
+            <h2><span class="num">07</span>第三方组件与许可</h2>
+            <p>本项目建立在上游开源工作之上。各部分的许可范围如下：</p>
+            <div class="table-wrap license-table">
+              <table>
+                <thead><tr><th>组件</th><th>来源</th><th>许可</th></tr></thead>
+                <tbody>
+                  <tr><td>NextZ5 自写代码与文档</td><td>本项目</td><td>MIT</td></tr>
+                  <tr><td>Z5 Extensions（钩子数据、卡上模块、音效）</td><td><a href="https://github.com/WonderLantern/wonder-lantern-z5" target="_blank" rel="noopener">WonderLantern/wonder-lantern-z5</a>，B47</td><td>MIT</td></tr>
+                  <tr><td>z5mod（模块加载器 / SDK）</td><td><a href="https://github.com/youyli03/z5mod" target="_blank" rel="noopener">youyli03/z5mod</a></td><td>MIT</td></tr>
+                  <tr><td>Noto Sans / Noto Sans CJK SC</td><td>The Noto Project Authors / Adobe-Google</td><td>SIL OFL 1.1</td></tr>
+                  <tr><td>z5-qemu（仅研究参考，未分发二进制）</td><td><a href="https://github.com/WonderLantern/z5-qemu" target="_blank" rel="noopener">WonderLantern/z5-qemu</a></td><td>GPL-2.0-or-later</td></tr>
+                  <tr><td>Nikon 固件</td><td>尼康公司</td><td>不属于本项目许可范围</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              上游 <code>NOTICE.md</code> 要求不要分发其生成的 <code>EG165050.BIN</code>；本项目发布的模块是用公开补丁数据
+              独立重建的合并件。完整来源、差异与校验方法见仓库
+              <a href="https://github.com/11ly322/nextz5-fw/blob/main/NOTICE.md" target="_blank" rel="noopener">NOTICE.md</a>
+              与 <a href="https://github.com/11ly322/nextz5-fw/tree/main/docs" target="_blank" rel="noopener">docs/</a>。
+              MIT 许可仅覆盖软件本身，不授予任何固件版权或商标使用权。
+            </p>
+          </section>
+
+          <!-- 08 -->
+          <section class="doc-section" id="safety" data-doc-section>
+            <h2><span class="num">08</span>安全使用建议</h2>
+            <p>如果你决定继续，请把下面这份清单当作最低要求：</p>
+            <div class="checklist" data-checklist="safety">
+              <label class="check"><input type="checkbox" data-check="battery"><span class="check-box"></span><span>电池充满；刷写全程连接可靠电源或保持高电量。</span></label>
+              <label class="check"><input type="checkbox" data-check="backup"><span class="check-box"></span><span>照片、卡上模块、设置文件与 LUT 已备份到电脑。</span></label>
+              <label class="check"><input type="checkbox" data-check="one"><span class="check-box"></span><span>一次只改一类补丁 / 一个文件，确认可用后再叠加。</span></label>
+              <label class="check"><input type="checkbox" data-check="single"><span class="check-box"></span><span>更新时卡根只放一个 <code>.BIN</code>，不同时放整包与裸模块。</span></label>
+              <label class="check"><input type="checkbox" data-check="rollback"><span class="check-box"></span><span>保留官方固件与一份已知可用的旧模块，作为回滚件。</span></label>
+              <label class="check"><input type="checkbox" data-check="timing"><span class="check-box"></span><span>不在重要拍摄前操作；刷写中不断电、不拔卡、不开卡仓。</span></label>
+              <div class="checklist-progress">
+                <div class="checklist-bar"><span></span></div>
+                <span class="checklist-count">00 / 06</span>
+              </div>
+            </div>
+            <p>
+              相机异常时，先移除卡上的 <code>Z5APP.BIN</code> 再判断；卡模块不会影响升级通道本身。
+              如果黑屏且无法进入 SAPP，停止软件恢复，联系尼康维修或具备硬件 NOR 恢复能力的维修点。
+            </p>
+          </section>
+
+          <!-- 09 -->
+          <section class="doc-section" id="contact" data-doc-section>
+            <h2><span class="num">09</span>联系与下架</h2>
+            <p>
+              如果你是权利人，认为本项目的内容侵犯了你的权益，请通过
+              <a href="https://github.com/11ly322/nextz5-fw/issues" target="_blank" rel="noopener">GitHub Issues</a>
+              联系并附上具体路径与权利证明。我们会在核实后处理。
+            </p>
+            <p>
+              本项目不鼓励、也不支持任何违反当地法律或设备许可条款的用法。
+              本页可能随版本更新；以仓库中的 <code>NOTICE.md</code> 与发布说明为准。
+            </p>
+
+            <div class="doc-end">
+              <h3>了解风险后，再开始。</h3>
+              <p class="small">最后更新：2026-12-05 · 适用于 v1.8.0。本页为风险告知，不构成法律意见。</p>
+              <div class="doc-end-actions">
+                <a class="btn btn-primary" href="guide.html">阅读使用教程</a>
+                <a class="btn btn-ghost" href="index.html">返回首页</a>
+                <a class="btn btn-ghost" href="https://github.com/11ly322/nextz5-fw/blob/main/NOTICE.md" target="_blank" rel="noopener">完整 NOTICE</a>
+              </div>
+            </div>
+          </section>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="NextZ5 首页">
+            <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+              <rect x=".5" y=".5" width="35" height="35" rx="10" fill="#f4b860"/>
+              <circle cx="18" cy="18" r="9.6" fill="none" stroke="#161006" stroke-width="1.8"/>
+              <circle cx="18" cy="18" r="4.4" fill="none" stroke="#161006" stroke-width="1.3" opacity=".55"/>
+              <circle cx="18" cy="18" r="1.7" fill="#161006"/>
+              <g stroke="#161006" stroke-width="1.4" stroke-linecap="round" opacity=".8">
+                <path d="M18 5.8v3"/><path d="M18 27.2v3"/><path d="M5.8 18h3"/><path d="M27.2 18h3"/>
+                <path d="M9.4 9.4l2.1 2.1"/><path d="M24.5 24.5l2.1 2.1"/><path d="M26.6 9.4l-2.1 2.1"/><path d="M11.5 24.5l-2.1 2.1"/>
+              </g>
+            </svg>
+            <span class="brand-text"><strong>NextZ5</strong><small>Z5 FIRMWARE LAB</small></span>
+          </a>
+          <p>面向 Nikon Z 5 / EXPEED 6 的开源固件容器工具链与扩展集成。独立研究项目，与尼康公司无隶属、授权或支持关系。</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>站内</h4>
+          <ul>
+            <li><a href="index.html#overview">概览</a></li>
+            <li><a href="index.html#features">功能</a></li>
+            <li><a href="guide.html">使用教程</a></li>
+            <li><a href="index.html#download">下载</a></li>
+            <li><a href="disclaimer.html">免责声明</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>资源</h4>
+          <ul>
+            <li><a href="https://github.com/11ly322/nextz5-fw" target="_blank" rel="noopener">GitHub 仓库 ↗</a></li>
+            <li><a href="https://github.com/11ly322/nextz5-fw/releases" target="_blank" rel="noopener">Releases ↗</a></li>
+            <li><a href="https://github.com/11ly322/nextz5-fw/tree/main/docs" target="_blank" rel="noopener">技术文档 ↗</a></li>
+            <li><a href="https://github.com/11ly322/nextz5-fw/issues" target="_blank" rel="noopener">问题反馈 ↗</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>版本</h4>
+          <ul>
+            <li><a href="https://github.com/11ly322/nextz5-fw/releases/tag/v1.8.0" target="_blank" rel="noopener">v1.8.0 · 最新</a></li>
+            <li><a href="https://github.com/11ly322/nextz5-fw/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></li>
+            <li><a href="https://github.com/11ly322/nextz5-fw/blob/main/NOTICE.md" target="_blank" rel="noopener">版权与来源</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-meta">
+        <p>© <span data-year>2026</span> NextZ5 contributors · 非 Nikon 官方产品</p>
+        <p><a class="disclaimer-link" href="disclaimer.html">修改固件有风险，使用前请阅读免责声明</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

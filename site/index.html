@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NextZ5 — Nikon Z 5 开源固件工具链与扩展包</title>
+  <meta name="description" content="NextZ5 是一套面向 Nikon Z 5 的开源固件容器工具链与扩展集成包：解密、校验、重打包官方固件，提供 21 项机身扩展、九个机内 3D LUT 预设与完整安装教程。独立研究项目，与尼康无关。">
+  <meta name="theme-color" content="#0a0b0d">
+  <link rel="canonical" href="https://11ly322.github.io/nextz5-fw/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NextZ5">
+  <meta property="og:title" content="NextZ5 — Nikon Z 5 开源固件工具链与扩展包">
+  <meta property="og:description" content="解密、校验、重打包 Nikon Z 5 官方固件；21 项机身扩展、九个机内 3D LUT 预设。独立研究项目，与尼康无关。">
+  <meta property="og:url" content="https://11ly322.github.io/nextz5-fw/">
+  <meta property="og:image" content="https://11ly322.github.io/nextz5-fw/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NextZ5 — Nikon Z 5 开源固件工具链与扩展包">
+  <meta name="twitter:description" content="21 项机身扩展、九个机内 3D LUT 预设与完整安装教程。">
+  <meta name="twitter:image" content="https://11ly322.github.io/nextz5-fw/assets/img/og.png">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("nextz5-theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+    } catch (error) {}
+    if (!location.search.includes("noanim")) {
+      document.documentElement.classList.add("js");
+    }
+  </script>
+  <script src="assets/js/site.js" defer></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "NextZ5",
+      "url": "https://11ly322.github.io/nextz5-fw/",
+      "description": "面向 Nikon Z 5 的开源固件容器工具链与扩展集成包。",
+      "inLanguage": "zh-CN"
+    }
+  </script>
+</head>
+<body class="page-home">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="NextZ5 首页">
+        <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+          <rect x=".5" y=".5" width="35" height="35" rx="10" fill="#f4b860"/>
+          <circle cx="18" cy="18" r="9.6" fill="none" stroke="#161006" stroke-width="1.8"/>
+          <circle cx="18" cy="18" r="4.4" fill="none" stroke="#161006" stroke-width="1.3" opacity=".55"/>
+          <circle cx="18" cy="18" r="1.7" fill="#161006"/>
+          <g stroke="#161006" stroke-width="1.4" stroke-linecap="round" opacity=".8">
+            <path d="M18 5.8v3"/><path d="M18 27.2v3"/><path d="M5.8 18h3"/><path d="M27.2 18h3"/>
+            <path d="M9.4 9.4l2.1 2.1"/><path d="M24.5 24.5l2.1 2.1"/><path d="M26.6 9.4l-2.1 2.1"/><path d="M11.5 24.5l-2.1 2.1"/>
+          </g>
+        </svg>
+        <span class="brand-text">
+          <strong>NextZ5</strong>
+          <small>Z5 FIRMWARE LAB</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="主导航">
+        <a href="index.html#overview" class="is-active">概览</a>
+        <a href="index.html#features">功能</a>
+        <a href="guide.html">教程</a>
+        <a href="index.html#download">下载</a>
+        <a href="disclaimer.html">免责声明</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="gh-link" href="https://github.com/11ly322/nextz5-fw" target="_blank" rel="noopener" aria-label="GitHub 仓库">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.1 3.29 9.42 7.86 10.95.58.1.79-.25.79-.56v-2.17c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换到浅色模式" title="切换到浅色模式">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 13.2A8.6 8.6 0 1 1 10.8 3.2a6.9 6.9 0 0 0 10 10z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="main-nav" aria-label="打开菜单">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Nikon Z 5 · EXPEED 6 · Open source</p>
+          <h1>让 Z 5<br><span class="accent">更顺手</span>一点。</h1>
+          <p class="hero-lead">
+            NextZ5 是一套面向 <strong>Nikon Z 5</strong> 的开源固件工具链。<br>
+            解密、校验、重打包官方固件，<br>
+            并在机身与 SD 卡两层加入 <strong>21 项</strong>实用功能。
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="guide.html">
+              开始使用
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/11ly322/nextz5-fw" target="_blank" rel="noopener">
+              GitHub 仓库
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h4"/></svg>
+            </a>
+          </div>
+          <div class="hero-meta">
+            <span>v1.8.0</span>
+            <span>固件 1.99</span>
+            <span>MIT License</span>
+            <span>非尼康官方项目</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="vf-card">
+            <div class="vf-screen" role="img" aria-label="机内取景界面示意：三分网格、水平仪、直方图、电量百分比与 LUT 标识">
+              <div class="vf-scene"></div>
+              <div class="vf-shade"></div>
+              <div class="vf-ui">
+                <div class="vf-top">
+                  <span class="vf-chip"><span class="vf-chip-dot"></span>LUT 01 · FILM</span>
+                  <span class="vf-battery">
+                    <span>RAW</span>
+                    <span class="vf-battery-shell"><span class="vf-battery-fill"></span></span>
+                    <span>87%</span>
+                  </span>
+                </div>
+
+                <div class="vf-grid" aria-hidden="true">
+                  <span class="v v1"></span><span class="v v2"></span>
+                  <span class="h h1"></span><span class="h h2"></span>
+                </div>
+                <span class="vf-corner tl"></span><span class="vf-corner tr"></span>
+                <span class="vf-corner bl"></span><span class="vf-corner br"></span>
+                <span class="vf-focus"></span>
+
+                <div class="vf-level" aria-hidden="true">
+                  <span class="vf-level-line"><span class="vf-level-mark"></span></span>
+                  <span class="vf-level-text">−0.3°</span>
+                </div>
+
+                <div class="vf-hist" aria-hidden="true">
+                  <svg viewBox="0 0 112 46" preserveAspectRatio="none">
+                    <path d="M0 41 L0 37 L6 34 L12 36 L18 29 L24 32 L30 25 L36 27 L42 20 L48 22 L54 16 L60 18 L66 12 L72 15 L78 10 L84 13 L90 8 L96 12 L102 6 L108 9 L112 7 L112 46 L0 46 Z" fill="rgba(255,255,255,.16)" stroke="rgba(255,255,255,.62)" stroke-width=".8"/>
+                  </svg>
+                </div>
+
+                <div class="vf-bottom">
+                  <span class="vf-exif"><b>1/125</b><b>F2.8</b><b>ISO 400</b></span>
+                  <span class="vf-mode">A · AF-S</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="float-chip float-chip-a">
+            <strong>21 项功能</strong>
+            <span>机身 + 卡上模块</span>
+          </div>
+          <div class="float-chip float-chip-b">
+            <strong>5 s / 张</strong>
+            <span>快速 3D LUT</span>
+          </div>
+          <p class="vf-caption">取景界面示意 · 网格 / 水平仪 / 直方图 / 电量</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <div class="container">
+      <div class="stats reveal">
+        <div class="stat">
+          <div class="stat-value">21<em>项</em></div>
+          <div class="stat-label">机身扩展功能</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">9<em>个</em></div>
+          <div class="stat-label">机内 3D LUT 预设</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">5<em>s / 张</em></div>
+          <div class="stat-label">快速 LUT 处理</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">116<em>KB</em></div>
+          <div class="stat-label">卡上功能模块</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Architecture -->
+    <section class="section" id="overview">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-copy">
+            <p class="eyebrow">Architecture</p>
+            <h2>固件只留钩子，<br>功能都在卡上。</h2>
+            <p class="lead">
+              机身固件负责“开门”，卡上的 <code>Z5APP.BIN</code> 承载菜单、绘制、触摸与全部功能代码。
+              想暂时停用？删掉卡上的模块，冷启动即可回到原厂扩展行为。
+            </p>
+          </div>
+          <a class="side-link" href="guide.html">查看安装教程</a>
+        </div>
+
+        <div class="arch-grid reveal">
+          <article class="arch-card">
+            <div class="arch-top">
+              <span class="arch-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
+              </span>
+              <span class="tag">01 / FIRMWARE</span>
+            </div>
+            <h3>机身固件</h3>
+            <p class="arch-file">EG165099.BIN · 1.99</p>
+            <p class="arch-desc">
+              写入机身 NAND。只保留启动、UI 与 JPEG 编码路径上的小型钩子，不承载功能代码。
+            </p>
+            <ul class="arch-list">
+              <li>裸模块刷写，只校验模块 CRC</li>
+              <li>34,610,650 B，一次性写入</li>
+              <li>不装卡模块时按原厂逻辑运行</li>
+            </ul>
+            <div class="arch-foot"><span>Nikon Z 5</span><span>34.6 MB</span></div>
+          </article>
+
+          <div class="arch-arrow" aria-hidden="true">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+
+          <article class="arch-card arch-card-teal">
+            <div class="arch-top">
+              <span class="arch-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h7l4 4v14H8z"/><path d="M15 3v5h4"/><path d="M11 3v5M13.5 3v3"/></svg>
+              </span>
+              <span class="tag tag-teal">02 / SD CARD</span>
+            </div>
+            <h3>卡上模块</h3>
+            <p class="arch-file">Z5APP.BIN · r38</p>
+            <p class="arch-desc">
+              放在 SD 卡根目录，开机加载。菜单、绘制、触摸、设置持久化与全部功能代码都在这里。
+            </p>
+            <ul class="arch-list">
+              <li>116,036 B，覆盖即可升级</li>
+              <li>设置保存在 SHUTTER/MENU.DAT</li>
+              <li>删除文件 = 立即停用</li>
+            </ul>
+            <div class="arch-foot"><span>A:\Z5APP.BIN</span><span>116 KB</span></div>
+          </article>
+        </div>
+
+        <div class="arch-note reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5V12a8 8 0 1 1-4.7-7.3"/><path d="m9 11 3 3 8-8"/></svg>
+          <div><strong>回退开关：</strong>删掉卡根 <code>Z5APP.BIN</code> 并冷启动。扩展功能全部消失，不用重刷固件，也不影响拍照。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-copy">
+            <p class="eyebrow">Capabilities</p>
+            <h2>21 项功能，<br>按你的方式拍。</h2>
+            <p class="lead">
+              取景、画质、操作与实验功能。多数功能都能在菜单里单独开关；测试与实验项会明确标注。
+              不需要的功能保持关闭即可，不影响原厂拍摄。
+            </p>
+          </div>
+          <a class="side-link" href="guide.html">阅读使用说明</a>
+        </div>
+
+        <div class="filter-bar reveal" role="group" aria-label="按类别筛选功能">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">全部 <span class="count">21</span></button>
+          <button class="filter-btn" type="button" data-filter="display" aria-pressed="false">取景与显示 <span class="count">9</span></button>
+          <button class="filter-btn" type="button" data-filter="shooting" aria-pressed="false">拍摄与画质 <span class="count">5</span></button>
+          <button class="filter-btn" type="button" data-filter="workflow" aria-pressed="false">操作与效率 <span class="count">6</span></button>
+          <button class="filter-btn" type="button" data-filter="system" aria-pressed="false">系统修复 <span class="count">1</span></button>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card" data-cat="display">
+            <div class="feature-head">
+              <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-5M11 20v-9M15 20v-6M19 20v-12"/></svg></span>
+              <span class="feature-no">01</span>
+            </div>
+            <h3>直方图 + 水平仪同框</h3>
+            <p>按 DISP 切到水平仪页，约 1 秒后直方图出现在同一画面；需要开启“将设置应用于即时取景”。</p>
+            <div class="feature-foot"><span class="feature-path">DISP → 水平仪页</span><span class="badge badge-stable">稳定</span></div>
+          </article>
+
+          <article class="feature-card" data-cat="display">
+            <div class="feature-head">
+              <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16"/></svg></span>
+              <span class="feature-no">02</span>
+            </div>
+            <h3>取景网格 3×3 / 2×2</h3>
+            <p>自定义设定 d8 新增 3×3、2×2（中心十字）与 4×4；切到关闭即恢复原厂网格。</p>
+            <div class="feature-foot"><span class="feature-path">自定义设定 d8</span><span class="badge badge-stable">稳定</span></div>
+          </article>
+
+          <article class="feature-card" data-cat="display">
+            <div class="feature-head">
+              <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><path d="M7 4l-2 16M14 4l-2 16" opacity=".45"/></svg></span>
+              <span class="feature-no">03</span>
+            </div>
+            <h3>照片高光显示（斑马纹）</h3>
+            <p>把原厂视频高光显示用于照片取景；图案亮度在自定义设定 g 组里调整。</p>
+            <div class="feature-foot"><span class="feature-path">扩展功能 · g 组</span><span class="badge badge-stable">稳定</span></div>
+          </article>
+
+          <article class="feature-card" data-cat="display">
+            <div class="feature-head">
+              <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M14 5v14M14 12h6.5"/></svg></span>
+              <span class="feature-no">04</span>
+            </div>
+            <h3>自定义 DISP</h3>
+            <p>DISP0–DISP3 分别配置水平线、直方图与详细信息；LCD 与 EVF 分别记忆页号。</p>
+            <div class="feature-foot"><span class="feature-path">扩展功能 → 自定义 DISP</span><span class="badge badge-stable">稳定</span></div>
+          </article>
+
+          <article class="feature-card" data-cat="display">
+            <div class="feature-head">
+              <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M10 7h4M10 11h4M10 15h2"/></svg></span>
+              <span class="feature-no">05</span>
+            </div>
+            <h3>竖拍显示</h3>
+            <p>取景信息、i 菜单与设置页转为竖版；唤醒后部分元素需要半按快门才出现。</p>
+            <div class="feature-foot"><span class="feature-path">扩展功能 → 竖拍显示</span><span class="badge badge-test">测试</span></div>
+          </article>
+
+          <article class="feature-card" data-cat="display">
+            <div class="feature-head">
+              <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V6.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 11V9.5a1.5 1.5 0 0 1 3 0V11"/><path d="M15 11v-1a1.5 1.5 0 0 1 3 0v5.5c0 3.3-2.2 5.5-5.5 5.5S7 18.8 7 15.5V13a1.5 1.5 0 0 1 3 0"/></svg></span>
+              <span class="feature-no">06</span>
+            </div>
+            <h3>竖拍触控</h3>
+            <p>竖拍时把触摸映射到转正后的界面；可单独关闭，横拍不受影响。</p>
+            <div class="feature-foot"><span class="feature-path">扩展功能 → 竖拍触控</span><span class="badge badge-test">测试</span></div>
+          </article>
+
+          <article class="feature-card" data-cat="display">
+            <div class="feature-head">
+              <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4M20 9V5a1 1 0 0 0-1-1h-4M4 15v4a1 1 0 0 0 1 1h4M20 15v4a1 1 0 0 1-1 1h-4"/><circle cx="12" cy="12" r="3"/></svg></span>
+              <span class="feature-no">07</span>
+            </div>
+            <h3>焦距显示</h3>
+            <p>所有 CPU 镜头都在取景界面显示当前焦距，不再只限电动变焦镜头。</p>
+            <div class="feature-foot"><span class="feature-path">扩展功能 → 焦距显示</span><span class="badge badge-stable">稳定</span></div>
+          </article>
+
+          <article class="feature-card" data-cat="display">
+            <div class="feature-head">
+              <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="16" height="8" rx="2"/><path d="M21 11v2"/><path d="M6 11h7v2H6z" fill="currentColor" stroke="none"/></svg></span>
+              <span class="feature-no">08</span>
+            </div>
+            <h3>电量百分比</h3>
+            <p>电池图标内显示百分比，20% 以下变红；数字使用 Noto 字形离线渲染。</p>
+            <div class="feature-foot"><span class="feature-path">扩展功能 → 电量显示</span><span class="badge badge-stable">稳定</span></div>
+          </article>
+
+          <article class="feature-card" data-cat="display">
+            <div class="feature-head">
+              <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.2 2.2 3.2 5 3.2 8s-1 5.8-3.2 8c-2.2-2.2-3.2-5-3.2-8S9.8 6.2 12 4z"/></svg></span>
+              <span class="feature-no">09</span>
+            </div>
+            <h3>中英文菜单</h3>
+            <p>简繁中文界面显示中文，其它语言显示英文；随系统语言自动切换。</p>
+            <div class="feature-foot"><span class="feature-path">自动</span><span class="badge badge-stable">稳定</span></div>
+          </article>
+
+          <article class="feature-card" data-cat="shooting">
+            <div class="feature-head">
+              <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v14a2 2 0 0 0 2 2h12"/><path d="M3 7h14a2 2 0 0 1 2 2v12"/></svg></span>
+              <span class="feature-no">10</span>
+            </div>
+            <h3>照片画幅 4:3 / 5:4 / 2.33:1</h3>
+            <p>JPG 与 NEF 按比例记录，取景由相机原生裁切；只拍 NEF 时放大回放仍有已知问题。</p>
+            <div class="feature-foot"><span class="feature-path">照片拍摄菜单</span><span class="badge badge-stable">稳定</span></div>
+          </article>
+
+          <article class="feature-card" data-cat="shooting">
+            <div class="feature-head">
+              <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 4v16M16 4v16M4 8h4M4 12h4M4 16h4M16 8h4M16 12h4M16 16h4"/></svg></span>
+              <span class="feature-no">11</span>
+            </div>
+            <h3>胶片颗粒 FILM</h3>
+            <p>FUJI400 / HP5、强度与 NEF XMP 写入；Color 档读取卡上 NP3 配方并映射到 C-1…C-4。</p>
+            <div class="feature-foot"><span class="feature-path">扩展功能 → FILM</span><span class="badge badge-stable">稳定</span></div>
+          </article>
+
+          <article class="feature-card" data-cat="shooting">
+            <div class="feature-head">
+              <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M4 17h10"/><circle cx="17" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg></span>
+              <span class="feature-no">12</span>
+            </div>
+            <h3>机内 3D LUT</h3>
+            <p>对拍出的 JPEG（含机内缩略图）套 17³ LUT；九个预设，快速约 5 s、标准约 12 s 一张。</p>
+            <div class="feature-foot"><span class="feature-path">设定菜单 → LUT</span><span class="badge badge-exp">实验</span></div>
+          </article>
+
+          <article class="feature-card" data-cat="shooting">
+            <div class="feature-head">
+              <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="10" rx="1.5"/><path d="M19 8v10H7"/><path d="M16 4h3a1 1 0 0 1 1 1v3"/></svg></span>
+              <span class="feature-no">13</span>
+            </div>
+            <h3>连拍提速</h3>
+            <p>机械快门间隔约 233→195 ms/张；仅 AF-S，每次开机默认关闭，静音连拍不提速。</p>
+            <div class="feature-foot"><span class="feature-path">扩展功能 → 连拍提速</span><span class="badge badge-test">测试</span></div>
+          </article>
+
+          <article class="feature-card" data-cat="shooting">
+            <div class="feature-head">
+              <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 2M9 3h6"/></svg></span>
+              <span class="feature-no">14</span>
+            </div>
+            <h3>B 门定时</h3>
+            <p>时 / 分 / 秒 / 张数 / 间隔可设；按“开始”退出菜单后约 1.5 秒开始曝光。</p>
+            <div class="feature-foot"><span class="feature-path">照片拍摄菜单</span><span class="badge badge-stable">稳定</span></div>
+          </article>
+
+          <article class="feature-card" data-cat="workflow">
+            <div class="feature-head">
+              <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l4 3V7l-4 3H4z"/><path d="M15 9a4 4 0 0 1 0 6M17.5 6.5a7 7 0 0 1 0 11"/></svg></span>
+              <span class="feature-no">15</span>
+            </div>
+            <h3>自定义快门声音</h3>
+            <p>播放卡上 SHUTTER/1…5.WAV；电子与机械快门分开开关，可调类型、音量并重新载入。</p>
+            <div class="feature-foot"><span class="feature-path">扩展功能 → 快门声音</span><span class="badge badge-stable">稳定</span></div>
+          </article>
+
+          <article class="feature-card" data-cat="workflow">
+            <div class="feature-head">
+              <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="2"/></svg></span>
+              <span class="feature-no">16</span>
+            </div>
+            <h3>扩展功能菜单</h3>
+            <p>设定菜单最后一行集中所有开关，不用记快捷键；没有卡模块时这一项不会出现。</p>
+            <div class="feature-foot"><span class="feature-path">设定菜单最后一行</span><span class="badge badge-stable">稳定</span></div>
+          </article>
+
+          <article class="feature-card" data-cat="workflow">
+            <div class="feature-head">
+              <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
+              <span class="feature-no">17</span>
+            </div>
+            <h3>测试记录</h3>
+            <p>停在问题画面按 OK，写入 Z5LOG/DIAGxx.BIN；20 个文件循环覆盖，只含界面状态，不含照片。</p>
+            <div class="feature-foot"><span class="feature-path">设定菜单最后一行</span><span class="badge badge-stable">稳定</span></div>
+          </article>
+
+          <article class="feature-card" data-cat="workflow">
+            <div class="feature-head">
+              <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><rect x="7" y="15" width="10" height="6" rx="1.5"/></svg></span>
+              <span class="feature-no">18</span>
+            </div>
+            <h3>电脑读取照片加速</h3>
+            <p>移植 Z30 的 mtp-fast，加快 USB 浏览卡上列表；加速幅度尚未量化。</p>
+            <div class="feature-foot"><span class="feature-path">自动</span><span class="badge badge-stable">稳定</span></div>
+          </article>
+
+          <article class="feature-card" data-cat="workflow">
+            <div class="feature-head">
+              <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h7l4 4v14H8z"/><path d="M15 3v5h4"/><path d="M11 3v5M13.5 3v3"/></svg></span>
+              <span class="feature-no">19</span>
+            </div>
+            <h3>双卡 / 慢卡开机加载</h3>
+            <p>开机加载重试 100 ms × 40，双卡与慢卡更可靠；不需要设置。</p>
+            <div class="feature-foot"><span class="feature-path">自动</span><span class="badge badge-stable">稳定</span></div>
+          </article>
+
+          <article class="feature-card" data-cat="workflow">
+            <div class="feature-head">
+              <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v6M15 3v6"/><path d="M6 9h12v3a6 6 0 0 1-12 0V9z"/><path d="M12 18v3"/></svg></span>
+              <span class="feature-no">20</span>
+            </div>
+            <h3>USB 直连 PTP</h3>
+            <p>通过厂商命令 0x9FF0–0x9FF7 读写卡上文件；本发布不附电脑端工具。</p>
+            <div class="feature-foot"><span class="feature-path">PTP 0x9FF0–0x9FF7</span><span class="badge badge-exp">实验</span></div>
+          </article>
+
+          <article class="feature-card" data-cat="system">
+            <div class="feature-head">
+              <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg></span>
+              <span class="feature-no">21</span>
+            </div>
+            <h3>待机唤醒修复</h3>
+            <p>熄屏后立即唤醒，扩展功能不丢失；原厂待机逻辑保持不变。</p>
+            <div class="feature-foot"><span class="feature-path">自动</span><span class="badge badge-fix">修复</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick start -->
+    <section class="section section-tight" id="start">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-copy">
+            <p class="eyebrow">Quick start</p>
+            <h2>从零开始，三步装好。</h2>
+            <p class="lead">第一次安装约 30 分钟，其中大部分时间是在等固件写完。动手前，请先完整读一遍教程与免责声明。</p>
+          </div>
+          <a class="side-link" href="guide.html">完整教程</a>
+        </div>
+
+        <div class="quick-grid">
+          <a class="quick-card reveal" href="guide.html#prepare">
+            <div class="quick-num">01</div>
+            <h3>准备与校验</h3>
+            <p>核对机型、电量与文件哈希，备份卡上原有模块和照片。</p>
+            <span class="quick-link">开始准备 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="quick-card reveal" href="guide.html#flash" style="--delay: .08s">
+            <div class="quick-num">02</div>
+            <h3>刷入固件 1.99</h3>
+            <p>首次安装需要裸模块固件；相机已经在 1.99 就跳过这一步。</p>
+            <span class="quick-link">查看刷写步骤 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="quick-card reveal" href="guide.html#card" style="--delay: .16s">
+            <div class="quick-num">03</div>
+            <h3>放入卡模块</h3>
+            <p>把 Z5APP.BIN、SHUTTER、Z5LOG 与 LUT 放进卡根，冷启动后生效。</p>
+            <span class="quick-link">配置存储卡 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Release -->
+    <section class="section" id="download">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-copy">
+            <p class="eyebrow">Latest release</p>
+            <h2>v1.8.0：更快的一层颜色。</h2>
+            <p class="lead">
+              参数化快速 LUT 把单张处理时间从约 12 秒降到约 5 秒；新增机内「LUT算法」行，
+              并修复标准模式因日志环覆盖 3D 表导致的绿花。
+            </p>
+          </div>
+          <a class="side-link" href="https://github.com/11ly322/nextz5-fw/releases" target="_blank" rel="noopener">全部版本</a>
+        </div>
+
+        <div class="release-panel reveal">
+          <div class="release-intro">
+            <div class="release-version">
+              <span class="tag tag-accent">RELEASE</span>
+              <span>2026-12-05 · v1.8.0</span>
+            </div>
+            <h2>快速 LUT<br>与算法切换。</h2>
+            <p class="lead">只更新卡模块。固件仍为 1.99，已经装过 1.7 / 1.6 的相机不需要重刷。</p>
+            <ul class="release-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                快速模式约 49 指令/像素，约 5 s/张
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                SETUP 第三行可切快速 / 标准
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                修复日志环覆盖 3D 表导致的绿花
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                固件保持 1.99，无需重刷
+              </li>
+            </ul>
+            <div class="release-actions">
+              <a class="btn btn-primary btn-sm" href="https://github.com/11ly322/nextz5-fw/releases/download/v1.8.0/Z5APP.BIN">下载 Z5APP.BIN</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/11ly322/nextz5-fw/releases/tag/v1.8.0" target="_blank" rel="noopener">发布说明</a>
+            </div>
+            <p class="release-note">升级卡模块：覆盖卡根 Z5APP.BIN → 关机 → 拔电池片刻 → 装回开机。</p>
+          </div>
+
+          <div class="release-downloads">
+            <div class="release-downloads-head">
+              <h3>本次下载</h3>
+              <span>GITHUB RELEASES</span>
+            </div>
+            <div class="dl-list">
+              <a class="dl-row" href="https://github.com/11ly322/nextz5-fw/releases/download/v1.8.0/Z5APP.BIN">
+                <span class="dl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></span>
+                <span class="dl-main">
+                  <span class="dl-name">Z5APP.BIN <span class="tag">必需</span></span>
+                  <span class="dl-desc">卡上模块 r38，覆盖到卡根</span>
+                </span>
+                <span class="dl-size">116 KB</span>
+                <span class="dl-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+              </a>
+
+              <a class="dl-row" href="https://github.com/11ly322/nextz5-fw/releases/download/v1.8.0/EG165099.BIN">
+                <span class="dl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>
+                <span class="dl-main">
+                  <span class="dl-name">EG165099.BIN <span class="tag">首次</span></span>
+                  <span class="dl-desc">固件 1.99，首次安装 / 重刷</span>
+                </span>
+                <span class="dl-size">34.6 MB</span>
+                <span class="dl-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+              </a>
+
+              <a class="dl-row" href="https://github.com/11ly322/nextz5-fw/releases/tag/v1.8.0" target="_blank" rel="noopener">
+                <span class="dl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M4 17h10"/><circle cx="17" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg></span>
+                <span class="dl-main">
+                  <span class="dl-name">1.WL3L … 9.WL3L</span>
+                  <span class="dl-desc">九个机内 LUT 预设，放到 A:\LUT\</span>
+                </span>
+                <span class="dl-size">29,500 B × 9</span>
+                <span class="dl-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+              </a>
+
+              <a class="dl-row" href="https://github.com/11ly322/nextz5-fw/releases/download/v1.8.0/SHA256SUMS.txt">
+                <span class="dl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 7.6 8 9 4.6-1.4 8-4.5 8-9V6l-8-3z"/><path d="m8.5 12 2.5 2.5 4.5-4.5"/></svg></span>
+                <span class="dl-main">
+                  <span class="dl-name">SHA256SUMS.txt</span>
+                  <span class="dl-desc">全部资产校验值，下载后先核对</span>
+                </span>
+                <span class="dl-size">1.5 KB</span>
+                <span class="dl-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+              </a>
+
+              <a class="dl-row" href="https://github.com/11ly322/nextz5-fw/releases/download/v1.2.0/Z5Extensions-card.zip">
+                <span class="dl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
+                <span class="dl-main">
+                  <span class="dl-name">Z5Extensions-card.zip <span class="tag">首次配套</span></span>
+                  <span class="dl-desc">MENU.DAT、5 个音效与 20 个日志占位；用 1.8 模块覆盖其中的旧 Z5APP.BIN</span>
+                </span>
+                <span class="dl-size">486 KB</span>
+                <span class="dl-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+              </a>
+            </div>
+
+            <div class="hash-strip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 7.6 8 9 4.6-1.4 8-4.5 8-9V6l-8-3z"/></svg>
+              <span>Z5APP.BIN SHA-256</span>
+              <code>53b3e807…8f8eb6</code>
+            </div>
+            <p class="release-note">本站不托管固件。所有文件由 GitHub Releases 提供；官方固件请从尼康官网自行获取。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toolchain -->
+    <section class="section" id="toolchain">
+      <div class="container tool-grid">
+        <div class="tool-copy reveal">
+          <p class="eyebrow">Toolchain</p>
+          <h2>不只安装包，<br>也是可复现的工具链。</h2>
+          <p class="lead">
+            从官方 <code>Z_5_0150.bin</code> 到可刷写模块，每一步都能自己跑、自己校验。
+            工具只用 Python 标准库，Windows / Linux / macOS 都能工作。
+          </p>
+          <div class="tool-list">
+            <div class="tool-item"><code>decrypt.py</code><p>容器解密为头部 + 明文 body</p></div>
+            <div class="tool-item"><code>verify.py</code><p>目录、模块 CRC 与包 CRC 校验</p></div>
+            <div class="tool-item"><code>mkmodule.py</code><p>payload → 可刷写 EG1650??.BIN</p></div>
+            <div class="tool-item"><code>z5fw.py</code><p>格式库：CRC16、掩码、重打包</p></div>
+          </div>
+        </div>
+
+        <div class="terminal reveal">
+          <div class="terminal-head">
+            <span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="terminal-title">nextz5 — tools</span>
+            <button class="copy-btn" type="button" data-copy style="margin-left:auto">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              <span>复制</span>
+            </button>
+          </div>
+          <div class="terminal-body">
+            <div class="term-line"><span class="prompt">$</span><span class="cmd">python tools/decrypt.py</span><span class="arg">Z_5_0150.bin -o Z_5_0150.dec</span></div>
+            <div class="term-line"><span class="comment"># 官方容器 → 头部 + 明文 body</span></div>
+            <div class="term-gap"></div>
+            <div class="term-line"><span class="prompt">$</span><span class="cmd">python tools/verify.py</span><span class="arg">Z_5_0150.bin</span></div>
+            <div class="term-line"><span class="comment"># 目录 / 模块 CRC / 包 CRC → RESULT: OK</span></div>
+            <div class="term-gap"></div>
+            <div class="term-line"><span class="prompt">$</span><span class="cmd">python tools/mkmodule.py</span><span class="arg">--payload eg1650_015001.bi \</span></div>
+            <div class="term-line"><span class="arg">    --ver 1.51.0 -o EG165051.BIN</span></div>
+            <div class="term-line"><span class="comment"># payload + CRC16 → 相机可接受的裸模块</span></div>
+          </div>
+          <div class="terminal-foot">
+            <span>Python 3.10+ · 仅标准库</span>
+            <a href="https://github.com/11ly322/nextz5-fw/tree/main/tools" target="_blank" rel="noopener">tools/ ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-copy">
+            <p class="eyebrow">FAQ</p>
+            <h2>动手之前，先弄清楚。</h2>
+            <p class="lead">关于兼容性、风险与回退的常见问题。更细的步骤与排错在教程页。</p>
+          </div>
+        </div>
+
+        <div class="faq-list reveal">
+          <details class="faq-item" open>
+            <summary>这是破解吗？会绕过版权保护吗？</summary>
+            <div class="faq-answer">
+              <p>不是。NextZ5 是固件格式的互操作性研究工具：它解密、解析、校验并重打包<strong>你自己合法取得</strong>的官方固件，不提供版权破解、硬件保险绕过或官方固件下载。扩展功能来自开源社区，以固件钩子 + 卡上模块的形式实现。</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>支持哪些机型？</summary>
+            <div class="faq-answer">
+              <p>扩展包仅针对 <strong>Nikon Z 5</strong>，并在作者的一台真机上验证。容器格式与 XOR 掩码在 EXPEED 6 的其它机型上做过解密验证，但本项目不提供那些机型的扩展固件，也不建议跨机型刷写。</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>会变砖吗？风险有多大？</summary>
+            <div class="faq-answer">
+              <p>任何修改固件的操作都有风险，可能导致设备变砖、数据丢失与保修失效。裸模块通道只写 MAIN 模块，但仍可能因断电、错误文件或操作中断失败。请满电操作、一次只放一个更新文件、不要在重要拍摄前尝试。</p>
+              <p>日常使用时，删掉卡上的 <code>Z5APP.BIN</code> 就能停用扩展；固件本身回退需要走官方件或 SAPP 救援，后者不是“永不砖”的保险。</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>我的相机已经是 1.99，还需要刷固件吗？</summary>
+            <div class="faq-answer">
+              <p>不需要。1.8 只更新卡模块：把新的 <code>Z5APP.BIN</code> 覆盖到卡根，冷启动即可。只有从官方 1.50（或更早）第一次安装时，才需要先刷 <code>EG165099.BIN</code>。</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>为什么 LUT 要 5–12 秒？会影响取景吗？</summary>
+            <div class="faq-answer">
+              <p>LUT 在 JPEG 编码前逐像素处理，所以按快门后需要等待。快速模式用参数化模型，约 5 s/张；标准模式查 33³ 表，约 12 s/张。实时取景完全不受影响，关闭 LUT 也不增加拍摄耗时。</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>视频、NEF 与连拍能用 LUT 吗？</summary>
+            <div class="faq-answer">
+              <p>不能。v1.8 的机内 LUT 只处理 <strong>JPEG 单张</strong>（4:2:2），NEF、视频与连拍都不处理。若需要给视频调色，建议在电脑端完成。</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>升级后没有“扩展功能”菜单？</summary>
+            <div class="faq-answer">
+              <p>依次确认：固件版本页是 1.99；卡根有 <code>Z5APP.BIN</code>；<code>SHUTTER/MENU.DAT</code> 与 <code>Z5LOG</code> 已放好；相机做过冷启动（关机、拔电池片刻）。仍然没有就重新复制模块并再冷启动一次。</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>官方固件从哪里下载？</summary>
+            <div class="faq-answer">
+              <p>请从<strong>尼康官网</strong>的 Z 5 支持页面下载与你所在地区对应的官方固件，并自行核对版本与哈希。本站与 GitHub Release 都不提供、不镜像官方固件，只提供基于公开补丁数据独立构建的模块与卡上文件。</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section section-tight">
+      <div class="container">
+        <div class="cta-panel reveal">
+          <p class="eyebrow no-line" style="justify-content:center">Read before flashing</p>
+          <h2>先读教程，再动相机。</h2>
+          <p>从校验文件到回退原厂，教程把每一步都写清楚了。刷写有风险，请确认你接受后再开始。</p>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="guide.html">阅读完整教程</a>
+            <a class="btn btn-ghost" href="disclaimer.html">阅读免责声明</a>
+          </div>
+          <p class="cta-fineprint">仅限你拥有的设备 · 与尼康公司无隶属关系 · 风险自担</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="NextZ5 首页">
+            <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+              <rect x=".5" y=".5" width="35" height="35" rx="10" fill="#f4b860"/>
+              <circle cx="18" cy="18" r="9.6" fill="none" stroke="#161006" stroke-width="1.8"/>
+              <circle cx="18" cy="18" r="4.4" fill="none" stroke="#161006" stroke-width="1.3" opacity=".55"/>
+              <circle cx="18" cy="18" r="1.7" fill="#161006"/>
+              <g stroke="#161006" stroke-width="1.4" stroke-linecap="round" opacity=".8">
+                <path d="M18 5.8v3"/><path d="M18 27.2v3"/><path d="M5.8 18h3"/><path d="M27.2 18h3"/>
+                <path d="M9.4 9.4l2.1 2.1"/><path d="M24.5 24.5l2.1 2.1"/><path d="M26.6 9.4l-2.1 2.1"/><path d="M11.5 24.5l-2.1 2.1"/>
+              </g>
+            </svg>
+            <span class="brand-text"><strong>NextZ5</strong><small>Z5 FIRMWARE LAB</small></span>
+          </a>
+          <p>面向 Nikon Z 5 / EXPEED 6 的开源固件容器工具链与扩展集成。独立研究项目，与尼康公司无隶属、授权或支持关系。</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>站内</h4>
+          <ul>
+            <li><a href="index.html#overview">概览</a></li>
+            <li><a href="index.html#features">功能</a></li>
+            <li><a href="guide.html">使用教程</a></li>
+            <li><a href="index.html#download">下载</a></li>
+            <li><a href="disclaimer.html">免责声明</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>资源</h4>
+          <ul>
+            <li><a href="https://github.com/11ly322/nextz5-fw" target="_blank" rel="noopener">GitHub 仓库 ↗</a></li>
+            <li><a href="https://github.com/11ly322/nextz5-fw/releases" target="_blank" rel="noopener">Releases ↗</a></li>
+            <li><a href="https://github.com/11ly322/nextz5-fw/tree/main/docs" target="_blank" rel="noopener">技术文档 ↗</a></li>
+            <li><a href="https://github.com/11ly322/nextz5-fw/issues" target="_blank" rel="noopener">问题反馈 ↗</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>版本</h4>
+          <ul>
+            <li><a href="https://github.com/11ly322/nextz5-fw/releases/tag/v1.8.0" target="_blank" rel="noopener">v1.8.0 · 最新</a></li>
+            <li><a href="https://github.com/11ly322/nextz5-fw/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></li>
+            <li><a href="https://github.com/11ly322/nextz5-fw/blob/main/NOTICE.md" target="_blank" rel="noopener">版权与来源</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-meta">
+        <p>© <span data-year>2026</span> NextZ5 contributors · 非 Nikon 官方产品</p>
+        <p><a class="disclaimer-link" href="disclaimer.html">修改固件有风险，使用前请阅读免责声明</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
