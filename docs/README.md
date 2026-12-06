@@ -27,7 +27,7 @@
 | 文档 | 内容 |
 | --- | --- |
 | [EXTENSIONS.md](EXTENSIONS.md) | Z5 Extensions 全功能集成、菜单路径、已知问题与署名 |
-| [B113_LINE.md](B113_LINE.md) | **B113 功能线（v2.0.0）**：与 1.99 主线并行的上游同步线，产物来源、可复现性、限制与回退 |
+| [MAINLINE.md](MAINLINE.md) | **主线说明（WonderLantern B113）**：上游源码快照、主线/历史线差异、产物来源、限制与回退 |
 | [IMPORT_LUT.md](IMPORT_LUT.md) | **导入自定义 LUT**：`.cube` 转 WL3L、重采样到 17³、放卡与菜单选择、排错 |
 | [LUT.md](LUT.md) | 机内 3D LUT：WL3L 格式、菜单、九预设、实现与排错 |
 | [SOFT_FOCUS.md](SOFT_FOCUS.md) | 机内柔光：白柔/黑柔算法、菜单、配置、性能与已知问题 |

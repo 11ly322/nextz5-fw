@@ -55,12 +55,13 @@ Starting with v1.2 every release ships a complete installable package: integrate
 from the card module, so deleting `Z5APP.BIN` returns the camera to stock behaviour.
 See [docs/EXTENSIONS.md](docs/EXTENSIONS.md).
 
-v2.0.0 adds a second, parallel line aligned with upstream B113: firmware B108 (internal
-`01.50.01`, shipped as `EG165099.BIN`) plus the upstream B113 card module (174,244 B, MIT).
-It brings wide-area AF subject detection, live-view 3D LUT preview, soft focus, skin
-softening, i-menu page 2, a larger built-in font set, video bitrate and burst options.
-The 1.9.x line stays available; the two lines' firmware and modules must not be mixed.
-Sources, limits and rollback: [docs/B113_LINE.md](docs/B113_LINE.md).
+v2.0.0 makes upstream B113 the mainline: firmware B108 (internal `01.50.01`, shipped as
+`EG165099.BIN`) plus the upstream B113 card module (174,244 B, MIT), bringing wide-area AF
+subject detection, live-view 3D LUT preview, soft focus, skin softening, i-menu page 2, a
+larger built-in font set, video bitrate and burst options. From v2.1.0 the complete upstream
+`main` tree is vendored under `upstream/wonder-lantern-z5/` (commit `0aef90d`, MIT).
+The 1.9.x line is kept as a legacy line; mainline and legacy firmware/modules must not be
+mixed. Sources, limits and rollback: [docs/MAINLINE.md](docs/MAINLINE.md).
 
 ## Usage
 
@@ -109,10 +110,11 @@ to stock, SAPP rescue, extensions, LUT, importing custom LUTs, soft focus, attri
 | --- | --- |
 | Target body | Nikon Z 5 |
 | Firmware base | C 1.50 (`Z_5_0150.bin`) |
-| 1.99 line firmware | 1.99 (`76162001…`, v1.3–v1.9.2) |
-| B113 line firmware | B108 (`2427efaa…`, v2.0.0; internal `01.50.01`, shipped as `EG165099.BIN`) |
-| Latest release | v2.0.0 (B113 line) / v1.9.2 (1.99 line) |
-| Card module | `Z5APP.BIN`: B113 174,244 B (`decac246…`) for v2.0.0; r55 127,984 B (`b7833637…`) for v1.9.2 |
+| Mainline source | `upstream/wonder-lantern-z5/` (upstream `main`, `0aef90d`, MIT) |
+| Mainline firmware | B108 (`2427efaa…`, since v2.0.0; internal `01.50.01`, shipped as `EG165099.BIN`) |
+| Legacy firmware | 1.99 (`76162001…`, v1.3–v1.9.2) |
+| Latest release | v2.1.0 (mainline source merge) / v2.0.0 (mainline features) |
+| Card module | `Z5APP.BIN`: mainline B113 174,244 B (`decac246…`) / legacy r55 127,984 B (`b7833637…`) |
 | Verified bodies | Z 5 (hardware); mask tables cross-checked on other EXPEED 6 bodies |
 
 ## Development

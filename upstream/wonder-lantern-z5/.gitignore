@@ -1,0 +1,18 @@
+# Nikon firmware and anything derived from it
+*.bin
+*.BIN
+*.bi
+!card/Z5APP.BIN
+output/
+third_party/
+__pycache__/
+*.pyc
+*.WAV
+*.wav
+!card/SHUTTER/[1-5].WAV
+MENU.DAT
+
+# Local research, generated build products and host metadata
+/experiments/
+/build/
+.DS_Store

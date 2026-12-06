@@ -1,0 +1,2026 @@
+{
+  "camera_verified": true,
+  "dynamic_tests_run": false,
+  "firmware_modified": false,
+  "upstream_commit": "b8ffd1c",
+  "release_firmware_sha256": "86b43103b24c3df9c43bfc73e46d0ee483c91adf48197c504fb3457220721852",
+  "variant": "B52-date-stamp (B50 + film date stamp, grouped Extensions menu, stamped playback previews)",
+  "compiler_definitions": [
+    "-DVUI_DIAG_FOCUS",
+    "-DBULB_MENU",
+    "-DB6_LVSNAP",
+    "-DB2_LVSZ",
+    "-DJPEG_LOG",
+    "-DBURST_EXTRA_BITS=0x60u",
+    "-DJPEG_A42",
+    "-DJPEG_A43=1",
+    "-DJPEG_A44",
+    "-DJPEG_A45",
+    "-DSETUP_SAVE_REOPEN",
+    "-DLIGHTROOM_GRAIN",
+    "-DA48_CRD",
+    "-DJPEG_A50",
+    "-DBURST_BOOT_OFF",
+    "-DA51_KERNEL2",
+    "-DFONT_EXT",
+    "-DASPECT43_FX",
+    "-DA83_TRACE",
+    "-DA84_FW",
+    "-DA43_MASK_COLOR=0xB3000000u",
+    "-DB1_LVWIN",
+    "-DBAT_FONT2",
+    "-DLOAD_CLIP_FIX",
+    "-DASYNC_CLIP_LOAD",
+    "-DB50_WAKE_USER",
+    "-DB50_DATE_STAMP",
+    "-DB51_GROUP_MENU"
+  ],
+  "compatibility": {
+    "firmware_group": 108,
+    "card_base_group": 119,
+    "firmware_sha256": "6389847f5ae1e65fb8b06569bde48252486ec1818041b076b03263c562b604bf",
+    "legacy_firmware_sha256": "e7e4ec5477a301f6128d30352429f2e6d31eaaa22f13255ceebf531215e24d61",
+    "port_origin": {
+      "base_card_sha256": "06f885f656a2c048eedaf053865437d5b452656f138a2b4c1e0ac67548bf9fa4",
+      "base_source_hashes": {
+        "src/card_module/main.c": "8813eca3947b4225cf01f638e40c417d9ba97cad16b5eaafd594ded8592b0dce",
+        "src/card_module/vui_card.inc": "e83bfd11d971fde761de10ffc1124778281dfd0368f396ef1152755669f9889a"
+      },
+      "experiment_vui_sha256": "79e946f4da4e5c7dea0a9f8c4fd9171cf4eaf946713d21785e88d0afac17c36d",
+      "module": "portrait group 119 + L18 custom DISP"
+    },
+    "sdk_base_commit": "8cf0fb425a4988abdb9442f33a2773c7a242dc23",
+    "release_firmware_sha256": {
+      "bf821031e6d0b7d5f8762eba7178db94adda90f91c8d078985039f4f1cad558e": "group 108 + burst speed-up entries 0x10192F96, 0x10206E6C, 0x1020857A (+ veneers, append); none overlaps the module probe/function windows (audited 2026-11-15); the module is still built from the group-108 MAIN",
+      "a3704c6f7f7891b5d691985b6148af43d7bf4d58a35d862659661b1bd9a6c754": "bf821031 + MTP property-list wrapper 0x105A40B4, JPEG encode gate 0x1009F33A, NEF crd gate 0x101BCFA6 (+ three veneers after the burst ones, larger vertical_ui append; loader/dual_gates/grid_zebra appends unchanged); no module word addresses any patched window (audited 2026-11-23 by scanning every 32-bit value in the A52 module); the module is still built from the group-108 MAIN",
+      "13525d9ba3d461833e816ba838cf86369181445f0598378352069546118de6c5": "a3704c6f + A81 photo aspect hooks 0x1020933E, 0x10143032, 0x10142A7C, 0x1034E5E4, 0x10209328, 0x1034F6D4 (+ veneers 0x105BA37C..0x105BA3AB, one 784-byte append) and eight kind-2 preview table entries; no 32-bit value in the A81 module addresses a patched window (scanned 2026-11-25); the module reads kind-2 entry 0x1167B7AC on purpose to detect this firmware; the module is still built from the group-108 MAIN",
+      "1f838b83f624397182813ee68c4e9fb0b697b40c5a48843f5bb6081a5dcb5cca": "a3704c6f + A90m photo aspect stubs 0x1020933E, 0x10143032, 0x10142A7C, 0x1034E5E4, 0x1034F6D4, 0x10142F6C, 0x1034E692, 0x1034F65A, 0x10355DCC (+ veneers 0x105BA37C..0x105BA3C3, one 344-byte append at 0x12120CC0) and eight kind-2 preview table entries; no 32-bit value at any byte offset of the A91 module (1176e275) addresses a patched window (scanned 2026-11-26); the module is still built from the group-108 MAIN",
+      "b1f8cdc9ae599c63f4da9cf0e32cec1ab5790ed129f518774d235a25c730384c": "a3704c6f + B18m photo aspect and native live-view stubs: the nine A90m sites, hszw 0x10197FFC and hszf 0x1018B388, plus live-view message 0x101904A8, live-view fit call 0x1018D268, preview selectors 0x102092FA/0x10209304/0x1020930E/0x10209318 and preview buffers 0x10143572/0x101435D4/0x10143F2E routed through the hszw veneer 0x105BA3C4 (veneers 0x105BA37C..0x105BA3D3, one 696-byte append at 0x12120CC0) and eight kind-2 preview table entries; no 32-bit value at any byte offset of the B18 module (eb0d323d) addresses a patched code window, only the return addresses 0x10143577/0x10143F33/0x1020931F it compares lr against (scanned 2026-11-27); the module is still built from the group-108 MAIN",
+      "86b43103b24c3df9c43bfc73e46d0ee483c91adf48197c504fb3457220721852": "b1f8cdc9 + B47: PTP vendor-operation hook 0x102F9E58 (10 bytes) + ptp_usb append 0x12120F78..0x12121DD8, loader retry constants 0x121202A4 / 0x121202C2 inside the loader append; no 32-bit value of the B46 module (b6dd42ed) points into these windows (audited 2026-12-01); the module is still built from the group-108 MAIN"
+    }
+  },
+  "firmware_sha256": "6389847f5ae1e65fb8b06569bde48252486ec1818041b076b03263c562b604bf",
+  "source_cleanup": {
+    "module": "custom_disp",
+    "single_rendering_path": true,
+    "removed_paths": [
+      "layer_cache",
+      "lcd_clock",
+      "lcd_async",
+      "native_overlay",
+      "rectangle_level",
+      "source_rebinding",
+      "independent_evf_surface_fallback",
+      "legacy_force3_restore",
+      "unread_evf_window_metrics"
+    ],
+    "removed_unused_stencil_bytes": 124944,
+    "removed_evf_metadata_words": 6,
+    "metadata_words": 32,
+    "state_revision": "0x112D0018"
+  },
+  "compatible_firmware_sha256": [
+    "6389847f5ae1e65fb8b06569bde48252486ec1818041b076b03263c562b604bf",
+    "e7e4ec5477a301f6128d30352429f2e6d31eaaa22f13255ceebf531215e24d61"
+  ],
+  "lcd_walk_policy": "skip checked first walk; paint second and conditional later walks",
+  "lcd_walk_identity": "callback-entry SP +28 wrapper LR, +44 controller LR; exact native code checks",
+  "lcd_final_submission_hook": false,
+  "lcd_diagnostics": "L39: same R/U/C/F W/D/K/N metrics on last photo output (L39L/L39E); Q also reports page/activation refusal; H maximum independent-worker statistics-read elapsed ms since boot (hex, saturated FFF); S worker result (4 acquiring,5 failure,6 published)",
+  "output_sha256": "a965f49477d8aaed2e7d62657961bd6391e1aa823d403b55cd85bbd6ca5f4d61",
+  "output_size": 117060,
+  "custom_disp_settings": {
+    "menu": "Extensions > Custom DISP > DISP0..DISP3",
+    "menu_text_slots": [
+      266,
+      267,
+      268,
+      269,
+      270
+    ],
+    "setup_entry_text_slot": 250,
+    "flags": [
+      "reserved_enable",
+      "typea_level",
+      "histogram",
+      "detailed_info",
+      "native_level"
+    ],
+    "master_switch": true,
+    "logical_pages": true,
+    "remembered_pages_per_output": true,
+    "native_base": 0,
+    "default_flags": 562223,
+    "page_count": 4,
+    "bits_per_page": 5,
+    "page_names": [
+      "detailed",
+      "simple",
+      "histogram",
+      "level"
+    ],
+    "level_choices": [
+      "off",
+      "native",
+      "TypeA"
+    ],
+    "native_level": {
+      "enabled": true,
+      "outputs": [
+        "LCD",
+        "EVF"
+      ],
+      "policy": "All logical pages use native DISP0; scoped native pose/setup once per APPLV callback; Off/TypeA disarms all four dirty-only children; both leading guards installed outside traversal",
+      "pose": "0x104BA04C",
+      "show": "0x1032C290",
+      "parent_rebinding": true,
+      "mode_writes": true,
+      "native_callback_replacement": false,
+      "bitmap_cache": false,
+      "native_disp_identity_unchanged": false
+    },
+    "persistence": "20-byte MENU.DAT: D8 preferences and burst bits, B7 A19 timer, CD50 switch and page memory; accepts 8/12-byte legacy and 16-byte A19/L39",
+    "visibility_groups": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63
+    ],
+    "native_base_when_info_off": "DISP1 masks projected to native DISP0, additionally hide white-balance group38; DISP0 masks when details on",
+    "projected_disp_mask": "native DISP0 bit 0x111111 only; choose preferences by logical page",
+    "outputs": [
+      "LCD",
+      "EVF"
+    ]
+  },
+  "logical_disp_routing": {
+    "key_slot": "0xC18289F4",
+    "original_key": "0x10304109",
+    "entry": "retained cm custom_key_dispatch",
+    "native_input_prefix_and_suffix": true,
+    "native_disp_eligibility": "0x10341AAA once; transient native simple selection remapped before GUI",
+    "native_base": 0,
+    "lcd_cycle": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "evf_cycle": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "disp4": "native display-off 0x1042DE0A on LCD; EVF skips it",
+    "persistence": "verified MENU.DAT write on accepted logical change; no per-frame or shutdown-only save",
+    "native_non_disp_page_change": "adopt into logical memory; native wake is not forced back off",
+    "disabled": "compare owned values and transfer logical page back; restore RAM key callback"
+  },
+  "settings_io": {
+    "format": "8/12-byte legacy, 16-byte A19 or L39, or 20-byte A39; validate exact size, tags, timer and routing values",
+    "transactional_read": true,
+    "failed_read_preserves_ram": true,
+    "gui_retry_interval_ms": 500,
+    "retry_scope": "APPLV GUI before callback after boot setup; stop IO on successful load; menu entry/mutations also retry",
+    "unread_settings_mutations_blocked": true,
+    "boot_writes": false,
+    "write": "existing-file 0x0A, seek 0, write 20 bytes, close, reopen and compare all words; no create/truncate",
+    "save_success": "full write plus matching reread; physical power-loss durability requires camera validation",
+    "seek_entry": "0x102CB190",
+    "readat_entry": "0x1020B0DE",
+    "hardware_verified": false
+  },
+  "target_disp": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "lcd_native_ui": "per-page detailed/simple projection",
+  "native_refresh_override": {
+    "k": 1,
+    "minimum_interval_ms": 0,
+    "table": "0xC18E74B0",
+    "entries": 16,
+    "stride": 8,
+    "scope": "enabled native photo DISP page, LCD or EVF, normal UI",
+    "owner": "APPLV page wrapper; override for native callback only, restore immediately on return",
+    "restore": "compare-and-restore owned entries; preserve paired word and changed native values",
+    "saved_state_bytes": 68
+  },
+  "lcd_level_target_hz": 60,
+  "evf_level_target_hz": 60,
+  "lcd_request_intervals_ms": [
+    16,
+    17
+  ],
+  "evf_request_intervals_ms": [
+    16,
+    17
+  ],
+  "unified_output_pipeline": {
+    "entry": "overlay_source_paint",
+    "first_walk": "skip on LCD and EVF",
+    "prepare": "restore sparse pixels before native child painters on either output",
+    "tail": "GPU sync, revalidate active output/bank/descriptor, cached histogram, level, sparse publication",
+    "output_states": 2,
+    "dirty_row_limit": 960,
+    "fullscreen_cache_maintenance": false,
+    "native_descriptor_masks": [
+      1
+    ],
+    "evf_source": "native current buffer, size and mapping; no LCD page-object/descriptor constraints",
+    "native_descriptor_map": "0xC18100AC",
+    "histogram_acquisition_interval_ms": 120
+  },
+  "lcd_fullscreen_allocation_bytes": 0,
+  "lcd_sparse_save_under": true,
+  "lcd_occlusion": "native premultiplied RGBA source-over level",
+  "lcd_visibility_mask_rules": 0,
+  "evf_path": "shared 60Hz overlay pipeline and sparse cache publication; native EVF size/origin adapter",
+  "production_vui_source_unchanged": false,
+  "production_diagnostic_recorder": true,
+  "own_histogram": {
+    "landscape_disp_pages": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "portrait_disp_pages": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "landscape_requires_portrait_switch": false,
+    "portrait_position_follows_portrait_switch": true,
+    "detailed_page_callback": "retained cm callback: prepare before GPU sync; cached CPU raster after GPU sync; all supported orientations",
+    "landscape_box_top_down": [
+      476,
+      278,
+      192,
+      96
+    ],
+    "landscape_throttle_ms": 120,
+    "detailed_portrait_box_top_down": [
+      144,
+      480,
+      192,
+      96
+    ],
+    "sampling": "shared disp_worker/disp_collect, 120ms attempt-start gate and 20ms poll; custom native DISP0 avoids native DISP2 sampling branch",
+    "sampling_failure": "keep last published private statistics packet",
+    "evf_histogram_box_size": [
+      192,
+      96
+    ],
+    "evf_histogram_origin": "checked native EVF top-left",
+    "shared_raster": "custom_disp/histogram_raster.h",
+    "statistics_packets": 3,
+    "statistics_packet_bytes": 1056,
+    "statistics_total_bytes": 3168,
+    "gui_statistics_acquisition": false,
+    "raster": "CPU batch, native EVF palette and bin aggregation, scaled into 192x96",
+    "raster_publication": "merged into the existing level sparse cache ranges",
+    "lcd_histogram_uses_native_bins_cache": false,
+    "gui_updates": "on new completed packet or dirty/bank/geometry repair; unchanged packet safety repair at 150ms",
+    "dirty_repair_bypasses_sampling_throttle": false,
+    "dirty_repair_bypasses_draw_throttle": true,
+    "stock_pages_untouched_when_custom_disabled": true,
+    "portrait_throttle_ms": 120,
+    "full_screen_cache": false,
+    "full_repaint_on_bank_change": true
+  },
+  "build_defines": [
+    "VUI_DIAG_FOCUS"
+  ],
+  "layout": {
+    "cm_size": 2752,
+    "vui_fn_offset": 4,
+    "custom_disp_offset": 2576,
+    "sdk_state_size": 4096,
+    "custom_menu_state_size": 4720
+  },
+  "native_function_checks": [
+    {
+      "address": 273391692,
+      "length": 86,
+      "fnv1a": 3911242483
+    },
+    {
+      "address": 271762064,
+      "length": 50,
+      "fnv1a": 2411919111
+    },
+    {
+      "address": 271761970,
+      "length": 94,
+      "fnv1a": 136831155
+    },
+    {
+      "address": 272818066,
+      "length": 8,
+      "fnv1a": 879925674
+    },
+    {
+      "address": 272809996,
+      "length": 20,
+      "fnv1a": 2743761420
+    },
+    {
+      "address": 271852206,
+      "length": 48,
+      "fnv1a": 3449696028
+    },
+    {
+      "address": 273391598,
+      "length": 88,
+      "fnv1a": 998459876
+    },
+    {
+      "address": 271748692,
+      "length": 280,
+      "fnv1a": 3668037150
+    },
+    {
+      "address": 271748972,
+      "length": 980,
+      "fnv1a": 2313355770
+    },
+    {
+      "address": 271878654,
+      "length": 176,
+      "fnv1a": 2070321170
+    },
+    {
+      "address": 271744202,
+      "length": 630,
+      "fnv1a": 402707434
+    },
+    {
+      "address": 272984884,
+      "length": 4,
+      "fnv1a": 4027264062
+    },
+    {
+      "address": 270716736,
+      "length": 4,
+      "fnv1a": 1743403138
+    },
+    {
+      "address": 269891150,
+      "length": 4,
+      "fnv1a": 4077974248
+    },
+    {
+      "address": 270772580,
+      "length": 20,
+      "fnv1a": 3638380044
+    },
+    {
+      "address": 269105982,
+      "length": 270,
+      "fnv1a": 2974913678
+    },
+    {
+      "address": 272920244,
+      "length": 4,
+      "fnv1a": 2160140564
+    },
+    {
+      "address": 272920248,
+      "length": 4,
+      "fnv1a": 2161229470
+    },
+    {
+      "address": 271314586,
+      "length": 16,
+      "fnv1a": 1942793475
+    },
+    {
+      "address": 271314602,
+      "length": 72,
+      "fnv1a": 3160481282
+    },
+    {
+      "address": 271314674,
+      "length": 42,
+      "fnv1a": 1625329861
+    },
+    {
+      "address": 268657576,
+      "length": 36,
+      "fnv1a": 2965253862
+    },
+    {
+      "address": 268656868,
+      "length": 36,
+      "fnv1a": 3016534670
+    },
+    {
+      "address": 274219088,
+      "length": 20,
+      "fnv1a": 3998580669
+    },
+    {
+      "address": 272810600,
+      "length": 4,
+      "fnv1a": 95176753
+    },
+    {
+      "address": 271857624,
+      "length": 56,
+      "fnv1a": 3752027811
+    },
+    {
+      "address": 271876756,
+      "length": 120,
+      "fnv1a": 2954183369
+    },
+    {
+      "address": 273387504,
+      "length": 94,
+      "fnv1a": 860320866
+    },
+    {
+      "address": 272984954,
+      "length": 4,
+      "fnv1a": 3107830392
+    },
+    {
+      "address": 272984958,
+      "length": 4,
+      "fnv1a": 1821978132
+    },
+    {
+      "address": 270449116,
+      "length": 22,
+      "fnv1a": 660363715
+    },
+    {
+      "address": 270444318,
+      "length": 70,
+      "fnv1a": 1107086041
+    },
+    {
+      "address": 272917610,
+      "length": 92,
+      "fnv1a": 1522596121
+    },
+    {
+      "address": 272918336,
+      "length": 4,
+      "fnv1a": 832818538
+    },
+    {
+      "address": 271314450,
+      "length": 96,
+      "fnv1a": 297974570
+    },
+    {
+      "address": 272917302,
+      "length": 308,
+      "fnv1a": 1077559813
+    },
+    {
+      "address": 273835128,
+      "length": 8,
+      "fnv1a": 4091612158
+    },
+    {
+      "address": 270736378,
+      "length": 28,
+      "fnv1a": 2141667083
+    },
+    {
+      "address": 272916844,
+      "length": 88,
+      "fnv1a": 2034011213
+    },
+    {
+      "address": 272811648,
+      "length": 18,
+      "fnv1a": 304879809
+    },
+    {
+      "address": 270646538,
+      "length": 20,
+      "fnv1a": 1044291426
+    },
+    {
+      "address": 272979868,
+      "length": 4,
+      "fnv1a": 3260904947
+    },
+    {
+      "address": 272979956,
+      "length": 70,
+      "fnv1a": 3022429367
+    },
+    {
+      "address": 270115224,
+      "length": 6,
+      "fnv1a": 1576766580
+    },
+    {
+      "address": 268657460,
+      "length": 36,
+      "fnv1a": 4203381625
+    },
+    {
+      "address": 271636256,
+      "length": 36,
+      "fnv1a": 527344485
+    },
+    {
+      "address": 276071684,
+      "length": 256,
+      "fnv1a": 4239478969
+    },
+    {
+      "address": 271748634,
+      "length": 58,
+      "fnv1a": 788881247
+    },
+    {
+      "address": 272927286,
+      "length": 64,
+      "fnv1a": 3821501879
+    },
+    {
+      "address": 270612614,
+      "length": 52,
+      "fnv1a": 1413729391
+    },
+    {
+      "address": 270736454,
+      "length": 18,
+      "fnv1a": 1240942302
+    },
+    {
+      "address": 270736472,
+      "length": 34,
+      "fnv1a": 2573631775
+    },
+    {
+      "address": 270612554,
+      "length": 8,
+      "fnv1a": 244710527
+    },
+    {
+      "address": 270109962,
+      "length": 52,
+      "fnv1a": 1656327670
+    },
+    {
+      "address": 270109914,
+      "length": 48,
+      "fnv1a": 3947058173
+    },
+    {
+      "address": 270171676,
+      "length": 14,
+      "fnv1a": 1101205264
+    },
+    {
+      "address": 271746984,
+      "length": 80,
+      "fnv1a": 2225044338
+    },
+    {
+      "address": 271772306,
+      "length": 16,
+      "fnv1a": 2676863695
+    },
+    {
+      "address": 272917702,
+      "length": 82,
+      "fnv1a": 3112879292
+    },
+    {
+      "address": 271635534,
+      "length": 24,
+      "fnv1a": 3491762876
+    },
+    {
+      "address": 271635632,
+      "length": 4,
+      "fnv1a": 3820954615
+    },
+    {
+      "address": 272978078,
+      "length": 6,
+      "fnv1a": 488480102
+    },
+    {
+      "address": 271747248,
+      "length": 1056,
+      "fnv1a": 375393437
+    },
+    {
+      "address": 271747062,
+      "length": 186,
+      "fnv1a": 2707223838
+    },
+    {
+      "address": 271745394,
+      "length": 192,
+      "fnv1a": 2728983237
+    },
+    {
+      "address": 273387444,
+      "length": 56,
+      "fnv1a": 454857868
+    },
+    {
+      "address": 273387598,
+      "length": 142,
+      "fnv1a": 308770762
+    },
+    {
+      "address": 273387740,
+      "length": 4380,
+      "fnv1a": 295254442
+    },
+    {
+      "address": 273682504,
+      "length": 134,
+      "fnv1a": 3944430426
+    },
+    {
+      "address": 272921388,
+      "length": 62,
+      "fnv1a": 1802107630
+    },
+    {
+      "address": 271853982,
+      "length": 26,
+      "fnv1a": 2553255059
+    },
+    {
+      "address": 272920256,
+      "length": 14,
+      "fnv1a": 128685880
+    },
+    {
+      "address": 271746984,
+      "length": 78,
+      "fnv1a": 2164628121
+    },
+    {
+      "address": 272927520,
+      "length": 30,
+      "fnv1a": 1902883871
+    },
+    {
+      "address": 271314450,
+      "length": 96,
+      "fnv1a": 297974570
+    },
+    {
+      "address": 271890668,
+      "length": 140,
+      "fnv1a": 671648604
+    },
+    {
+      "address": 272818576,
+      "length": 42,
+      "fnv1a": 1785401372
+    },
+    {
+      "address": 272818632,
+      "length": 40,
+      "fnv1a": 369196573
+    },
+    {
+      "address": 272007280,
+      "length": 120,
+      "fnv1a": 2119329766
+    },
+    {
+      "address": 272007896,
+      "length": 4,
+      "fnv1a": 2597819595
+    },
+    {
+      "address": 272982168,
+      "length": 4,
+      "fnv1a": 1900573992
+    },
+    {
+      "address": 272984884,
+      "length": 4,
+      "fnv1a": 4027264062
+    },
+    {
+      "address": 270716736,
+      "length": 4,
+      "fnv1a": 1743403138
+    },
+    {
+      "address": 269891150,
+      "length": 4,
+      "fnv1a": 4077974248
+    },
+    {
+      "address": 270772580,
+      "length": 20,
+      "fnv1a": 3638380044
+    },
+    {
+      "address": 270772984,
+      "length": 4,
+      "fnv1a": 1299343647
+    },
+    {
+      "address": 272811648,
+      "length": 18,
+      "fnv1a": 304879809
+    },
+    {
+      "address": 270646538,
+      "length": 20,
+      "fnv1a": 1044291426
+    },
+    {
+      "address": 271636344,
+      "length": 44,
+      "fnv1a": 3462336030
+    },
+    {
+      "address": 271762114,
+      "length": 40,
+      "fnv1a": 4264757694
+    },
+    {
+      "address": 273389696,
+      "length": 84,
+      "fnv1a": 3041651467
+    },
+    {
+      "address": 273387740,
+      "length": 70,
+      "fnv1a": 3873563890
+    },
+    {
+      "address": 273389330,
+      "length": 366,
+      "fnv1a": 1864738033
+    },
+    {
+      "address": 271852206,
+      "length": 48,
+      "fnv1a": 3449696028
+    },
+    {
+      "address": 271762244,
+      "length": 4,
+      "fnv1a": 2660632808
+    },
+    {
+      "address": 273390216,
+      "length": 20,
+      "fnv1a": 2679212230
+    },
+    {
+      "address": 271853224,
+      "length": 16,
+      "fnv1a": 3343094346
+    },
+    {
+      "address": 270577886,
+      "length": 104,
+      "fnv1a": 1473175271
+    },
+    {
+      "address": 270578916,
+      "length": 8,
+      "fnv1a": 1121663323
+    },
+    {
+      "address": 271364496,
+      "length": 46,
+      "fnv1a": 354064486
+    },
+    {
+      "address": 271821230,
+      "length": 28,
+      "fnv1a": 1545580020
+    },
+    {
+      "address": 271821216,
+      "length": 14,
+      "fnv1a": 3588651886
+    },
+    {
+      "address": 271820842,
+      "length": 4,
+      "fnv1a": 1912791873
+    },
+    {
+      "address": 271820846,
+      "length": 72,
+      "fnv1a": 1367628340
+    },
+    {
+      "address": 271820986,
+      "length": 60,
+      "fnv1a": 274231193
+    },
+    {
+      "address": 271364450,
+      "length": 46,
+      "fnv1a": 3525974134
+    },
+    {
+      "address": 271820694,
+      "length": 34,
+      "fnv1a": 583774834
+    },
+    {
+      "address": 271364446,
+      "length": 4,
+      "fnv1a": 736376965
+    },
+    {
+      "address": 271597832,
+      "length": 152,
+      "fnv1a": 1847564458
+    },
+    {
+      "address": 271597132,
+      "length": 460,
+      "fnv1a": 720087820
+    },
+    {
+      "address": 271850080,
+      "length": 238,
+      "fnv1a": 3210562972
+    },
+    {
+      "address": 271890546,
+      "length": 122,
+      "fnv1a": 3868215376
+    },
+    {
+      "address": 272817674,
+      "length": 10,
+      "fnv1a": 3015947448
+    },
+    {
+      "address": 271654720,
+      "length": 18,
+      "fnv1a": 786955405
+    },
+    {
+      "address": 271655842,
+      "length": 12,
+      "fnv1a": 3929986535
+    },
+    {
+      "address": 272138880,
+      "length": 16,
+      "fnv1a": 191412273
+    },
+    {
+      "address": 272138952,
+      "length": 24,
+      "fnv1a": 337003598
+    },
+    {
+      "address": 272982180,
+      "length": 4,
+      "fnv1a": 1883037044
+    },
+    {
+      "address": 272007510,
+      "length": 4,
+      "fnv1a": 3756473253
+    },
+    {
+      "address": 271610244,
+      "length": 4,
+      "fnv1a": 2425060682
+    },
+    {
+      "address": 271610422,
+      "length": 4,
+      "fnv1a": 2425060682
+    },
+    {
+      "address": 271610448,
+      "length": 4,
+      "fnv1a": 2425060682
+    },
+    {
+      "address": 271540054,
+      "length": 4,
+      "fnv1a": 2622275785
+    },
+    {
+      "address": 271540038,
+      "length": 4,
+      "fnv1a": 3390595437
+    },
+    {
+      "address": 271878632,
+      "length": 4,
+      "fnv1a": 1426083480
+    },
+    {
+      "address": 272815610,
+      "length": 4,
+      "fnv1a": 3257035611
+    },
+    {
+      "address": 272811940,
+      "length": 4,
+      "fnv1a": 4250778770
+    },
+    {
+      "address": 272979370,
+      "length": 4,
+      "fnv1a": 1698168
+    },
+    {
+      "address": 272979730,
+      "length": 4,
+      "fnv1a": 510095888
+    },
+    {
+      "address": 272979312,
+      "length": 4,
+      "fnv1a": 3134644696
+    },
+    {
+      "address": 276071836,
+      "length": 4,
+      "fnv1a": 798538947
+    },
+    {
+      "address": 302294280,
+      "length": 48,
+      "fnv1a": 2869535975
+    },
+    {
+      "address": 271766462,
+      "length": 68,
+      "fnv1a": 2019301892
+    },
+    {
+      "address": 302303668,
+      "length": 44,
+      "fnv1a": 1828651030
+    },
+    {
+      "address": 273058280,
+      "length": 2364,
+      "fnv1a": 3972066067
+    },
+    {
+      "address": 273057890,
+      "length": 4,
+      "fnv1a": 1585877389
+    },
+    {
+      "address": 273076496,
+      "length": 162,
+      "fnv1a": 529209951
+    },
+    {
+      "address": 273083220,
+      "length": 20,
+      "fnv1a": 835352716
+    },
+    {
+      "address": 273083652,
+      "length": 28,
+      "fnv1a": 197603888
+    },
+    {
+      "address": 273083160,
+      "length": 20,
+      "fnv1a": 3305037026
+    },
+    {
+      "address": 273083424,
+      "length": 32,
+      "fnv1a": 3934528012
+    },
+    {
+      "address": 273083456,
+      "length": 22,
+      "fnv1a": 1075454939
+    },
+    {
+      "address": 273081968,
+      "length": 34,
+      "fnv1a": 1222287724
+    },
+    {
+      "address": 273083594,
+      "length": 32,
+      "fnv1a": 2614094696
+    },
+    {
+      "address": 273075500,
+      "length": 22,
+      "fnv1a": 3456987370
+    },
+    {
+      "address": 270736406,
+      "length": 26,
+      "fnv1a": 855294598
+    },
+    {
+      "address": 272927520,
+      "length": 30,
+      "fnv1a": 1902883871
+    },
+    {
+      "address": 272918902,
+      "length": 70,
+      "fnv1a": 2025589294
+    },
+    {
+      "address": 271655922,
+      "length": 6,
+      "fnv1a": 1950972879
+    },
+    {
+      "address": 271314450,
+      "length": 96,
+      "fnv1a": 297974570
+    },
+    {
+      "address": 270110014,
+      "length": 50,
+      "fnv1a": 3498064723
+    },
+    {
+      "address": 270171690,
+      "length": 14,
+      "fnv1a": 4123452048
+    },
+    {
+      "address": 271771734,
+      "length": 94,
+      "fnv1a": 3977376937
+    },
+    {
+      "address": 271751176,
+      "length": 50,
+      "fnv1a": 4257266532
+    },
+    {
+      "address": 271772306,
+      "length": 16,
+      "fnv1a": 2676863695
+    },
+    {
+      "address": 271636634,
+      "length": 128,
+      "fnv1a": 4200687828
+    }
+  ],
+  "legacy_native_function_checks": [
+    {
+      "address": 273391692,
+      "length": 86,
+      "fnv1a": 3911242483
+    },
+    {
+      "address": 271762064,
+      "length": 50,
+      "fnv1a": 2411919111
+    },
+    {
+      "address": 271761970,
+      "length": 94,
+      "fnv1a": 136831155
+    },
+    {
+      "address": 272818066,
+      "length": 8,
+      "fnv1a": 879925674
+    },
+    {
+      "address": 272809996,
+      "length": 20,
+      "fnv1a": 2743761420
+    },
+    {
+      "address": 271852206,
+      "length": 48,
+      "fnv1a": 3449696028
+    },
+    {
+      "address": 273391598,
+      "length": 88,
+      "fnv1a": 998459876
+    },
+    {
+      "address": 271748692,
+      "length": 280,
+      "fnv1a": 3668037150
+    },
+    {
+      "address": 271748972,
+      "length": 980,
+      "fnv1a": 2313355770
+    },
+    {
+      "address": 271878654,
+      "length": 176,
+      "fnv1a": 2070321170
+    },
+    {
+      "address": 271744202,
+      "length": 630,
+      "fnv1a": 402707434
+    },
+    {
+      "address": 272984884,
+      "length": 4,
+      "fnv1a": 4027264062
+    },
+    {
+      "address": 270716736,
+      "length": 4,
+      "fnv1a": 1743403138
+    },
+    {
+      "address": 269891150,
+      "length": 4,
+      "fnv1a": 4077974248
+    },
+    {
+      "address": 270772580,
+      "length": 20,
+      "fnv1a": 3638380044
+    },
+    {
+      "address": 269105982,
+      "length": 270,
+      "fnv1a": 2974913678
+    },
+    {
+      "address": 272920244,
+      "length": 4,
+      "fnv1a": 2160140564
+    },
+    {
+      "address": 272920248,
+      "length": 4,
+      "fnv1a": 2161229470
+    },
+    {
+      "address": 271314586,
+      "length": 16,
+      "fnv1a": 1942793475
+    },
+    {
+      "address": 271314602,
+      "length": 72,
+      "fnv1a": 3160481282
+    },
+    {
+      "address": 271314674,
+      "length": 42,
+      "fnv1a": 1625329861
+    },
+    {
+      "address": 268657576,
+      "length": 36,
+      "fnv1a": 2965253862
+    },
+    {
+      "address": 268656868,
+      "length": 36,
+      "fnv1a": 3016534670
+    },
+    {
+      "address": 274219088,
+      "length": 20,
+      "fnv1a": 3998580669
+    },
+    {
+      "address": 272810600,
+      "length": 4,
+      "fnv1a": 95176753
+    },
+    {
+      "address": 271857624,
+      "length": 56,
+      "fnv1a": 3752027811
+    },
+    {
+      "address": 271876756,
+      "length": 120,
+      "fnv1a": 2836719389
+    },
+    {
+      "address": 273387504,
+      "length": 94,
+      "fnv1a": 860320866
+    },
+    {
+      "address": 272984954,
+      "length": 4,
+      "fnv1a": 3107830392
+    },
+    {
+      "address": 272984958,
+      "length": 4,
+      "fnv1a": 1821978132
+    },
+    {
+      "address": 270449116,
+      "length": 22,
+      "fnv1a": 660363715
+    },
+    {
+      "address": 270444318,
+      "length": 70,
+      "fnv1a": 1107086041
+    },
+    {
+      "address": 272917610,
+      "length": 92,
+      "fnv1a": 1522596121
+    },
+    {
+      "address": 272918336,
+      "length": 4,
+      "fnv1a": 832818538
+    },
+    {
+      "address": 271314450,
+      "length": 96,
+      "fnv1a": 297974570
+    },
+    {
+      "address": 272917302,
+      "length": 308,
+      "fnv1a": 1077559813
+    },
+    {
+      "address": 273835128,
+      "length": 8,
+      "fnv1a": 4091612158
+    },
+    {
+      "address": 270736378,
+      "length": 28,
+      "fnv1a": 2141667083
+    },
+    {
+      "address": 272916844,
+      "length": 88,
+      "fnv1a": 2034011213
+    },
+    {
+      "address": 272811648,
+      "length": 18,
+      "fnv1a": 304879809
+    },
+    {
+      "address": 270646538,
+      "length": 20,
+      "fnv1a": 1044291426
+    },
+    {
+      "address": 272979868,
+      "length": 4,
+      "fnv1a": 3260904947
+    },
+    {
+      "address": 272979956,
+      "length": 70,
+      "fnv1a": 3022429367
+    },
+    {
+      "address": 270115224,
+      "length": 6,
+      "fnv1a": 1576766580
+    },
+    {
+      "address": 268657460,
+      "length": 36,
+      "fnv1a": 4203381625
+    },
+    {
+      "address": 271636256,
+      "length": 36,
+      "fnv1a": 527344485
+    },
+    {
+      "address": 276071684,
+      "length": 256,
+      "fnv1a": 4239478969
+    },
+    {
+      "address": 271748634,
+      "length": 58,
+      "fnv1a": 788881247
+    },
+    {
+      "address": 272927286,
+      "length": 64,
+      "fnv1a": 3821501879
+    },
+    {
+      "address": 270612614,
+      "length": 52,
+      "fnv1a": 1413729391
+    },
+    {
+      "address": 270736454,
+      "length": 18,
+      "fnv1a": 1240942302
+    },
+    {
+      "address": 270736472,
+      "length": 34,
+      "fnv1a": 2573631775
+    },
+    {
+      "address": 270612554,
+      "length": 8,
+      "fnv1a": 244710527
+    },
+    {
+      "address": 270109962,
+      "length": 52,
+      "fnv1a": 1656327670
+    },
+    {
+      "address": 270109914,
+      "length": 48,
+      "fnv1a": 3947058173
+    },
+    {
+      "address": 270171676,
+      "length": 14,
+      "fnv1a": 1101205264
+    },
+    {
+      "address": 271746984,
+      "length": 80,
+      "fnv1a": 2225044338
+    },
+    {
+      "address": 271772306,
+      "length": 16,
+      "fnv1a": 2676863695
+    },
+    {
+      "address": 272917702,
+      "length": 82,
+      "fnv1a": 3112879292
+    },
+    {
+      "address": 271635534,
+      "length": 24,
+      "fnv1a": 3491762876
+    },
+    {
+      "address": 271635632,
+      "length": 4,
+      "fnv1a": 3820954615
+    },
+    {
+      "address": 272978078,
+      "length": 6,
+      "fnv1a": 488480102
+    },
+    {
+      "address": 271747248,
+      "length": 1056,
+      "fnv1a": 375393437
+    },
+    {
+      "address": 271747062,
+      "length": 186,
+      "fnv1a": 2707223838
+    },
+    {
+      "address": 271745394,
+      "length": 192,
+      "fnv1a": 2728983237
+    },
+    {
+      "address": 273387444,
+      "length": 56,
+      "fnv1a": 454857868
+    },
+    {
+      "address": 273387598,
+      "length": 142,
+      "fnv1a": 308770762
+    },
+    {
+      "address": 273387740,
+      "length": 4380,
+      "fnv1a": 295254442
+    },
+    {
+      "address": 273682504,
+      "length": 134,
+      "fnv1a": 3944430426
+    },
+    {
+      "address": 272921388,
+      "length": 62,
+      "fnv1a": 1802107630
+    },
+    {
+      "address": 271853982,
+      "length": 26,
+      "fnv1a": 2553255059
+    },
+    {
+      "address": 272920256,
+      "length": 14,
+      "fnv1a": 128685880
+    },
+    {
+      "address": 271746984,
+      "length": 78,
+      "fnv1a": 2164628121
+    },
+    {
+      "address": 272927520,
+      "length": 30,
+      "fnv1a": 1902883871
+    },
+    {
+      "address": 271314450,
+      "length": 96,
+      "fnv1a": 297974570
+    },
+    {
+      "address": 271890668,
+      "length": 140,
+      "fnv1a": 671648604
+    },
+    {
+      "address": 272818576,
+      "length": 42,
+      "fnv1a": 1785401372
+    },
+    {
+      "address": 272818632,
+      "length": 40,
+      "fnv1a": 369196573
+    },
+    {
+      "address": 272007280,
+      "length": 120,
+      "fnv1a": 2119329766
+    },
+    {
+      "address": 272007896,
+      "length": 4,
+      "fnv1a": 2597819595
+    },
+    {
+      "address": 272982168,
+      "length": 4,
+      "fnv1a": 1900573992
+    },
+    {
+      "address": 272984884,
+      "length": 4,
+      "fnv1a": 4027264062
+    },
+    {
+      "address": 270716736,
+      "length": 4,
+      "fnv1a": 1743403138
+    },
+    {
+      "address": 269891150,
+      "length": 4,
+      "fnv1a": 4077974248
+    },
+    {
+      "address": 270772580,
+      "length": 20,
+      "fnv1a": 3638380044
+    },
+    {
+      "address": 270772984,
+      "length": 4,
+      "fnv1a": 1299343647
+    },
+    {
+      "address": 272811648,
+      "length": 18,
+      "fnv1a": 304879809
+    },
+    {
+      "address": 270646538,
+      "length": 20,
+      "fnv1a": 1044291426
+    },
+    {
+      "address": 271636344,
+      "length": 44,
+      "fnv1a": 3462336030
+    },
+    {
+      "address": 271762114,
+      "length": 40,
+      "fnv1a": 4264757694
+    },
+    {
+      "address": 273389696,
+      "length": 84,
+      "fnv1a": 3041651467
+    },
+    {
+      "address": 273387740,
+      "length": 70,
+      "fnv1a": 3873563890
+    },
+    {
+      "address": 273389330,
+      "length": 366,
+      "fnv1a": 1864738033
+    },
+    {
+      "address": 271852206,
+      "length": 48,
+      "fnv1a": 3449696028
+    },
+    {
+      "address": 271762244,
+      "length": 4,
+      "fnv1a": 2660632808
+    },
+    {
+      "address": 273390216,
+      "length": 20,
+      "fnv1a": 2679212230
+    },
+    {
+      "address": 271853224,
+      "length": 16,
+      "fnv1a": 3343094346
+    },
+    {
+      "address": 270577886,
+      "length": 104,
+      "fnv1a": 1473175271
+    },
+    {
+      "address": 270578916,
+      "length": 8,
+      "fnv1a": 1121663323
+    },
+    {
+      "address": 271364496,
+      "length": 46,
+      "fnv1a": 354064486
+    },
+    {
+      "address": 271821230,
+      "length": 28,
+      "fnv1a": 1545580020
+    },
+    {
+      "address": 271821216,
+      "length": 14,
+      "fnv1a": 3588651886
+    },
+    {
+      "address": 271820842,
+      "length": 4,
+      "fnv1a": 1912791873
+    },
+    {
+      "address": 271820846,
+      "length": 72,
+      "fnv1a": 1367628340
+    },
+    {
+      "address": 271820986,
+      "length": 60,
+      "fnv1a": 274231193
+    },
+    {
+      "address": 271364450,
+      "length": 46,
+      "fnv1a": 3525974134
+    },
+    {
+      "address": 271820694,
+      "length": 34,
+      "fnv1a": 583774834
+    },
+    {
+      "address": 271364446,
+      "length": 4,
+      "fnv1a": 736376965
+    },
+    {
+      "address": 271597832,
+      "length": 152,
+      "fnv1a": 1847564458
+    },
+    {
+      "address": 271597132,
+      "length": 460,
+      "fnv1a": 720087820
+    },
+    {
+      "address": 271850080,
+      "length": 238,
+      "fnv1a": 3210562972
+    },
+    {
+      "address": 271890546,
+      "length": 122,
+      "fnv1a": 3868215376
+    },
+    {
+      "address": 272817674,
+      "length": 10,
+      "fnv1a": 3015947448
+    },
+    {
+      "address": 271654720,
+      "length": 18,
+      "fnv1a": 786955405
+    },
+    {
+      "address": 271655842,
+      "length": 12,
+      "fnv1a": 3929986535
+    },
+    {
+      "address": 272138880,
+      "length": 16,
+      "fnv1a": 191412273
+    },
+    {
+      "address": 272138952,
+      "length": 24,
+      "fnv1a": 337003598
+    },
+    {
+      "address": 272982180,
+      "length": 4,
+      "fnv1a": 1883037044
+    },
+    {
+      "address": 272007510,
+      "length": 4,
+      "fnv1a": 3756473253
+    },
+    {
+      "address": 271610244,
+      "length": 4,
+      "fnv1a": 2425060682
+    },
+    {
+      "address": 271610422,
+      "length": 4,
+      "fnv1a": 2425060682
+    },
+    {
+      "address": 271610448,
+      "length": 4,
+      "fnv1a": 2425060682
+    },
+    {
+      "address": 271540054,
+      "length": 4,
+      "fnv1a": 2622275785
+    },
+    {
+      "address": 271540038,
+      "length": 4,
+      "fnv1a": 3390595437
+    },
+    {
+      "address": 271878632,
+      "length": 4,
+      "fnv1a": 1426083480
+    },
+    {
+      "address": 272815610,
+      "length": 4,
+      "fnv1a": 3257035611
+    },
+    {
+      "address": 272811940,
+      "length": 4,
+      "fnv1a": 4250778770
+    },
+    {
+      "address": 272979370,
+      "length": 4,
+      "fnv1a": 1698168
+    },
+    {
+      "address": 272979730,
+      "length": 4,
+      "fnv1a": 510095888
+    },
+    {
+      "address": 272979312,
+      "length": 4,
+      "fnv1a": 3134644696
+    },
+    {
+      "address": 276071836,
+      "length": 4,
+      "fnv1a": 798538947
+    },
+    {
+      "address": 302294280,
+      "length": 48,
+      "fnv1a": 2869535975
+    },
+    {
+      "address": 271766462,
+      "length": 68,
+      "fnv1a": 2019301892
+    },
+    {
+      "address": 302303668,
+      "length": 44,
+      "fnv1a": 1828651030
+    },
+    {
+      "address": 273058280,
+      "length": 2364,
+      "fnv1a": 3972066067
+    },
+    {
+      "address": 273057890,
+      "length": 4,
+      "fnv1a": 1585877389
+    },
+    {
+      "address": 273076496,
+      "length": 162,
+      "fnv1a": 529209951
+    },
+    {
+      "address": 273083220,
+      "length": 20,
+      "fnv1a": 835352716
+    },
+    {
+      "address": 273083652,
+      "length": 28,
+      "fnv1a": 197603888
+    },
+    {
+      "address": 273083160,
+      "length": 20,
+      "fnv1a": 3305037026
+    },
+    {
+      "address": 273083424,
+      "length": 32,
+      "fnv1a": 3934528012
+    },
+    {
+      "address": 273083456,
+      "length": 22,
+      "fnv1a": 1075454939
+    },
+    {
+      "address": 273081968,
+      "length": 34,
+      "fnv1a": 1222287724
+    },
+    {
+      "address": 273083594,
+      "length": 32,
+      "fnv1a": 2614094696
+    },
+    {
+      "address": 273075500,
+      "length": 22,
+      "fnv1a": 3456987370
+    },
+    {
+      "address": 270736406,
+      "length": 26,
+      "fnv1a": 855294598
+    },
+    {
+      "address": 272927520,
+      "length": 30,
+      "fnv1a": 1902883871
+    },
+    {
+      "address": 272918902,
+      "length": 70,
+      "fnv1a": 2025589294
+    },
+    {
+      "address": 271655922,
+      "length": 6,
+      "fnv1a": 1950972879
+    },
+    {
+      "address": 271314450,
+      "length": 96,
+      "fnv1a": 297974570
+    },
+    {
+      "address": 270110014,
+      "length": 50,
+      "fnv1a": 3498064723
+    },
+    {
+      "address": 270171690,
+      "length": 14,
+      "fnv1a": 4123452048
+    },
+    {
+      "address": 271771734,
+      "length": 94,
+      "fnv1a": 3977376937
+    },
+    {
+      "address": 271751176,
+      "length": 50,
+      "fnv1a": 4257266532
+    },
+    {
+      "address": 271772306,
+      "length": 16,
+      "fnv1a": 2676863695
+    },
+    {
+      "address": 271636634,
+      "length": 128,
+      "fnv1a": 4200687828
+    }
+  ],
+  "retained_branch_checks": [
+    {
+      "name": "z5_ctl_main",
+      "size": 380,
+      "direct_branches": 16
+    },
+    {
+      "name": "disp_metadata",
+      "size": 11736,
+      "direct_branches": 938
+    },
+    {
+      "name": "release_cb",
+      "size": 60670,
+      "direct_branches": 3902
+    }
+  ],
+  "sdk_hashes": {
+    "include/z5/audio.h": "fdebac4620d2af372635e9bb297bd5ae5df46f710a3a4d2f56734b34aed1b812",
+    "include/z5/bglog.h": "4e090c5280b2ddd2edd2c9fcbf53d4295bd7356f9145262c3b83a3aee3cbc8c6",
+    "include/z5/fs.h": "58a35b66d1fe96b586efd6b2eeb0688d9117641728b7d935133d61b2a3b39844",
+    "include/z5/hook.h": "6f0377a593bf81b9eea79d93e140e048d432bb8dbcf2cbf13696511fd9f75cdd",
+    "include/z5/image.h": "480caa0d0ef9aed1c5cd0d656ccb9d9e50f5fe1b78d437a7fc1d8041bfba4e52",
+    "include/z5/log.h": "a74f407f6dd8397e2a4b3259bc6e64f9a5095d5e31747fd18ce0541a0262f799",
+    "include/z5/module.h": "971afd0f1bbec81e3255c0387962c79fdb21d18ef12cddea1a10cf0e1b6ceca3",
+    "include/z5/state.h": "4dac71489941bdecb94ec476db562475140c4da0bb6d0d375b6428dc3ea25de5",
+    "include/z5/str.h": "a929df4f8c36526076c526d04d6396c73f0de65c1b2eda092973f620fa5f21a4",
+    "include/z5/svc.h": "7fd0cd088d0d874ba6e1a7d28e0d8f7f525b6a16b226ffbf46ed6a0f5fdef2f3",
+    "include/z5/task.h": "bff641031a9425f9e45edc404c6797830308c1cff5a308f025be547250e7d65e",
+    "include/z5/time.h": "c3e53e9f686457cb00416528697e791aaf8330592b4cc80b43f0e45d626a6707",
+    "include/z5/ui.h": "0777a33c78e1d3ff714f945d13389257b4fc287e682f254f1cc5e4910f999f63",
+    "include/z5/wav.h": "22066e89a3451f926567467559c7f48ddd7f9017e7c65244197fbcf7cae1420d",
+    "include/z5/z5.h": "f222071b8854b914ba78848b138578b779a091f1b3ba622c919da1143ce16594",
+    "src/audio.c": "c43b653c80c0227e01914d82474a401b12b15c3c0251e270c20893188ae0c0e8",
+    "src/audio_arm.c": "c0ca09b1178dd58b4e799eea7ade72da96598ca762f86b1fc6801e41e54c7c29",
+    "src/fs.c": "fb2dce71eb87bda764e8517dd3fcec67c23dc2bde469a0938d0383bd3c01e236",
+    "src/image.c": "e0aa8bc01ed1de3cdae10af953db1ae0812e8e40577e367cf3aea211b5eea2b8",
+    "src/imgarm.S": "5a23fc2dff13e6f22e9865558c956d57b04dfb9523150fbc4e0b0e9f64a78a94",
+    "src/start.S": "70e20a937e1b6a844e7aa648ef5a7e1f3e12480aa7feede076a180971b85b41a",
+    "src/state.c": "b7e37d5f57e2cca24b0ca876964172f526bdb97e932124d9c8f8cb95a58bbe64",
+    "src/str.c": "76542dcf509e228b4c697190ee53d206d416125fe4db70752c0062c943fc235d",
+    "src/task.c": "9965e52f0d3c19a7f0fd58bc53bd64b74c32184d6d178458eeff192b88dde098",
+    "src/ui.c": "026380cf416505d2c1ba3ad099bd575ad5c1ebb63cd05651e4b72199bfa386d1",
+    "tools/imgcheck.py": "6fd50368aa689b1b246757e30536271dec36820488652692b2626f50299a2b88",
+    "tools/z5build.py": "225120ff70bac1f70ac5ad60390f0de1070e32a290dcf8987ae54b6b7059d7a5",
+    "tools/z5pack.py": "8cc44802cfe5cd3440f5c6456dac19b259a49220d0addff1c3a37b811297e213",
+    "z5mod.ld": "eb739b180dea2e5e78a42362240a64a43420a2adf0e86238a8d58b52790062a6"
+  },
+  "source_hashes": {
+    "src/card_module/build.py": "e91ced22cd4955ee8b00daf8b2c75658d3d2318ab2b8ba216d7105cc98174730",
+    "src/card_module/burst_speed.inc": "edf5687cf21d3d86c958d3d3da9724cce3c74ca40030811083b5c656d4250c99",
+    "src/card_module/burst_speed_install.inc": "d690f3165ab3f5dabcf209288111b51dc26d33bdc8adb2bafa8d649c3ba80917",
+    "src/card_module/custom_disp/aspect_mask.h": "6b24512f10872a69e603bb64056713aab6ca00d1aa4e32db197cda0fdff7f666",
+    "src/card_module/custom_disp/boot_anim.h": "363d9646a308e9031308956e4eaa0087c4cf072dd62472f82f4a2d09b2a74985",
+    "src/card_module/custom_disp/compatibility.json": "0cd260160a551a48d3ccf0a367621b3b2d61462e1c57d860fb5217d9daab19a0",
+    "src/card_module/custom_disp/compose.h": "0c16b43d0150cc01eb99d5c415200aa97632761f4d5eb138f2d32ff5dd1523fa",
+    "src/card_module/custom_disp/diagnostics.h": "759628e254de2c4d958437b99d86c5c2fde12a752c5ac904854ec30be54be1c6",
+    "src/card_module/custom_disp/display.c": "95edefc69c24765267533da3d7e7ded646b96ad4a2e99df99ac16e08f0f5341b",
+    "src/card_module/custom_disp/histogram.h": "70fbbd9d482f97aebd14667aa1add50701a9c853da3538f171d51606e57222e9",
+    "src/card_module/custom_disp/histogram_raster.h": "43ff489e69a8f37e603acfaa1d96b4c1d9b7195c2fe08d2fdbd27fc6cde8fd0f",
+    "src/card_module/custom_disp/level.h": "6aabafcc316ca178947294742e756c7e1ef29b38632dfec274985de880d1a66c",
+    "src/card_module/custom_disp/native_level.h": "484c22bbfc4dea2ea91f1c508017b6005b274f492b601e517d3b6405f486eba5",
+    "src/card_module/custom_disp/output.h": "1c60ce68f4c180f5618f242767da8682e6d33ef386901c83e88312034fd3609c",
+    "src/card_module/custom_disp/overlay_render.h": "c2e540a723cd22db398944efc90da22a62ce8a92bfb9fcdcbaf6ca13ad2cc587",
+    "src/card_module/custom_disp/overlay_state.h": "3defe084a34a333fb6c8ae819818b9e462540d99feb0385f99506dbf01b1cbcf",
+    "src/card_module/custom_disp/platform.json": "141f50be5ae0d8074a45a0e5fe965ea452f652a48e242b4ed5862c3434be3e46",
+    "src/card_module/custom_disp/refresh.h": "f27d1a8444294a84db912d2efb562d455d8e5a5977ab7bd38507b49e555e31ad",
+    "src/card_module/custom_disp/refresh_override.h": "8b2aace43d61f33c37416745b0d415658e484c4b29eae0a3ee6763e918777ee9",
+    "src/card_module/custom_disp/responsive.h": "407514203795314e91b9e80dc3420a7a3759fac53830773cbb7ab0800b868d8a",
+    "src/card_module/custom_disp/route.inc": "239eae888602693ca7712280f351c3d580a2281c36a30fae9fbc93624b765343",
+    "src/card_module/custom_disp/sdk_compat.h": "3383ca9eabb703db3ac0212c3b992689d2e324ea5d6eefcd90cc74dccf9c744f",
+    "src/card_module/custom_disp/sdk_sources.json": "99233f9618c0a3ffeb5dbade25eedccd936f23ca9662ea5cb135a96f67ef8049",
+    "src/card_module/custom_disp/settings.h": "5a4256afb6c91b18460555ff11bf6d2c93ed66770b5e17ca640a2b27b8f8793f",
+    "src/card_module/custom_disp/smooth.h": "4b315522cc8f6fbf6a27c1a82276b99ac4a689164dd091b7ec00bab7184de7df",
+    "src/card_module/custom_disp/sparse.h": "615637ee49c2b3f3f8c4ea1998c5c2735d3569082145f6f56c1e2de57df09959",
+    "src/card_module/custom_disp/target.h.in": "efb0f7ec75f448df0629b3c98c9a1ca7fe3b30c97975823b0de2b57b4bf6285a",
+    "src/card_module/custom_disp.h": "4bae581ba3cb45aa26ddee4dd18dc539b8319961421c5b7c55fd2d0d131bc330",
+    "src/card_module/custom_disp_install.inc": "b739ab91e64a6dc13eb7014029ea7b312c4b238727cec08ed0da31eac12c7288",
+    "src/card_module/custom_disp_runtime.inc": "f6e004e458228fc5f43b2fe88ceadf1a3333961bad657ca0b958143541aab720",
+    "src/card_module/main.c": "2d5027b5696d8ab76e2f05bfe6084121b3e98a132abaa9f28da245d978135cb4",
+    "src/card_module/vui_card.inc": "76413abd1b61d51c9eb8c15471bea58701028c036c9b2202086faf92bb3b8a75",
+    "src/card_module/z5mod-sdk.patch": "3ff80018dde9c025e07f1c6b03e5bf915f87b342388d31395c7d046ca1b65e4c"
+  },
+  "compiler_version": "14.2.1",
+  "limitations": "Camera-tested by the author as this exact output (date stamp in JPEG / RAW+JPEG playback, custom aspects, settings in SHUTTER/Z5STAMP.CFG, grouped menu); the B50 standby fix (#14) is not separately confirmed.",
+  "fork_revision": "a74f6f7df4ec33b9e85465992d37d4b2d60a868f",
+  "camera_verification_scope": "B52 exact output on the author's camera (with B49 firmware): film date stamp in JPEG and RAW+JPEG, full-screen playback previews, custom aspects landscape/portrait, settings saved in SHUTTER/Z5STAMP.CFG and kept after power-off, grouped Extensions menu.",
+  "a39_reproduction": {
+    "definitions": [
+      "-DVUI_DIAG_FOCUS",
+      "-DBULB_MENU"
+    ],
+    "output_sha256": "5ff920e0fc80ba4210dd90bfb9cc68a08bbb15ad8a1dab224aea2f862c8af67b",
+    "note": "Built from this source with only the A39 definitions (GCC 13.3.1) the module is byte-identical to A39."
+  }
+}

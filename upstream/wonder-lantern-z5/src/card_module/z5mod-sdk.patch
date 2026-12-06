@@ -1,0 +1,214 @@
+--- a/sdk/include/z5/bglog.h
++++ b/sdk/include/z5/bglog.h
+@@ -13,16 +13,17 @@
+  * The batch trailer is the commit; there is no per-record CRC.  A torn last
+  * batch is discarded as a whole, the complete prefix is kept.
+  *
+- * Fixed words: 0xC18117C0/17C4 (magic + control pointer).  The copied put
++ * Fixed words: Z5_ANCHOR_BGLOG [0] magic, [1] control pointer (state.h).  The copied put
+  * image pointer lives in the control block at 0xF4, so hooks reach it through
+- * the control block.  The SDK already uses 0xC1811738 (state),
+- * 0xC1811788/178C/1790 (log ring) and 0xC18117C8 (audio state).
++ * the control block.  The other anchor words hold the state pointer, the
++ * log ring and the audio state.
+  */
+ #ifndef Z5_BGLOG_H
+ #define Z5_BGLOG_H
+ 
+ #include "z5/z5.h"
+ #include "z5/module.h"
++#include "z5/state.h"
+ 
+ /* Master switch: off by default.  Enable with -DZ5_LOG_ENABLE=1. */
+ #ifndef Z5_LOG_ENABLE
+@@ -67,7 +68,7 @@
+ 
+ #if Z5_LOG_ENABLE
+ 
+-#define Z5_BGLOG_FIXED    0xC18117C0u   /* [0] magic, [1] control block        */
++#define Z5_BGLOG_FIXED    Z5_ANCHOR_BGLOG /* [0] magic, [1] control block      */
+ #define Z5_BGLOG_CTRL_PUTIMG 0xF4u      /* control block: copied put image     */
+ #define Z5_BGLOG_MAGIC    0x474C355Au   /* "Z5LG"                              */
+ #define Z5_BGLOG_VERSION  2u
+--- a/sdk/include/z5/state.h
++++ b/sdk/include/z5/state.h
+@@ -7,20 +7,48 @@
+  *   - alloc() on every redraw is never freed               -> leak per frame
+  *
+  * Both are easy to write by accident, so the SDK offers one place for state
+- * that has to survive: a block taken from the heap once, remembered in a fixed
+- * word the firmware does not touch, and handed out by a bump allocator.
++ * that has to survive: a block taken from the heap once, remembered in the SDK
++ * anchor below, and handed out by a bump allocator.
+  */
+ #ifndef Z5_STATE_H
+ #define Z5_STATE_H
+ 
+ #include "z5.h"
+ 
+-/* Fixed word the block pointer is remembered in. It survives module reloads
+- * and is not used by the firmware (the working modules relied on it). */
+-#define Z5_STATE_SLOT  0xC1811738u
++/* The SDK anchor: eight words that survive module reloads until the camera
++ * powers down (standby wake is a power-up too).
++ *
++ * They lie in the 32-byte gap between the initialised data (copied to
++ * 0xC1800000..0xC18F8120 at boot) and the zero-initialised data (from
++ * 0xC18F8140), as given by the scatter-load table at 0x10034000. No firmware
++ * code references the gap, and it was seen unchanged on a camera through
++ * shooting, playback, Bluetooth and a SnapBridge transfer. It is neither
++ * copied nor zeroed at boot, so it starts with whatever the RAM held: every
++ * word is garbage until z5_state() validates or resets the anchor.
++ *
++ * The previous slot, 0xC1811738, is field +0x30 of a firmware notification
++ * object that Bluetooth code writes; it is no longer used. */
++#define Z5_ANCHOR        0xC18F8120u
++#define Z5_ANCHOR_WORDS  8u
++#define Z5_STATE_SLOT    (Z5_ANCHOR + 0x00u)   /* state block pointer P      */
++#define Z5_STATE_CHECK   (Z5_ANCHOR + 0x04u)   /* ~P: P is valid only if set */
++#define Z5_ANCHOR_AUDIO  (Z5_ANCHOR + 0x08u)   /* audio state (hook image)   */
++#define Z5_ANCHOR_BGLOG  (Z5_ANCHOR + 0x0Cu)   /* bglog magic, control block */
++#define Z5_ANCHOR_LOG    (Z5_ANCHOR + 0x14u)   /* log ring ptr, index, count */
+ 
+-/* The first 32 bytes are reserved for the SDK: the bump offset and the slots
+- * the hook image has to reach at a fixed address. User data starts after them. */
++/* True when the anchor holds a state pointer with its check word, i.e. a
++ * z5_state() of this power-up created it. Until then every other anchor
++ * word is garbage and must not be dereferenced. */
++static inline int z5_anchor_valid(void)
++{
++    u32 p = *(volatile u32 *)Z5_STATE_SLOT;
++    return p >= 0xC1800000u && p < 0xC8700000u && *(volatile u32 *)Z5_STATE_CHECK == ~p;
++}
++
++/* The first 32 bytes are reserved for the SDK: +0x00 the bump offset, +0x04 and
++ * +0x08 the z5_ui_text() buffer and its size, +0x0C and +0x10 the
++ * z5_state_user() block and its size; the rest is free for the SDK.
++ * User data starts after them. */
+ #define Z5_STATE_RESERVED 0x20u
+ 
+ /* Total size of the block. Nothing is ever freed, so keep it modest. */
+@@ -31,7 +59,15 @@
+ void *z5_state(void);
+ 
+ /* Bump-allocate inside that block. The result is zeroed, 8-byte aligned and
+- * stays valid for the rest of the camera session. Returns 0 when full. */
++ * stays valid for the rest of the camera session. Returns 0 when full.
++ * Every call takes new space: z5_main runs again on every redraw, so calling
++ * this from z5_main without remembering the result uses the block up. */
+ void *z5_state_alloc(u32 bytes);
+ 
++/* The module's own persistent structure: allocated and zeroed by the first
++ * call of a power-up, the same pointer on every later call. Put everything a
++ * module must remember across redraws in one struct and fetch it with this.
++ * A larger size than before gets a new, zeroed block. Returns 0 when full. */
++void *z5_state_user(u32 bytes);
++
+ #endif /* Z5_STATE_H */
+--- a/sdk/src/audio.c
++++ b/sdk/src/audio.c
+@@ -12,7 +12,7 @@
+ #define AUDIO_MAGIC    0x5A3550BFu
+ #define AUDIO_TAG      0x0000010Fu
+ #define SNDSRV_HANDLER 0x101307F1u      /* the firmware's sound service task */
+-#define FW_STATE       0xC18117C8u      /* where the task finds the state     */
++#define FW_STATE       Z5_ANCHOR_AUDIO  /* where the task finds the state     */
+ 
+ /* State block offsets. The first group is what the firmware's engine reads. */
+ #define ST_MAGIC   0x08u
+--- a/sdk/src/audio_arm.c
++++ b/sdk/src/audio_arm.c
+@@ -34,6 +34,7 @@
+  */
+ #include "z5/z5.h"
+ #include "z5/svc.h"
++#include "z5/state.h"
+ 
+ typedef int (*post_msg_fn)(void *task, void *msg);
+ 
+@@ -56,7 +57,7 @@
+     return (s32)r0;
+ }
+ 
+-#define CTL_FW_STATE  0xC18117C8u   /* play state block        */
++#define CTL_FW_STATE  Z5_ANCHOR_AUDIO /* play state block      */
+ #define CTL_CP        0x50u         /* state + 0x50: control block      */
+ #define CTL_MS        0x54u         /* state + 0x54: clip length in ms  */
+ #define CTL_TICK      0xC18EB388u   /* firmware ms clock      */
+--- a/sdk/src/state.c
++++ b/sdk/src/state.c
+@@ -8,13 +8,18 @@
+ 
+ void *z5_state(void)
+ {
+-    u32 p = *(volatile u32 *)Z5_STATE_SLOT;
+-    if (p >= 0xC1800000u && p < 0xC8700000u) return (void *)p;
++    volatile u32 *anchor = (volatile u32 *)Z5_ANCHOR;
++    u32 p = anchor[0];
++    /* The anchor starts as RAM garbage: trust it only with its check word. */
++    if (p >= 0xC1800000u && p < 0xC8700000u && anchor[1] == ~p) return (void *)p;
+ 
+     u8 *block = (u8 *)z5_alloc(Z5_STATE_SIZE, 0);
+     if (!block) return 0;
+     for (u32 i = 0; i < Z5_STATE_SIZE; i++) block[i] = 0;
+-    *(volatile u32 *)Z5_STATE_SLOT = (u32)block;
++    /* A new block means a new session: the other anchor words are garbage. */
++    for (u32 i = 2; i < Z5_ANCHOR_WORDS; i++) anchor[i] = 0u;
++    anchor[1] = ~(u32)block;
++    anchor[0] = (u32)block;
+     return block;
+ }
+ 
+@@ -29,3 +34,21 @@
+     *(u32 *)(block + USED_OFFSET) = used + need;
+     return block + DATA_START + used;
+ }
++
++/* Reserved words remembering the z5_state_user() block (see state.h). */
++#define USER_PTR   0x0Cu
++#define USER_SIZE  0x10u
++
++void *z5_state_user(u32 bytes)
++{
++    u8 *block = (u8 *)z5_state();
++    if (!block) return 0;
++    u32 *ptr = (u32 *)(block + USER_PTR);
++    u32 *size = (u32 *)(block + USER_SIZE);
++    if (*ptr && *size >= bytes) return (void *)*ptr;
++    void *user = z5_state_alloc(bytes);
++    if (!user) return 0;
++    *ptr = (u32)user;
++    *size = bytes;
++    return user;
++}
+--- a/sdk/src/ui.c
++++ b/sdk/src/ui.c
+@@ -15,9 +15,26 @@
+     *(u32 *)(e + Z5_ROW_TEXT_LEN2) = bytes;
+ }
+ 
++/* Reserved words of the state block (see Z5_STATE_RESERVED) that remember the
++ * text buffer across module loads. */
++#define UI_TEXT_PTR   0x04u
++#define UI_TEXT_SIZE  0x08u
++
+ /* One buffer for the module's lifetime. The row keeps the pointer after the
+- * callback returns, so it cannot live in the module image. */
++ * callback returns, so it cannot live in the module image. The module image is
++ * loaded afresh on every redraw, so the buffer is remembered in the state block
++ * and reused: allocating on every call would use up the block after a few
++ * dozen redraws. A larger request than before gets a new buffer. */
+ char *z5_ui_text(u32 bytes)
+ {
+-    return (char *)z5_state_alloc(bytes);
++    u8 *block = (u8 *)z5_state();
++    if (!block) return 0;
++    u32 *ptr = (u32 *)(block + UI_TEXT_PTR);
++    u32 *size = (u32 *)(block + UI_TEXT_SIZE);
++    if (*ptr && *size >= bytes) return (char *)*ptr;
++    char *text = (char *)z5_state_alloc(bytes);
++    if (!text) return 0;
++    *ptr = (u32)text;
++    *size = bytes;
++    return text;
+ }

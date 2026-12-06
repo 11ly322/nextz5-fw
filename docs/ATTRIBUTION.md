@@ -60,10 +60,13 @@
     Color 1–4 → C-1..C-4（fix34/35 的逻辑）。
 - 以上改动与 WonderLantern、尼康均无隶属关系；`camera_verified` 以实机测试记录为准。
 
-## 5. B113 功能线（v2.0.0）
+## 5. 主线（WonderLantern B113，v2.0.0 / v2.1.0）
 
 - 上游：<https://github.com/WonderLantern/wonder-lantern-z5>，
   `b113-20261206`（commit `0aef90db1cc987d6677d0a9bf21fd3b110193491`），MIT；
+- **源码快照（v2.1.0）**：上游 `main`（`0aef90d`）的完整树合并到
+  `upstream/wonder-lantern-z5/`，保留上游 `LICENSE`/`NOTICE`；只读基线，
+  不含尼康固件本体；更新方式见 [upstream/README.md](../upstream/README.md)；
 - **B113 卡模块**：上游 `card/Z5APP.BIN`（174,244 B，`decac246…`）**原样转载**。
   上游源码树缺少该模块的接线代码（`main.c`/`vui_card.inc` 无 LUT/IMENU/SOFT_FOCUS/
   skin 引用），按仓库源码只能构建基础模块，因此本项目不声称重建，只转载其按 MIT

@@ -67,16 +67,18 @@ v1.2 起，Release 提供**完整可安装包**：集成固件 + 卡上模块 `Z
 > 架构要点：固件只保留很小的钩子；功能代码在卡上的 `Z5APP.BIN`。
 > 删掉 `Z5APP.BIN` 相机即回到原厂行为（钩子仍在但不生效）。
 
-### v2.0.0：同步上游 B113 功能线（与 1.9.x 主线并行）
+### 主线：WonderLantern B113（v2.0.0 起，v2.1.0 合并源码）
 
-v2.0.0 起提供第二条线，与上游 `b113-20261206` 对齐，新增：宽区域 AF（L/S）主体识别、
-机内 3D LUT 实时取景预览、机内柔焦（白柔/黑柔）、人像美颜磨皮、照片 i 菜单第 2 页与
-`f1` 42 行扩展、固件内置汉字字库、视频码率与连拍定格。该线需要刷一次 B108 固件
-（以 `EG165099.BIN` 分发，内部 `Ver.01.50.01`）并配套 B113 卡模块（174,244 B）。
+本项目以 **WonderLantern/wonder-lantern-z5** 为主线。v2.1.0 起把上游 `main` 的完整
+源码快照合并进仓库 `upstream/wonder-lantern-z5/`（commit `0aef90d`，MIT）；发布资产为
+B108 固件（`EG165099.BIN`，内部 `Ver.01.50.01`，本机重建 `2427efaa…`）与 B113 卡模块
+（174,244 B，`decac246…`，上游 MIT 二进制）。功能：宽区域 AF（L/S）主体识别、机内
+3D LUT 实时取景预览、机内柔焦（白柔/黑柔）、人像美颜磨皮、照片 i 菜单第 2 页与
+`f1` 42 行、固件内置汉字字库、视频码率、连拍定格等。
 
-1.9.x 主线的 `LUT设置` / `柔光设置` 菜单由上游对应实现取代；**胶片配方 NP3
-（FILM → Color）在 B113 线暂不支持**。两条线的固件与模块不能混搭，来源、可复现性、
-限制与回退见 **[docs/B113_LINE.md](docs/B113_LINE.md)**。
+1.9.x（1.99 固件 + r55 模块）是历史线，保留发布资产与 `LUT设置` / `柔光设置`、
+NP3 胶片配方；**NP3 在主线暂不支持**。主线与历史线的固件/模块不能混搭。来源、
+可复现性、限制与回退见 **[docs/MAINLINE.md](docs/MAINLINE.md)**。
 
 ---
 
@@ -127,9 +129,9 @@ python tools/mkrollback.py --main MAIN.BIN --eg EG165096.BIN -o EG165099.BIN
 3. 卡上建 `A:\LUT\`，放入 `1.WL3L … 9.WL3L`（不使用 LUT 可跳过）；
 4. 开机后设定菜单最后出现 `LUT设置` / `柔光设置` 即生效。
 
-> **v2.0.0（B113 线）**：`EG165099.BIN` 的内容是上游 B108 固件（内部 `01.50.01`），
+> **v2.0.0+（主线）**：`EG165099.BIN` 的内容是上游 B108 固件（内部 `01.50.01`），
 > 更新页显示 `当前 → 1.50`、刷完版本页显示 `C 1.50` 都属正常；模块需用本包的
-> `Z5APP.BIN`（174,244 B）。回 1.9.x 主线时再刷 v1.9.2 的 `EG165099.BIN`。
+> `Z5APP.BIN`（174,244 B）。回历史线 1.9.x 时再刷 v1.9.2 的 `EG165099.BIN`。
 
 完整步骤见 Release 里的 `INSTALL-zh.md`；刷写细节见 [docs/FLASHING.md](docs/FLASHING.md)。
 
@@ -155,6 +157,7 @@ python tools/mkrollback.py --main MAIN.BIN --eg EG165096.BIN -o EG165099.BIN
 | [tools/](tools/) | Python CLI（仅标准库）与 Windows 打包工具 |
 | [masks/](masks/) | 从固件恢复的 XOR 掩码表 |
 | [presets/lut/](presets/lut/) | 九个机内 LUT 预设（`1.WL3L … 9.WL3L`） |
+| [upstream/](upstream/) | 上游主线源码快照 `upstream/wonder-lantern-z5/`（`0aef90d`，MIT，只读基线） |
 | [docs/](docs/) | 文档，索引见 [docs/README.md](docs/README.md) |
 | [docs/releases/](docs/releases/) | 各版本发布说明 |
 | [index.html](index.html) | GitHub Pages 落地页 |
@@ -170,7 +173,7 @@ python tools/mkrollback.py --main MAIN.BIN --eg EG165096.BIN -o EG165099.BIN
 
 - 格式与原理：[FORMAT](docs/FORMAT.md) · [DIGEST](docs/DIGEST.md) · [PATCHES](docs/PATCHES.md)
 - 刷机与恢复：**[RESTORE_STOCK](docs/RESTORE_STOCK.md)** · [FLASHING](docs/FLASHING.md) · [SAPP_RESCUE](docs/SAPP_RESCUE.md)
-- 功能说明：[EXTENSIONS](docs/EXTENSIONS.md) · [LUT](docs/LUT.md) · [导入自定义 LUT](docs/IMPORT_LUT.md) · [SOFT_FOCUS](docs/SOFT_FOCUS.md) · [B113 功能线](docs/B113_LINE.md)
+- 功能说明：[EXTENSIONS](docs/EXTENSIONS.md) · [LUT](docs/LUT.md) · [导入自定义 LUT](docs/IMPORT_LUT.md) · [SOFT_FOCUS](docs/SOFT_FOCUS.md) · [主线说明](docs/MAINLINE.md)
 - 发布记录：[docs/releases/](docs/releases/) · 署名：[ATTRIBUTION](docs/ATTRIBUTION.md)
 
 ---
@@ -181,14 +184,15 @@ python tools/mkrollback.py --main MAIN.BIN --eg EG165096.BIN -o EG165099.BIN
 | --- | --- |
 | 目标机型 | Nikon Z 5 |
 | 固件基础 | C 1.50（`Z_5_0150.bin`） |
-| 1.99 主线固件 | **1.99**（`76162001…`，v1.3–v1.9.2） |
-| B113 线固件 | **B108**（`2427efaa…`，v2.0.0；内部 `01.50.01`，以 `EG165099.BIN` 分发） |
-| 最新发布 | **v2.0.0**（B113 功能线）／ v1.9.2（1.99 主线最新） |
-| 卡上模块 | `Z5APP.BIN`：B113 174,244 B（`decac246…`，v2.0.0）／ r55 127,984 B（`b7833637…`，v1.9.2） |
+| 主线源码 | `upstream/wonder-lantern-z5/`（上游 `main`，`0aef90d`，MIT） |
+| 主线固件 | **B108**（`2427efaa…`，v2.0.0 起；内部 `01.50.01`，以 `EG165099.BIN` 分发） |
+| 历史线固件 | **1.99**（`76162001…`，v1.3–v1.9.2） |
+| 最新发布 | **v2.1.0**（主线源码合并）／ v2.0.0（主线功能） |
+| 卡上模块 | `Z5APP.BIN`：主线 B113 174,244 B（`decac246…`）／ 历史线 r55 127,984 B（`b7833637…`） |
 | 已验证机型 | Z 5（真机）；掩码表对 EXPEED 6 其它机型做过解密验证 |
 
-> **两条线**：1.99 主线（本项目自有功能，含 NP3 胶片配方）与 B113 线（上游新功能）。
-> 固件与卡模块必须成对使用；固件版本 ≠ 项目版本。
+> **主线 + 历史线**：主线（上游 B113，含宽区域 AF / LUT 实时预览 / 磨皮等）与历史线
+> 1.9.x（本项目自有功能，含 NP3 胶片配方）。固件与卡模块必须成对使用；固件版本 ≠ 项目版本。
 
 ---
 
@@ -278,8 +282,9 @@ python tools/decrypt.py <官方 Z_5_0150.bin> -o a.dec
 
 | Release | 内容 |
 | --- | --- |
-| v2.0.0 | **B113 功能线**：同步上游 B113（B108 固件 + B113 模块）；宽区域 AF 主体识别、LUT 取景预览、柔焦、美颜磨皮、i 菜单第 2 页等 |
-| v1.9.2 | 机内柔光（白柔/黑柔 × 三档），独立 `柔光设置` 菜单；模块 r55 |
+| v2.1.0 | **合并上游主线源码**：`upstream/wonder-lantern-z5/`（`0aef90d`，MIT）；发布资产与 v2.0.0 相同（固件/模块哈希不变） |
+| v2.0.0 | **主线功能**：同步上游 B113（B108 固件 + B113 模块）；宽区域 AF 主体识别、LUT 取景预览、柔焦、美颜磨皮、i 菜单第 2 页等 |
+| v1.9.2 | 机内柔光（白柔/黑柔 × 三档），独立 `柔光设置` 菜单；模块 r55（历史线） |
 | v1.9.1 | 修扩展功能菜单名串位（分组菜单改用页内文本槽）；记录 29:59 调查 |
 | v1.9.0 | 合并上游 B52 + LUT 分组子页、胶片日期水印、B50 唤醒修复 |
 

@@ -7,6 +7,10 @@
 本仓库是 **工具链 + 发布资产 + 文档**：解析官方容器、生成可刷写裸模块、发布 Z5 Extensions
 集成包、维护落地页。相机固件本体、解密镜像、密钥、dump 一律不进仓库。
 
+`upstream/` 是上游 **WonderLantern/wonder-lantern-z5** 主线的**只读源码快照**（MIT）：
+不要修改其中文件；升级时从上游 `main` 重新导出快照并整体替换，同步更新
+`upstream/README.md` 的 commit/日期与 `docs/MAINLINE.md`。
+
 ## 语言与命名
 
 - 文档用中文；`README.en.md` 为英文版，两者不要互相矛盾。

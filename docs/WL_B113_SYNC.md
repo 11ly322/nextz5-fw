@@ -35,13 +35,14 @@ python src/card_module/build.py --sdk <patched-sdk> --firmware <baseline-MAIN> -
 ## 5. 结论与后续
 
 - 源码无法复现 B113 功能模块（接线代码不在仓库）；本报告之前仅发布研究文档。
-- **2026-12-06 更新：v2.0.0 已按「上游成品模块 + 本地重建固件」的方式发布 B113 功能线**
-  （见 [B113_LINE.md](B113_LINE.md)、[RELEASE-2.0.0.md](releases/RELEASE-2.0.0.md)）：
+- **2026-12-06 更新：主线采用 WonderLantern B113**（v2.0.0 起；v2.1.0 合并上游源码快照，
+  见 [MAINLINE.md](MAINLINE.md)、[RELEASE-2.0.0.md](releases/RELEASE-2.0.0.md)）：
   - 固件：本机用官方 `Z_5_0150.bin` + 上游补丁数据重建，SHA-256 `2427efaa…`，
     与上游发布清单一致；以 `EG165099.BIN` 命名（字节不变）；
   - 模块：上游 `card/Z5APP.BIN`（`decac246…`，174,244 B）按 MIT 原样转载，
     不声称自建；
-  - 1.9.x 主线继续保留，两条线不混搭。
+  - 上游 `main` 全树快照已合并到 `upstream/wonder-lantern-z5/`（`0aef90d`）；
+  - 1.9.x（1.99 固件 + r55 模块，含 NP3 配方）是历史线，资产保留；两条线不混搭。
 - 待上游补全接线代码后，可再按 B113 源码树重建并对比 `decac246…`；若能复现，再把
-  B113 功能合并进 1.99 线（届时可恢复 NP3 胶片配方）。
+  B113 功能并回自有 1.99 线（届时可恢复 NP3 胶片配方）。
 - 研究工具：`tools/bvr_disasm.py`、`tools/bvr_dump_parse.py`、`tools/bvr_struct_dump.py`。
