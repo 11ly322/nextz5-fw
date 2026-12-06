@@ -26,6 +26,7 @@
 | `bvr_disasm.py` | 反汇编 MAIN 指定地址区间 | `<main.bin> <start_va> <stop_va> [out.txt]` | `capstone` |
 | `bvr_dump_parse.py` | 解析 B5 RAM dump 的 BVR 结构 | `<RAMD1.BIN> [--compare RAMD2.BIN]` | 标准库 |
 | `bvr_struct_dump.py` | 打印 BVR 传输对象/请求结构 | `<RAMD.bin>` | 标准库 |
+| `check_docs_links.py` | 检查仓库内相对链接（Markdown，可选 HTML） | `[--root] [--include-html] [--quiet]` | 标准库 |
 
 ## 逐项说明
 
@@ -128,6 +129,17 @@ python tools/mkmodule.py --payload eg1650_015001.bi --ver 1.52.0 \
 - **前提**：dump 需为脚本预期的 `B5RD`/B5 格式；超出格式会报错退出。
 - **注意**：属于研究工具，依赖固定地址假设，换固件/机型后结论可能失效（详见
   `docs/06-research/BVR_PROTOCOL.md`）。
+
+## 改进建议（不是现状）
+
+### check_docs_links.py
+
+- **用途**：检查仓库内相对链接是否指向存在的文件；不检查外部 URL、页内锚点。
+- **参数**：`--root`（默认仓库根）；`--include-html` 同时检查 HTML 的 `href/src`；
+  `--quiet` 只输出失败。
+- **示例**：`python tools/check_docs_links.py`、`python tools/check_docs_links.py --include-html`
+- **输出**：检查数量；失败时逐条打印 `文件:行: 目标` 并以退出码 1 结束。
+- **注意**：旧路径跳转 stub 存在时，指向旧路径的链接也会被视为有效。
 
 ## 改进建议（不是现状）
 

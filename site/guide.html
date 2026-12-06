@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>使用教程 — NextZ5</title>
-  <meta name="description" content="NextZ5 完整使用教程：准备与校验、刷入固件 1.99、放置卡上模块、使用机内 3D LUT 与胶片颗粒、更新与回退、故障排查。">
+  <meta name="description" content="NextZ5 完整使用教程：准备与校验、刷入固件 B108、放置卡上模块、使用机内 3D LUT 与胶片颗粒、更新与回退、故障排查。">
   <meta name="theme-color" content="#0a0b0d">
   <link rel="canonical" href="https://11ly322.github.io/nextz5-fw/guide.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="NextZ5">
   <meta property="og:title" content="使用教程 — NextZ5">
-  <meta property="og:description" content="从官方固件到 21 项功能：准备、刷入 1.99、卡上模块、LUT、回退与排错。">
+  <meta property="og:description" content="从官方固件到统一模块：准备、刷入 B108、卡上模块、LUT、回退与排错。">
   <meta property="og:url" content="https://11ly322.github.io/nextz5-fw/guide.html">
   <meta property="og:image" content="https://11ly322.github.io/nextz5-fw/assets/img/og.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -78,17 +78,17 @@
     <section class="page-hero">
       <div class="container">
         <div class="breadcrumb"><a href="index.html">首页</a><span>/</span><span>使用教程</span></div>
-        <h1>从官方固件，<br>到 21 项功能。</h1>
+        <h1>从官方固件，<br>到统一模块。</h1>
         <p class="lead">
           这份教程按真实刷写顺序编写：<br>
-          准备、校验、刷入 1.99、放置卡模块、检查功能、使用 LUT 与 FILM，最后是回退。<br>
+          准备、校验、刷入 B108、放置卡模块、检查功能、使用 LUT 与 FILM，最后是回退。<br>
           第一次安装建议从头读完再动手。
         </p>
         <div class="page-hero-meta">
           <span class="tag">约 30 分钟</span>
           <span class="tag">Nikon Z 5</span>
-          <span class="tag">固件 1.99</span>
-          <span class="tag tag-accent">v1.8.0</span>
+          <span class="tag">固件 01.50.01</span>
+          <span class="tag tag-accent">v3.0.0</span>
           <span class="tag tag-danger">风险操作</span>
         </div>
       </div>
@@ -111,7 +111,7 @@
           <li><a data-toc-link href="#before">00 开始之前</a></li>
           <li><a data-toc-link href="#files">01 认识两个文件</a></li>
           <li><a data-toc-link href="#prepare">02 准备与校验</a></li>
-          <li><a data-toc-link href="#flash">03 刷入固件 1.99</a></li>
+          <li><a data-toc-link href="#flash">03 刷入固件 B108</a></li>
           <li><a data-toc-link href="#card">04 安装卡上模块</a></li>
           <li><a data-toc-link href="#verify">05 验证是否生效</a></li>
           <li><a data-toc-link href="#lut">06 使用机内 LUT</a></li>
@@ -123,7 +123,7 @@
         </ul>
         <div class="toc-note">
           <strong>版本基准</strong>
-          v1.8.0 · 固件 1.99 · 2026-12-05
+          v3.0.0 · 固件 01.50.01 · 2026-12-06
         </div>
       </aside>
 
@@ -134,7 +134,7 @@
             <li><a data-toc-link href="#before">00 开始之前</a></li>
             <li><a data-toc-link href="#files">01 认识两个文件</a></li>
             <li><a data-toc-link href="#prepare">02 准备与校验</a></li>
-            <li><a data-toc-link href="#flash">03 刷入固件 1.99</a></li>
+            <li><a data-toc-link href="#flash">03 刷入固件 B108</a></li>
             <li><a data-toc-link href="#card">04 安装卡上模块</a></li>
             <li><a data-toc-link href="#verify">05 验证是否生效</a></li>
             <li><a data-toc-link href="#lut">06 使用机内 LUT</a></li>
@@ -177,7 +177,7 @@
             </div>
 
             <p>
-              本教程的基准是 <strong>v1.8.0 / 固件 1.99</strong>。如果你的相机已经在 1.99，可以跳过第 03 章，
+              本教程的基准是 <strong>v3.0.0 / 固件 01.50.01</strong>。如果你的相机已经在 01.50.01，可以跳过第 03 章，
               直接从第 04 章开始；如果还在官方 1.50，按顺序走完。
             </p>
           </section>
@@ -187,7 +187,7 @@
             <h2><span class="num">01</span>认识两个文件</h2>
             <p>
               最容易混淆的是“固件版本”和“项目版本”。固件是相机机身里的系统，项目版本是 NextZ5 的发布编号。
-              <strong>v1.8.0 对应的固件仍然是 1.99</strong>，功能更新通常只换卡上的模块。
+              <strong>v3.0.0 对应的固件仍然是 01.50.01</strong>，功能更新通常只换卡上的模块。
             </p>
 
             <div class="table-wrap">
@@ -196,11 +196,11 @@
                   <tr><th>文件 / 目录</th><th>位置</th><th>作用</th><th>何时更新</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td><code>EG165099.BIN</code></td><td>SD 卡根目录 → 机身 NAND</td><td>固件 1.99，只保留钩子</td><td>首次安装、固件回退后</td></tr>
+                  <tr><td><code>EG165099.BIN</code></td><td>SD 卡根目录 → 机身 NAND</td><td>固件 01.50.01，只保留钩子</td><td>首次安装、固件回退后</td></tr>
                   <tr><td><code>Z5APP.BIN</code></td><td>SD 卡根目录</td><td>全部功能代码（r38）</td><td>每次功能更新</td></tr>
                   <tr><td><code>SHUTTER/MENU.DAT</code></td><td>卡根 <code>SHUTTER\</code></td><td>扩展功能的设置持久化</td><td>首次安装；之后保留</td></tr>
                   <tr><td><code>Z5LOG/DIAGxx.BIN</code></td><td>卡根 <code>Z5LOG\</code></td><td>测试记录占位，20 个循环覆盖</td><td>首次安装；之后保留</td></tr>
-                  <tr><td><code>1…9.WL3L</code></td><td>卡根 <code>LUT\</code></td><td>机内 3D LUT 表</td><td>需要 LUT 时</td></tr>
+                  <tr><td><code>LUT-1.WL3 … LUT-10.WL3</code></td><td>卡根 <code>LUT\</code></td><td>机内 3D LUT 表</td><td>需要 LUT 时</td></tr>
                 </tbody>
               </table>
             </div>
@@ -209,7 +209,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.4 1 2.5h6c0-1.1.3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>
               <div>
                 <span class="callout-title">只装卡模块的情况</span>
-                <p>如果相机已经是 1.99，你只需要替换 <code>Z5APP.BIN</code>。第 03 章的固件刷写可以整段跳过。</p>
+                <p>如果相机已经是 01.50.01，你只需要替换 <code>Z5APP.BIN</code>。第 03 章的固件刷写可以整段跳过。</p>
               </div>
             </div>
           </section>
@@ -226,11 +226,11 @@
             </ol>
 
             <h3>2.2 下载所需文件</h3>
-            <p>从 <a href="https://github.com/11ly322/nextz5-fw/releases/tag/v1.8.0" target="_blank" rel="noopener">GitHub Release v1.8.0</a> 下载：</p>
+            <p>从 <a href="https://github.com/11ly322/nextz5-fw/releases/tag/v3.0.0" target="_blank" rel="noopener">GitHub Release v3.0.0</a> 下载：</p>
             <ul>
               <li><code>Z5APP.BIN</code> — 卡上模块，必需。</li>
-              <li><code>EG165099.BIN</code> — 固件 1.99，首次安装才需要。</li>
-              <li><code>1.WL3L … 9.WL3L</code> — 九个 LUT 预设，可选。</li>
+              <li><code>EG165099.BIN</code> — 固件 01.50.01，首次安装才需要。</li>
+              <li><code>LUT-1.WL3 … LUT-10.WL3</code> — 机内 LUT 预设，可选。</li>
               <li><code>FC01.NP3 … FC04.NP3</code> — 胶片配方，可选。</li>
               <li><code>Z5Extensions-card.zip</code> — 首次安装的卡上支持文件，见下方说明。</li>
             </ul>
@@ -239,7 +239,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.8 19a1.5 1.5 0 0 0 1.3 2h15.8a1.5 1.5 0 0 0 1.3-2L12 3z"/><path d="M12 9v5M12 18v.01"/></svg>
               <div>
                 <span class="callout-title">配套包里的 Z5APP.BIN 是旧版</span>
-                <p><code>Z5Extensions-card.zip</code> 来自 v1.2.0，包含 <code>MENU.DAT</code>、5 个默认音效与 20 个日志占位文件；其中的 <code>Z5APP.BIN</code> 是旧版，解压后<strong>必须用 v1.8.0 的 <code>Z5APP.BIN</code> 覆盖</strong>。只想要支持文件也可以，但不要把旧模块留在卡根。</p>
+                <p><code>Z5Extensions-card.zip</code> 来自 v1.2.0，包含 <code>MENU.DAT</code>、5 个默认音效与 20 个日志占位文件；其中的 <code>Z5APP.BIN</code> 是旧版，解压后<strong>必须用 v3.0.0 的 <code>Z5APP.BIN</code> 覆盖</strong>。只想要支持文件也可以，但不要把旧模块留在卡根。</p>
               </div>
             </div>
 
@@ -253,7 +253,7 @@
             <div class="code-block">
               <div class="code-head"><span class="code-lang">PowerShell</span><button class="copy-btn" type="button" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>复制</span></button></div>
               <pre><code>Get-FileHash .\Z5APP.BIN -Algorithm SHA256
-# 53b3e80705b518e211c410f5d9da9bbac4357e170b6638806a446d3d8d8f8eb6
+# 8ce36dc9308aa23e420b20a0d2cf01ed4144fefa333f33243626cef7e4e65c4e
 
 Get-FileHash .\EG165099.BIN -Algorithm SHA256
 # 761620014ac661c477abdc83f5324446af576ba1cd366b8c285942085bc1c505</code></pre>
@@ -263,7 +263,7 @@ Get-FileHash .\EG165099.BIN -Algorithm SHA256
 
           <!-- 03 -->
           <section class="doc-section" id="flash" data-doc-section>
-            <h2><span class="num">03</span>刷入固件 1.99</h2>
+            <h2><span class="num">03</span>刷入固件 B108</h2>
             <p>
               这一步把裸模块 <code>EG165099.BIN</code> 写入机身。相机原生支持从 SD 卡安装单个模块，
               这条通道只校验模块 CRC，不会校验外层容器摘要。它也是本项目验证过的修改固件路径。
@@ -288,7 +288,7 @@ Get-FileHash .\EG165099.BIN -Algorithm SHA256
               </li>
               <li>
                 <div class="step-title">开始更新</div>
-                <div class="step-body"><p>在固件版本页按提示选择更新。屏幕会显示“当前 → 目标”，例如 <code>1.50 → 1.99</code>。确认后开始，约 3–5 分钟。</p></div>
+                <div class="step-body"><p>在固件版本页按提示选择更新。屏幕会显示“当前 → 目标”，例如 <code>1.50 → 01.50.01</code>。确认后开始，约 3–5 分钟。</p></div>
               </li>
               <li>
                 <div class="step-title">冷启动</div>
@@ -296,7 +296,7 @@ Get-FileHash .\EG165099.BIN -Algorithm SHA256
               </li>
               <li>
                 <div class="step-title">复核并删除更新文件</div>
-                <div class="step-body"><p>再次进入固件版本，确认显示 <code>C 1.99</code>。然后删除卡上的 <code>EG165099.BIN</code>，避免下次误触更新。</p></div>
+                <div class="step-body"><p>再次进入固件版本，确认显示 <code>C 01.50.01</code>。然后删除卡上的 <code>EG165099.BIN</code>，避免下次误触更新。</p></div>
               </li>
             </ol>
 
@@ -305,7 +305,7 @@ Get-FileHash .\EG165099.BIN -Algorithm SHA256
               <table>
                 <thead><tr><th>现象</th><th>含义与处理</th></tr></thead>
                 <tbody>
-                  <tr><td>显示 <code>1.50 → 1.99</code> 并走完</td><td>写入成功。冷启动后复核版本页。</td></tr>
+                  <tr><td>显示 <code>1.50 → 01.50.01</code> 并走完</td><td>写入成功。冷启动后复核版本页。</td></tr>
                   <tr><td>没有更新文件 / 版本不变</td><td>文件不在卡根、文件名不对，或目标版本不高于机身。重新核对文件与路径。</td></tr>
                   <tr><td>文件损坏 / 无效</td><td>模块 CRC 或结构不符。重新下载并核对哈希；不要反复刷同一个坏文件。</td></tr>
                   <tr><td>更新失败，请联系维修中心</td><td>包被拒绝，常见于整包容器路径。停止重试，按第 09 章判断恢复路径。</td></tr>
@@ -331,16 +331,16 @@ Get-FileHash .\EG165099.BIN -Algorithm SHA256
             </p>
 
             <h3>4.1 首次安装的卡结构</h3>
-            <p>解压 <code>Z5Extensions-card.zip</code>，把 <code>card/</code> 里的内容复制到卡根，然后用 v1.8.0 的 <code>Z5APP.BIN</code> 覆盖旧模块。整理后应是这样：</p>
+            <p>解压 <code>Z5Extensions-card.zip</code>，把 <code>card/</code> 里的内容复制到卡根，然后用 v3.0.0 的 <code>Z5APP.BIN</code> 覆盖旧模块。整理后应是这样：</p>
             <pre class="file-tree">A:\
-├─ Z5APP.BIN                <span class="hl">← v1.8.0，116,036 B</span>
+├─ Z5APP.BIN                <span class="hl">← v3.0.0，156,296 B</span>
 ├─ SHUTTER\
 │  ├─ MENU.DAT              <span class="dim">← 必须保留，否则设置无法保存</span>
 │  └─ 1.WAV … 5.WAV         <span class="dim">← 默认快门音效</span>
 ├─ Z5LOG\
 │  └─ DIAG01.BIN … DIAG20.BIN  <span class="dim">← 20 个 256 KB 占位文件</span>
 ├─ LUT\                     <span class="dim">← 可选；放 LUT 预设时创建</span>
-│  ├─ 1.WL3L … 9.WL3L
+│  ├─ 1.WL3 … 10.WL3（下载后改名）
 │  └─ LUT.CFG               <span class="dim">← 相机切换 LUT 时自动生成</span>
 └─ NIKON\CUSTOMPC\          <span class="dim">← 可选；胶片配方</span>
    └─ FC01.NP3 … FC04.NP3</pre>
@@ -356,7 +356,7 @@ Get-FileHash .\EG165099.BIN -Algorithm SHA256
             <h3>4.2 已经装过旧版：只换模块</h3>
             <ol>
               <li>备份卡根现有 <code>Z5APP.BIN</code> 与 <code>SHUTTER\MENU.DAT</code>。</li>
-              <li>把 v1.8.0 的 <code>Z5APP.BIN</code> 覆盖到卡根。</li>
+              <li>把 v3.0.0 的 <code>Z5APP.BIN</code> 覆盖到卡根。</li>
               <li>按下一节做一次冷启动。卡上的 <code>SHUTTER\</code>、<code>Z5LOG\</code>、<code>LUT\</code> 不需要动。</li>
             </ol>
 
@@ -378,11 +378,11 @@ Get-FileHash .\EG165099.BIN -Algorithm SHA256
             <p>按顺序检查下面几项。全部通过，说明固件钩子与卡模块都在工作：</p>
 
             <div class="checklist" data-checklist="verify">
-              <label class="check"><input type="checkbox" data-check="version"><span class="check-box"></span><span>设定菜单 → 固件版本显示 <code>C 1.99</code>。</span></label>
+              <label class="check"><input type="checkbox" data-check="version"><span class="check-box"></span><span>设定菜单 → 固件版本显示 <code>C 01.50.01</code>。</span></label>
               <label class="check"><input type="checkbox" data-check="menu"><span class="check-box"></span><span>设定菜单<strong>最后一行</strong>出现“扩展功能”。</span></label>
               <label class="check"><input type="checkbox" data-check="grid"><span class="check-box"></span><span>自定义设定 d8 出现 3×3 / 2×2 选项。</span></label>
               <label class="check"><input type="checkbox" data-check="hist"><span class="check-box"></span><span>按 DISP 切到水平仪页，约 1 秒后出现直方图。</span></label>
-              <label class="check"><input type="checkbox" data-check="lut"><span class="check-box"></span><span>设定菜单最下面出现 <code>LUT</code> / <code>LUT强度</code> / <code>LUT算法</code> 三行（需要 1.8 模块）。</span></label>
+              <label class="check"><input type="checkbox" data-check="lut"><span class="check-box"></span><span>设定菜单最下面出现 <code>LUT</code> / <code>LUT强度</code> / <code>LUT算法</code> 三行（需要 v3.0.0 模块）。</span></label>
               <div class="checklist-progress">
                 <div class="checklist-bar"><span></span></div>
                 <span class="checklist-count">00 / 05</span>
@@ -398,7 +398,7 @@ Get-FileHash .\EG165099.BIN -Algorithm SHA256
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg>
               <div>
                 <span class="callout-title">没有“扩展功能”？</span>
-                <p>先确认卡根确实有 <code>Z5APP.BIN</code>、固件是 1.99，然后重新冷启动。仍然没有就重新复制模块并核对文件哈希；详细排查见第 10 章。</p>
+                <p>先确认卡根确实有 <code>Z5APP.BIN</code>、固件是 01.50.01，然后重新冷启动。仍然没有就重新复制模块并核对文件哈希；详细排查见第 10 章。</p>
               </div>
             </div>
           </section>
@@ -414,7 +414,7 @@ Get-FileHash .\EG165099.BIN -Algorithm SHA256
             <h3>6.1 放置预设</h3>
             <ol>
               <li>在卡根创建 <code>A:\LUT\</code>。</li>
-              <li>把 <code>1.WL3L … 9.WL3L</code> 复制进去，每个 29,500 B。</li>
+              <li>下载 <code>LUT-1.WL3 … LUT-10.WL3</code>，改名为 <code>1.WL3 … 10.WL3</code> 后复制进 <code>A:\LUT\</code>；每个约 31 KB。</li>
               <li>不需要手动写 <code>LUT.CFG</code>：第一次在菜单里切到某一档时，相机会自动生成。</li>
             </ol>
 
@@ -432,7 +432,7 @@ Get-FileHash .\EG165099.BIN -Algorithm SHA256
 
             <p>推荐先切 <code>LUT：1</code>，强度保持 100%，算法用快速，拍一张 JPEG 单张试试。相机写入存储卡时不要断电。</p>
 
-            <h3>6.3 九个预设</h3>
+            <h3>6.3 预设表</h3>
             <div class="table-wrap">
               <table>
                 <thead><tr><th>槽</th><th>名称</th><th>风格</th><th>建议</th></tr></thead>
@@ -474,7 +474,7 @@ Get-FileHash .\EG165099.BIN -Algorithm SHA256
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.8 19a1.5 1.5 0 0 0 1.3 2h15.8a1.5 1.5 0 0 0 1.3-2L12 3z"/><path d="M12 9v5M12 18v.01"/></svg>
               <div>
                 <span class="callout-title">排错</span>
-                <p>菜单行带 <code>!</code> 表示当前表加载失败：检查 <code>A:\LUT\</code> 与对应编号的 <code>.WL3L</code>。拍出来没变化时，先用 8 号黑白拍一张确认链路，再检查 <code>LUT</code> 是否真的不是“关”。</p>
+                <p>菜单行带 <code>!</code> 表示当前表加载失败：检查 <code>A:\LUT\</code> 与对应编号的 <code>.WL3</code>。拍出来没变化时，先用 8 号黑白拍一张确认链路，再检查 <code>LUT</code> 是否真的不是“关”。</p>
               </div>
             </div>
           </section>
@@ -484,7 +484,7 @@ Get-FileHash .\EG165099.BIN -Algorithm SHA256
             <h2><span class="num">07</span>胶片颗粒与 NP3</h2>
             <p>
               FILM 页提供 FUJI400 / HP5 两种颗粒风格、强度与 NEF XMP 写入开关；
-              Color 档使用卡上 <code>\NIKON\CUSTOMPC\*.NP3</code> 里的自定义 Picture Control 配方。
+              Color 档在 v3.0.0 中会自动把卡上 <code>\NIKON\CUSTOMPC\FC01–FC04.NP3</code> 导入 C-1…C-4；也可用原厂「管理优化校准 → 从卡载入」手动载入。
             </p>
 
             <h3>7.1 FILM 页</h3>
@@ -504,7 +504,7 @@ Get-FileHash .\EG165099.BIN -Algorithm SHA256
 ├─ FC03.NP3   <span class="dim">← VELVIA 100</span>
 └─ FC04.NP3   <span class="dim">← ACROS 100</span></pre>
             <ol>
-              <li>把 <code>FC01…FC04.NP3</code> 复制到 <code>A:\NIKON\CUSTOMPC\</code>，不要改名。</li>
+              <li>把下载的 <code>CUSTOMPC-FC01.NP3 … CUSTOMPC-FC04.NP3</code> 改名为 <code>FC01.NP3 … FC04.NP3</code>，复制到 <code>A:\NIKON\CUSTOMPC\</code>。</li>
               <li>冷启动后第一次进入 FILM 页，模块会从 C-1 起自动导入，最多 9 个。</li>
               <li>在 <code>FILM → Color</code> 里选择 1–4 档，对应 C-1…C-4。Off 标签会显示已导入的数量。</li>
             </ol>
@@ -513,7 +513,7 @@ Get-FileHash .\EG165099.BIN -Algorithm SHA256
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg>
               <div>
                 <span class="callout-title">NP3 要求</span>
-                <p>配方需包含 578 字节的曲线记录；在 1.50 / 1.99 上只保留曲线与全局饱和度。请先备份 <code>CUSTOMPC</code> 里原有的配方，避免覆盖自己的设置。</p>
+                <p>配方需包含 578 字节的曲线记录；在 1.50 / 01.50.01 上只保留曲线与全局饱和度。请先备份 <code>CUSTOMPC</code> 里原有的配方，避免覆盖自己的设置。</p>
               </div>
             </div>
 
@@ -577,7 +577,7 @@ Get-FileHash .\EG165099.BIN -Algorithm SHA256
               </div>
             </div>
             <p>
-              在自建 1.99 机身上直接刷官方整包 <code>Z_5_0150.BIN</code>，实测可能被拒绝。
+              在自建 01.50.01 机身上直接刷官方整包 <code>Z_5_0150.BIN</code>，实测可能被拒绝。
               可行路径是把官方 1.50 的 MAIN 模块重新封装成裸模块再刷；具体命令与尾段处理见仓库
               <a href="https://github.com/11ly322/nextz5-fw/blob/main/../docs/02-flashing/FLASHING.md" target="_blank" rel="noopener">../docs/02-flashing/FLASHING.md</a> 的“从自建固件回滚到官方 1.50”一节。
             </p>
@@ -610,12 +610,12 @@ Get-FileHash .\EG165099.BIN -Algorithm SHA256
               <table>
                 <thead><tr><th>现象</th><th>可能原因</th><th>处理</th></tr></thead>
                 <tbody>
-                  <tr><td>没有“扩展功能”</td><td>固件不是 1.99 / 卡上没有 Z5APP.BIN</td><td>核对版本页；确认卡根文件；冷启动</td></tr>
+                  <tr><td>没有“扩展功能”</td><td>固件不是 01.50.01 / 卡上没有 Z5APP.BIN</td><td>核对版本页；确认卡根文件；冷启动</td></tr>
                   <tr><td>有菜单但功能无效</td><td>MENU.DAT 缺失或位设置关闭</td><td>用发布包默认 MENU.DAT，或用菜单重新打开</td></tr>
                   <tr><td>直方图不出现</td><td>不在水平仪页 / 未开“将设置应用于即时取景”</td><td>按 DISP 切页；检查拍摄设置</td></tr>
-                  <tr><td>网格没有 3×3 / 2×2</td><td>固件钩子未生效</td><td>重新刷 1.99；确认版本页</td></tr>
+                  <tr><td>网格没有 3×3 / 2×2</td><td>固件钩子未生效</td><td>重新刷 01.50.01；确认版本页</td></tr>
                   <tr><td>快门声音不响</td><td>WAV 格式不符或文件缺失</td><td>按第 08 章重新转换；确认 1.WAV 存在</td></tr>
-                  <tr><td>LUT 菜单行带 <code>!</code></td><td>表加载失败</td><td>检查 <code>A:\LUT\LUT.CFG</code> 与对应 <code>&lt;n&gt;.WL3L</code></td></tr>
+                  <tr><td>LUT 菜单行带 <code>!</code></td><td>表加载失败</td><td>检查 <code>A:\LUT\LUT.CFG</code> 与对应 <code>&lt;n&gt;.WL3</code></td></tr>
                   <tr><td>LUT 拍出来没变化</td><td>LUT 是“关” / 没选档</td><td>用 8 号黑白拍一张确认链路，再检查模式</td></tr>
                   <tr><td>拍一半相机停住</td><td>单张超过约 13 秒窗口</td><td>改用快速算法；降低分辨率或关闭其它叠加功能</td></tr>
                   <tr><td>死机 / 黑屏</td><td>卡上模块或钩子异常</td><td>取电池 → 拔卡（或删 Z5APP.BIN）→ 开机</td></tr>
@@ -641,14 +641,14 @@ Get-FileHash .\EG165099.BIN -Algorithm SHA256
 
             <details class="faq-item">
               <summary>可以只装卡模块、不刷固件吗？</summary>
-              <div class="faq-answer"><p>只有相机已经是 1.99 时才可以。官方 1.50 没有加载卡模块的钩子，只放 <code>Z5APP.BIN</code> 不会出现“扩展功能”。</p></div>
+              <div class="faq-answer"><p>只有相机已经是 01.50.01 时才可以。官方 1.50 没有加载卡模块的钩子，只放 <code>Z5APP.BIN</code> 不会出现“扩展功能”。</p></div>
             </details>
             <details class="faq-item">
               <summary>为什么 v1.2 配套包里的 Z5APP.BIN 不能用？</summary>
-              <div class="faq-answer"><p>它是 v1.2 时代的旧模块，功能与 1.99 固件不配套。配套包只用它的 <code>MENU.DAT</code>、音效与日志占位文件，卡根的 <code>Z5APP.BIN</code> 必须替换成 v1.8.0 的版本。</p></div>
+              <div class="faq-answer"><p>它是 v1.2 时代的旧模块，功能与 01.50.01 固件不配套。配套包只用它的 <code>MENU.DAT</code>、音效与日志占位文件，卡根的 <code>Z5APP.BIN</code> 必须替换成 v3.0.0 的版本。</p></div>
             </details>
             <details class="faq-item">
-              <summary>刷完 1.99 后扩展功能会消失吗？</summary>
+              <summary>刷完 01.50.01 后扩展功能会消失吗？</summary>
               <div class="faq-answer"><p>刷固件时如果移走了 <code>Z5APP.BIN</code>，扩展功能当然不会出现。刷完冷启动后把模块与 <code>SHUTTER\</code>、<code>Z5LOG\</code> 放回卡根即可。日常升级卡模块不需要重刷固件。</p></div>
             </details>
             <details class="faq-item">
@@ -664,7 +664,7 @@ Get-FileHash .\EG165099.BIN -Algorithm SHA256
               <h3>下一步</h3>
               <p>已经装好？回到功能列表看看还有什么可玩的；动手前请再读一遍免责声明。</p>
               <div class="doc-end-actions">
-                <a class="btn btn-primary" href="index.html#features">浏览 21 项功能</a>
+                <a class="btn btn-primary" href="index.html#features">浏览 28 项功能</a>
                 <a class="btn btn-ghost" href="disclaimer.html">阅读免责声明</a>
                 <a class="btn btn-ghost" href="https://github.com/11ly322/nextz5-fw/releases" target="_blank" rel="noopener">GitHub Releases</a>
               </div>
@@ -719,7 +719,7 @@ Get-FileHash .\EG165099.BIN -Algorithm SHA256
         <div class="footer-col">
           <h4>版本</h4>
           <ul>
-            <li><a href="https://github.com/11ly322/nextz5-fw/releases/tag/v1.8.0" target="_blank" rel="noopener">v1.8.0 · 最新</a></li>
+            <li><a href="https://github.com/11ly322/nextz5-fw/releases/tag/v3.0.0" target="_blank" rel="noopener">v3.0.0 · 最新</a></li>
             <li><a href="https://github.com/11ly322/nextz5-fw/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></li>
             <li><a href="https://github.com/11ly322/nextz5-fw/blob/main/NOTICE.md" target="_blank" rel="noopener">版权与来源</a></li>
           </ul>

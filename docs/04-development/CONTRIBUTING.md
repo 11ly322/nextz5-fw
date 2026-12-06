@@ -18,6 +18,7 @@
 
 ```bash
 python -m py_compile tools/*.py
+python tools/check_docs_links.py
 ```
 
 改 `tools/z5fw.py` 或 `masks/` 后，至少用自备官方固件跑一次：

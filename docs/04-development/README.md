@@ -17,6 +17,7 @@
 ```bash
 # 语法检查（不需要相机/固件）
 python -m py_compile tools/*.py
+python tools/check_docs_links.py
 
 # 自备官方 Z_5_0150.bin 后：
 python tools/verify.py <官方 Z_5_0150.bin>
