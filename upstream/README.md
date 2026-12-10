@@ -7,9 +7,10 @@
 | --- | --- |
 | 上游仓库 | <https://github.com/WonderLantern/wonder-lantern-z5> |
 | 分支 | `main` |
-| commit | `0aef90db1cc987d6677d0a9bf21fd3b110193491`（2026-12-06） |
+| commit | `24a778a84a44ba409c98dcbfddbbd9e73ae296be`（2026-12-07） |
 | 许可 | MIT（见 `LICENSE`，Copyright (c) 2026 Z5 Extensions contributors） |
-| 同步日期 | 2026-12-06 |
+| 同步日期 | 2026-12-07 |
+| 同步差异 | 3 个上游文档提交：B108 固件必刷提示、B85 码率说明 |
 
 ## 内容
 

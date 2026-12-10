@@ -40,6 +40,8 @@ Download from the **[B113 Release Page](https://github.com/WonderLantern/wonder-
 | **[`Z5-LUT-100-ZH.zip`](https://github.com/WonderLantern/wonder-lantern-z5/releases/download/b113-20261206/Z5-LUT-100-ZH.zip)** | **100 In-Camera 3D LUT Presets (Chinese filenames)**: `001-经典胶片.WL3` .. `100-暖高光.WL3` + Chinese `index.html` gallery |
 
 > The older B52 installer release has been retired. To upgrade, download the new `Z5Extensions-EN.exe` and regenerate. The first run downloads and SHA-256-verifies the pinned `z5mod` decoder (manual browser-archive import is built in if a proxy/antivirus blocks direct download).
+>
+> **⚠️ Important when upgrading from B52 or earlier**: you **must flash the newly generated `EG165050.BIN` (B108 firmware)** — do not only replace `Z5APP.BIN` on the SD card. Keeping older firmware will cause missing Chinese characters (boxes) in LUT/new menus and will prevent Wide-area AF subject detection, LUT live-view preview, and photo i-menu page 2 from working.
 
 ---
 
@@ -55,7 +57,7 @@ Every feature in Z5 Extensions is listed below; **🆕** marks features added fr
 | 🆕 Wide-Area AF (L/S) Subject Detection | Enables in-box face/eye/animal detection in Wide-area AF (L) and (S) when Custom Setting `a4` is set to People or Animal; includes sticky tracking ID, dead-band stabilization, 12-frame dropout hold, native face-box colors, and hiding the wide box on AF-S focus lock. See [docs/WIDE_AREA_AF.md](docs/WIDE_AREA_AF.md) | **Tested on author's camera** (B65) |
 | 🆕 Photo i-Menu Page 2 & Native Dial Strips | Adds a 2nd page to the photo i-menu (Aspect, LUT, Skin, Soft Focus, Grain) and expands `f1` (Customize i menu) to 42 rows; uses Nikon's **native 1-row/2-row dial strips** and 2px black-outlined titles; B113 adds a 2-row dial strip for LUT (front dial strength, rear dial preset). See [docs/IMENU_PAGE2_DIAL.md](docs/IMENU_PAGE2_DIAL.md) | B107/B110/B112 tested on camera; **B113 LUT 2-row dial strip `camera_verified: false`** |
 | 🆕 Repacked In-Firmware CJK UI Font (B56) | Repacks the stock font region locally from your `Z_5_0150.bin` and adds 3,000 open-source Noto Sans CJK SC (SIL OFL 1.1) glyphs so Chinese extension menus have no missing-glyph boxes (replaces Arabic, Bengali, Devanagari, Tamil, Telugu, and Thai fonts with Latin fallback; English/Chinese unaffected). See [docs/FONT_REPACK.md](docs/FONT_REPACK.md) | **Tested on author's camera** (B56) |
-| 🆕 Video Bitrate Enhancement (B85) | Extensions → Video bitrate: Stock / Balanced / High tiers for 4K and 1080p high-quality recording | Integrated |
+| 🆕 Video Bitrate Enhancement (B85) | Enabled by default in firmware. **Up to 135 Mbps**, depending on the recording mode. **The bitrate cannot be adjusted in the camera menus.** A V30 or faster card is recommended. | Current release combination: `camera_verified: false` |
 | 🆕 Burst Frame-Hold Option (B82) | Optional frame-hold setting during continuous shooting | Integrated |
 | Custom shutter sound | Plays a WAV from the card, up to 5 sounds, with sound and volume settings and separate switches for electronic and mechanical shutter (mechanical off by default) | **Tested on author's camera** (A55) |
 | English / Chinese menus | Every menu of the card module has English and Simplified Chinese text and follows the camera language automatically | Chinese: author's camera; English: emulator checked |
@@ -73,7 +75,7 @@ Every feature in Z5 Extensions is listed below; **🆕** marks features added fr
 | Focal length | Shown for every CPU lens (stock: power-zoom lenses only); can be turned off | Yes |
 | Battery percent | Remaining charge shown inside the battery icon (Noto Sans glyphs, red at ≤20%); can be turned off | Yes (B19/B20 on camera) |
 | Standby wake fix | Keeps features when waking immediately after display off; B50 fixes Portrait UI preventing standby (#14, awaiting confirmation) | Yes |
-| Extensions menu | All switches grouped under Setup menu → Extensions (Shutter sound, Portrait, Display, Image Effects, Film, Video bitrate, Custom DISP) | Yes |
+| Extensions menu | All switches grouped under Setup menu → Extensions (Shutter sound, Portrait, Display, Image Effects, Film, Custom DISP) | Yes |
 | Loading with two / slow cards | Retries boot load every 100 ms up to 40 times so dual cards, slow cards and quick power cycles load reliably | **Tested on author's camera** (B46+B47) |
 | Faster photo listing over USB | Speeds up listing photos on a computer over USB (port of Z30 mtp-fast) | Ran on camera, **effect not verified** |
 | Burst speed-up (test) | Mechanical 233 → ~195 ms/frame; silent no clear gain yet; **AF-S only**, off at every power-on. See [docs/BURST_SPEED.md](docs/BURST_SPEED.md) | Older upstream mechanical tested; this combination awaits camera testing |
