@@ -2,7 +2,7 @@
 
 这里是 NextZ5 全部文档的唯一入口。根目录 [README.md](../README.md) 是项目门户；本页负责导航与阅读顺序。
 
-当前发布版本：**v3.0.0**（B113 统一模块 p3k，156,296 B / `8ce36dc9…`）。固件基线为官方 C 1.50；主线固件为 B108（内部 `01.50.01`，以 `EG165099.BIN` 分发），历史线为 1.9.x（1.99 固件 + r55 模块）。**主线与历史线的固件/模块不能混搭。**
+当前发布版本：**v4.1.0 预发布**（C140 + NP3 自动导入 + 黄金/对角线构图，269,144 B / `9e53eba2…`；未实机验证）；稳定版 **v4.0.0**（上游 C140，276,884 B / `5b48b7f9…`）。固件基线为官方 C 1.50；主线固件为 C125（以 `EG165099.BIN` 分发），旧主线为 v3.0.0（B108 + p3k），历史线为 1.9.x。**主线/旧主线/历史线的固件与模块不能混搭。**
 
 > ⚠️ 刷机、刷回原厂之前，先读 [02-flashing/RESTORE_STOCK.md](02-flashing/RESTORE_STOCK.md)。恢复原厂只能用只含 MAIN 的 `EG165050.BIN`，不要用尼康官网整包。
 
@@ -58,7 +58,7 @@
 | --- | --- |
 | [03-features/README.md](03-features/README.md) | 功能矩阵与阅读顺序 |
 | [EXTENSIONS.md](03-features/EXTENSIONS.md) | Z5 Extensions 集成包：功能、安装、卡上格式、故障排查 |
-| [MAINLINE.md](03-features/MAINLINE.md) | 主线 WonderLantern B113：源码快照、产物来源、限制与回退 |
+| [MAINLINE.md](03-features/MAINLINE.md) | 主线 WonderLantern C140：源码快照、产物来源、自有能力移植与回退 |
 | [LUT.md](03-features/LUT.md) | 机内 3D LUT：WL3L、菜单、预设、实现与排错 |
 | [IMPORT_LUT.md](03-features/IMPORT_LUT.md) | 自定义 LUT 导入：`.cube` → WL3L、放卡、机内选择 |
 | [SOFT_FOCUS.md](03-features/SOFT_FOCUS.md) | 机内柔光：白柔/黑柔、菜单、性能与已知问题 |
@@ -73,6 +73,7 @@
 | [CONTRIBUTING.md](04-development/CONTRIBUTING.md) | 贡献边界、代码检查、测试、发布流程 |
 | [PLAN.md](04-development/PLAN.md) | 进度、已知问题、下一步候选、风险记录 |
 | [WL_B113_SYNC.md](04-development/WL_B113_SYNC.md) | WonderLantern B113 同步与源码重建报告 |
+| [C140_PORT.md](04-development/C140_PORT.md) | C140 上移植 NP3 自动导入/构图：补丁、槽/ID/位、复现构建 |
 
 ### 05-releases：发布记录
 

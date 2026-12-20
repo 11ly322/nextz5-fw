@@ -1,0 +1,500 @@
+diff --git a/src/card_module/a44_menu.inc b/src/card_module/a44_menu.inc
+--- a/src/card_module/a44_menu.inc
++++ b/src/card_module/a44_menu.inc
+@@ -12,6 +12,92 @@
+ #define A47_SWITCH_SLOT 282u
+ #define A47_SWITCH_ID 0x2FDFu
+ #endif
++/* NP3 side-load (1.9.x fix35/fix52): FILM -> Color picks C-1..C-4 imported
++ * from \\NIKON\\CUSTOMPC\\FC01-04.NP3 through the stock "copy to camera" chain.
++ * The firmware addresses are group-108 code, byte-identical to the camera-proven
++ * 1.99 target; the module only calls them through register-indirect branches. */
++#define A44_COLOR_SLOT   301u
++#define A44_COLOR_ID     0x2F85u
++#define A44_COLOR_PRESET 17u
++#define A44_COLOR_BEFORE 15u
++#define A44_COLOR_WRITTEN 16u
++#define A44_IMPORT_LOG   21u
++#define A44_PC_STATE     0xC18C9BD8u
++#define A44_PC_SELECT    0x1045653Cu
++#define A44_IMP_SCAN     0x10456717u
++#define A44_IMP_GET      0x10456541u
++#define A44_IMP_EXTRA    0x104566F7u
++#define A44_IMP_SET      0x10456623u
++#define A44_IMP_AFTER    0x1043F591u
++#define A44_IMP_BUSY     (A44_PC_STATE + 0x10u)
++
++IMG_FN static void a44_import_recipes(cm_t *c)
++{
++    if (!c || !c->dg_buf || A44_LOG(c)[A44_IMPORT_LOG]) return;
++    u8 buf[0x60];
++    volatile u32 *busy = (volatile u32 *)A44_IMP_BUSY;
++    ((void (*)(void))A44_IMP_SCAN)();
++    u32 n = 0;
++    for (u32 id = 200u; id <= 328u && n < 9u; ++id) {
++        for (u32 i = 0; i < sizeof(buf); ++i) buf[i] = 0u;
++        if (!((u32 (*)(u32, u8 *))A44_IMP_GET)(id, buf)) continue;
++        u32 slot = 28u + n;
++        (void)((u32 (*)(u32, u32))A44_IMP_EXTRA)(id, slot);
++        for (u32 i = 0; i < 0x12u; ++i) buf[0x2Cu + i] = buf[0x1Au + i];
++        (void)((u32 (*)(u32, u8 *))A44_IMP_SET)(slot, buf);
++        ((void (*)(u32, u32))A44_IMP_AFTER)(slot, 0u);
++        if (*busy) *busy = 0u;
++        ++n;
++    }
++    A44_LOG(c)[A44_IMPORT_LOG] = 1u + n;
++}
++
++IMG_FN __attribute__((optimize("no-jump-tables"))) static u32 a44_color_idx(u32 preset)
++{
++    if (preset == 1u) return 28u;     /* FUJI400 -> C-1 */
++    if (preset == 2u) return 29u;     /* PROVIA  -> C-2 */
++    if (preset == 3u) return 30u;     /* VELVIA  -> C-3 */
++    if (preset == 4u) return 31u;     /* ACROS   -> C-4 */
++    return 0xFFFFFFFFu;
++}
++
++IMG_FN static void a44_color_apply(cm_t *c, u32 preset)
++{
++    if (!c || !c->dg_buf) return;
++    volatile u16 *pc = (volatile u16 *)(A44_PC_STATE + 2u);
++    u16 cur = *pc;
++    u32 idx = a44_color_idx(preset);
++    if (idx == 0xFFFFFFFFu) {
++        if (A44_LOG(c)[A44_COLOR_WRITTEN] && cur == A44_LOG(c)[A44_COLOR_WRITTEN]) {
++            (void)FW(read_fn, A44_PC_SELECT)(A44_LOG(c)[A44_COLOR_BEFORE]);
++            if (*pc == A44_LOG(c)[A44_COLOR_BEFORE]) A44_LOG(c)[A44_COLOR_WRITTEN] = 0u;
++        }
++        return;
++    }
++    if (!A44_LOG(c)[A44_COLOR_WRITTEN]) A44_LOG(c)[A44_COLOR_BEFORE] = cur;
++    if (cur != idx) (void)FW(read_fn, A44_PC_SELECT)(idx);
++    if (*pc == idx) A44_LOG(c)[A44_COLOR_WRITTEN] = idx;
++}
++
++IMG_FN static void a44_color_label(cm_t *c)
++{
++    if (!c || !c->dg_buf) return;
++    char en[24];
++    u32 m = 0, p = A44_LOG(c)[A44_COLOR_PRESET] & 7u;
++    en_w(en, &m, 0x6C6F6F43u); en_w(en, &m, 0x00203A72u);                     /* "Color: " */
++    if (p == 1u) { en_w(en, &m, 0x696A7546u); en_w(en, &m, 0x00303034u); en_w(en, &m, 0x31432820u); en_w(en, &m, 0x00000029u); }
++    else if (p == 2u) { en_w(en, &m, 0x766F7250u); en_w(en, &m, 0x00006169u); en_w(en, &m, 0x32432820u); en_w(en, &m, 0x00000029u); }
++    else if (p == 3u) { en_w(en, &m, 0x766C6556u); en_w(en, &m, 0x00006169u); en_w(en, &m, 0x33432820u); en_w(en, &m, 0x00000029u); }
++    else if (p == 4u) { en_w(en, &m, 0x726F6341u); en_w(en, &m, 0x00000073u); en_w(en, &m, 0x34432820u); en_w(en, &m, 0x00000029u); }
++    else { en_w(en, &m, 0x0066664Fu); }                                       /* Off */
++    if (p == 0u && A44_LOG(c)[A44_IMPORT_LOG] > 1u) {
++        u32 n = A44_LOG(c)[A44_IMPORT_LOG] - 1u;
++        en_put(en, &m, ' '); en_put(en, &m, '('); en_put(en, &m, (char)('0' + (n > 9u ? 9u : n))); en_put(en, &m, ')');
++    }
++    en[m] = 0;
++    FW(set_fn, ASCII_SET)(en, A44_COLOR_SLOT, 0u);
++}
++
+ 
+ /* English pieces are packed immediates (en_w): these labels run from the hook image, which has no .rodata. */
+ /* Row text kind of one of the FILM pages for the current language (refresh_labels sets c->hans). */
+@@ -22,6 +108,10 @@
+     u32 *rows = (u32 *)h[3], count = h[5] & 0xFFFFu;
+     for (u32 i = 0; rows && i < count; ++i) {
+         volatile u32 *r = (volatile u32 *)(rows + i * ROW_WORDS);
++        if (r[0] == A44_COLOR_SLOT) {                 /* the Color row is always ASCII */
++            r[4] = (r[4] & ~(F_ASCII | F_UTF16)) | F_ASCII;
++            continue;
++        }
+         r[4] = (r[4] & ~(F_ASCII | F_UTF16)) | (c->hans ? F_UTF16 : F_ASCII);
+     }
+ }
+@@ -92,14 +182,38 @@
+     }
+     a44_kind(c, A44_LOG(c)[8]);
+     a44_kind(c, A44_LOG(c)[13]);
++    a44_color_label(c);
+     if (c->hans) *(volatile u8 *)RUNTIME_STYLE = HANS_FONT;
+ }
+ 
++IMG_FN static u32 a44_entry(u32 a0, u32 a1, u32 a2, u32 a3);
++
++IMG_FN static u32 a44_color(u32 a, u32 b, u32 c, u32 d)
++{
++    (void)a; (void)b; (void)c; (void)d;
++    cm_t *state = cm_get();
++    if (!state || !state->dg_buf) return 0u;
++    u32 p = A44_LOG(state)[A44_COLOR_PRESET] + 1u;
++    if (p > 4u) p = 0u;
++    u32 old = A44_LOG(state)[A44_COLOR_PRESET];
++    A44_LOG(state)[A44_COLOR_PRESET] = p;
++    a44_color_apply(state, p);
++    if (p && *(volatile u16 *)(A44_PC_STATE + 2u) != a44_color_idx(p)) {
++        A44_LOG(state)[A44_COLOR_PRESET] = old;
++        a44_color_label(state);
++        return a44_entry(0u, 0u, 0u, 0u);
++    }
++    a44_color_label(state);
++    save_cfg(state);
++    return a44_entry(0u, 0u, 0u, 0u);
++}
++
+ IMG_FN static u32 a44_entry(u32 a0, u32 a1, u32 a2, u32 a3)
+ {
+     (void)a0; (void)a1; (void)a2; (void)a3;
+     cm_t *c = cm_get();
+     if (!c || !c->dg_buf || !A44_LOG(c)[8]) return 0u;
++    a44_import_recipes(c);      /* 1.9.x fix35: once per power-up, before Color is used */
+     a44_label(c);
+     c->title_slot = A44_ENTRY_SLOT;
+     ((volatile u32 *)PAGE0)[10] = A44_LOG(c)[8];
+diff --git a/src/card_module/a44_menu_install.inc b/src/card_module/a44_menu_install.inc
+--- a/src/card_module/a44_menu_install.inc
++++ b/src/card_module/a44_menu_install.inc
+@@ -16,9 +16,14 @@
+         r[4] = ENTRY_FLAGS | F_UTF16;
+         r[6] = first_id + i;
+ #ifdef LIGHTROOM_GRAIN
+-        if (count == 5u && i == 4u) {
++        if (i == 4u) {
+             r[0] = A47_SWITCH_SLOT;
+             r[6] = A47_SWITCH_ID;
++        }
++        if (i == 5u) {                        /* 1.9.x fix52: Color row */
++            r[0] = A44_COLOR_SLOT;
++            r[4] = ENTRY_FLAGS | F_ASCII;
++            r[6] = A44_COLOR_ID;
+         }
+ #endif
+         disp[i] = build_map(first_map, handlers[i], STAY);
+@@ -39,17 +44,21 @@
+ {
+     if (!c->dg_buf) return;
+ #ifdef LIGHTROOM_GRAIN
+-    u32 film[5];
++    u32 film[6];
+ #else
+-    u32 film[4];
++    u32 film[2];
+ #endif
+     u32 levels[A44_STRENGTHS];
++#ifdef LIGHTROOM_GRAIN
+     film[0] = img_addr(c, a44_off);
+     film[1] = img_addr(c, a44_fuji);
+     film[2] = img_addr(c, a44_mono);
+     film[3] = img_addr(c, a44_level_entry);
+-#ifdef LIGHTROOM_GRAIN
+     film[4] = img_addr(c, a47_develop_toggle);
++    film[5] = img_addr(c, a44_color);
++#else
++    film[0] = img_addr(c, a44_color);
++    film[1] = img_addr(c, a44_return);
+ #endif
+     levels[0] = img_addr(c, a44_choose_1);
+     levels[1] = img_addr(c, a44_choose_2);
+diff --git a/src/card_module/b51_menu.inc b/src/card_module/b51_menu.inc
+--- a/src/card_module/b51_menu.inc
++++ b/src/card_module/b51_menu.inc
+@@ -6,6 +6,9 @@
+ #define B51_CHOICE_SLOT 295u
+ #define B51_FIRST_ID   0x2FA0u
+ #define B51_OPEN_NEW   0x101u  /* proven create-new flag; does not truncate an existing file */
++
++/* NextZ5 guides: forward declaration used by b51_open before the definitions at EOF. */
++IMG_FN static void fx_guide_entry_label(cm_t *c);
+ 
+ IMG_FN static u32 b51_read_stamp(const char *path)
+ {
+@@ -210,6 +213,7 @@
+         b51_label(c, s, B82_HOLD_SLOT, B82_HOLD_KEY, (c->date_stamp_drive & B82_HOLD_ON) ? 1u : 2u,
+                   s->b82_hold_error);
+ #endif
++    if (page == B51_DISPLAY) fx_guide_entry_label(c);
+ #ifdef LUT3D
+     if (page == B51_FILM) lut_labels(c, s);
+ #endif
+@@ -308,3 +312,108 @@
+     return 0u;
+ }
+ #endif
++
++/* ---- NextZ5 port: composition guides (golden ratio + diagonals) ---- */
++#define FX_GUIDE_SLOT       302u
++#define FX_GUIDE_ID         0x2F86u
++#define FX_GUIDE_TITLE_SLOT 303u
++#define FX_GUIDE_GOLD_SLOT  304u
++#define FX_GUIDE_DIAG_SLOT  302u
++#define FX_GUIDE_GOLD_ID    0x2F87u
++#define FX_GUIDE_DIAG_ID    0x2F88u
++
++IMG_FN static void fx_guide_title(cm_t *c)
++{
++    if (c->hans) {
++        u16 b[6];
++        u32 n = 0;
++        hz_put(b, &n, 0x6784u); hz_put(b, &n, 0x56FEu);
++        hz_put(b, &n, 0x8F85u); hz_put(b, &n, 0x52A9u);
++        b[n] = 0u;
++        FW(set_fn, UTF16_SET)(b, FX_GUIDE_TITLE_SLOT, HANS_STYLE);
++        *(volatile u8 *)RUNTIME_STYLE = HANS_FONT;
++    } else {
++        char b[16];
++        u32 n = 0;
++        en_w(b, &n, 0x64756947u); en_w(b, &n, 0x00007365u);   /* "Guides" */
++        b[n] = 0;
++        FW(set_fn, ASCII_SET)(b, FX_GUIDE_TITLE_SLOT, 0u);
++    }
++}
++
++IMG_FN static void fx_guide_entry_label(cm_t *c)
++{
++    u16 hz[8];
++    char en[16];
++    u32 n = 0, m = 0;
++    hz_put(hz, &n, 0x6784u); hz_put(hz, &n, 0x56FEu);
++    hz_put(hz, &n, 0x8F85u); hz_put(hz, &n, 0x52A9u);
++    en_w(en, &m, 0x64756947u); en_w(en, &m, 0x00007365u);
++    a44_set(c, hz, n, en, m, FX_GUIDE_SLOT);
++}
++
++IMG_FN static void fx_guide_row_label(cm_t *c, u32 slot, u32 bit, u32 golden)
++{
++    u16 hz[16];
++    char en[24];
++    u32 n = 0, m = 0, on = (c->custom_control & bit) != 0u;
++    if (golden) {
++        hz_put(hz, &n, 0x9EC4u); hz_put(hz, &n, 0x91D1u);
++        hz_put(hz, &n, 0x6BD4u); hz_put(hz, &n, 0x4F8Bu);
++        en_w(en, &m, 0x646C6F47u); en_w(en, &m, 0x00006E65u);
++    } else {
++        hz_put(hz, &n, 0x5BF9u); hz_put(hz, &n, 0x89D2u); hz_put(hz, &n, 0x7EBFu);
++        en_w(en, &m, 0x67616944u); en_w(en, &m, 0x6C616E6Fu);
++    }
++    hz_put(hz, &n, 0xFF1Au);
++    en_put(en, &m, ':'); en_put(en, &m, ' ');
++    if (on) { hz_put(hz, &n, 0x5F00u); en_w(en, &m, 0x00006E4Fu); }
++    else { hz_put(hz, &n, 0x5173u); en_w(en, &m, 0x0066664Fu); }
++    a44_set(c, hz, n, en, m, slot);
++    if (c->hans) *(volatile u8 *)RUNTIME_STYLE = HANS_FONT;
++}
++
++IMG_FN static void fx_guides_open(cm_t *c)
++{
++    if (!c) return;
++    u32 hdr = A44_LOG(c)[18];
++    if (!hdr) return;
++    fx_guide_title(c);
++    fx_guide_row_label(c, FX_GUIDE_GOLD_SLOT, OV_CFG_GOLDEN, 1u);
++    fx_guide_row_label(c, FX_GUIDE_DIAG_SLOT, OV_CFG_DIAGONAL, 0u);
++    a44_kind(c, hdr);
++    if (c->hans) *(volatile u8 *)RUNTIME_STYLE = HANS_FONT;
++    c->title_slot = FX_GUIDE_TITLE_SLOT;
++    ((volatile u32 *)PAGE0)[10] = hdr;
++    FW(page_fn, OPEN_PAGE)(2u, OWN_INDEX);
++}
++
++IMG_FN static u32 fx_guides_entry(u32 a, u32 b, u32 d, u32 e)
++{
++    (void)a; (void)b; (void)d; (void)e;
++    fx_guides_open(cm_get());
++    return 0u;
++}
++
++IMG_FN static u32 fx_guides_back(u32 a, u32 b, u32 d, u32 e)
++{
++    (void)a; (void)b; (void)d; (void)e;
++    return b51_display(0u, 0u, 0u, 0u);
++}
++
++IMG_FN static u32 fx_guide_toggle(u32 bit)
++{
++    cm_t *c = cm_get();
++    if (!c) return 0u;
++    if (cfg_ready(c)) {
++        c->custom_control ^= bit;
++        save_cfg(c);
++    }
++    fx_guides_open(c);
++    return 0u;
++}
++
++IMG_FN static u32 fx_guide_golden(u32 a, u32 b, u32 d, u32 e)
++{ (void)a; (void)b; (void)d; (void)e; return fx_guide_toggle(OV_CFG_GOLDEN); }
++IMG_FN static u32 fx_guide_diag(u32 a, u32 b, u32 d, u32 e)
++{ (void)a; (void)b; (void)d; (void)e; return fx_guide_toggle(OV_CFG_DIAGONAL); }
+diff --git a/src/card_module/b51_menu_install.inc b/src/card_module/b51_menu_install.inc
+--- a/src/card_module/b51_menu_install.inc
++++ b/src/card_module/b51_menu_install.inc
+@@ -238,6 +238,7 @@
+ #ifdef B82_HOLD
+         , B51_ROW(B82_HOLD_SLOT, B51_FIRST_ID + B82_HOLD_KEY, b82_hold_toggle)
+ #endif
++        , B51_ROW(FX_GUIDE_SLOT, FX_GUIDE_ID, fx_guides_entry)
+     };
+     const b51_row film[] = {
+ #ifdef IMAGE_FX_MENU
+@@ -267,6 +268,10 @@
+     const b51_row colors[] = {
+         B51_CHOICE(0u, 13u, b51_color0), B51_CHOICE(1u, 14u, b51_color1),
+         B51_CHOICE(2u, 15u, b51_color2), B51_CHOICE(3u, 16u, b51_color3)
++    };
++    const b51_row guide_rows[] = {
++        B51_ROW(FX_GUIDE_GOLD_SLOT, FX_GUIDE_GOLD_ID, fx_guide_golden),
++        B51_ROW(FX_GUIDE_DIAG_SLOT, FX_GUIDE_DIAG_ID, fx_guide_diag)
+     };
+     const b51_row root[] = {
+         B51_ROW(SLOT_SOUND, ID_SOUND, sound_entry_ok), B51_NEW(B51_PORTRAIT, b51_portrait),
+@@ -310,6 +315,7 @@
+     u32 headers[6];
+     headers[B51_PORTRAIT] = B51_BUILD(portrait, home);
+     headers[B51_DISPLAY] = B51_BUILD(display, home);
++    A44_LOG(c)[18] = b51_build_page(c, title, first_map, guide_rows, 2u, img_addr(c, b51_display));
+ #ifdef SOFT_FOCUS
+     headers[B51_FILM] = b51_build_scroll(c, title, first_map, film, sizeof(film) / sizeof(*film), 8u, home);
+ #else
+diff --git a/src/card_module/build.py b/src/card_module/build.py
+--- a/src/card_module/build.py
++++ b/src/card_module/build.py
+@@ -348,7 +348,7 @@
+     # Compile-time layout checks: the firmware reads vui_fn at +4, and the
+     # SDK's persistent block must also fit the unchanged audio allocations.
+     layout_source = out / 'layout.c'
+-    layout_source.write_text('#include <stddef.h>\n#include "' + str(HERE / 'main.c') + '"\n'
++    layout_source.write_text('#include <stddef.h>\n#include "main.c"\n'
+         '_Static_assert(offsetof(cm_t,custom_control) == offsetof(cm_t,custom_flags)+4, "custom settings pair");\n'
+         '_Static_assert(offsetof(cm_t, vui_fn) == 4, "portrait entry ABI");\n'
+         '_Static_assert(((sizeof(cm_t)+7)&~7) + Z5_STATE_RESERVED + '
+diff --git a/src/card_module/custom_disp/guides.h b/src/card_module/custom_disp/guides.h
+new file mode 100644
+--- /dev/null
++++ b/src/card_module/custom_disp/guides.h
+@@ -0,0 +1,61 @@
++/* Golden-ratio thirds + both diagonals on the custom DISP live view (1.9.x
++ * fix11/fix22 port). Painted into the existing level backing so the next
++ * prepare pass restores the pixels; 3 px white, transparent native UI stays on
++ * top. The two MENU.DAT word-4 bits are read through disp_control(), which is
++ * the custom_control word the settings page persists. */
++#define GUIDE_CFG_GOLDEN   0x00010000u
++#define GUIDE_CFG_DIAGONAL 0x00020000u
++
++Z5_IMAGE(custom_disp_image) static void guides_line(s32 x0, s32 y0, s32 x1, s32 y1)
++{
++    s32 dx = x1 - x0, dy = y1 - y0;
++    s32 sx = dx < 0 ? -1 : 1, sy = dy < 0 ? -1 : 1;
++    if (dx < 0) dx = -dx;
++    if (dy < 0) dy = -dy;
++    s32 err = dx - dy;
++    for (;;) {
++        level_cover(x0 - 1, y0, 0xFFFFFFFFu);
++        level_cover(x0, y0, 0xFFFFFFFFu);
++        level_cover(x0 + 1, y0, 0xFFFFFFFFu);   /* 3x1 step */
++        if (x0 == x1 && y0 == y1) break;
++        s32 e2 = 2 * err;
++        if (e2 > -dy) { err -= dy; x0 += sx; }
++        if (e2 < dx) { err += dx; y0 += sy; }
++    }
++}
++
++Z5_IMAGE(custom_disp_image) static void guides_paint(u32 surface, u32 width, u32 height, u32 mask_only)
++{
++    u32 control = disp_control();
++    if (mask_only || !(control & (GUIDE_CFG_GOLDEN | GUIDE_CFG_DIAGONAL))) return;
++    level_state *l = level_data();
++    level_backing *slot = (level_backing *)l->current;
++    if (slot && slot->surface == surface && slot->count) return;  /* the level pass owns this surface */
++    l->surface = surface; l->width = width; l->height = height;
++    if (!level_begin()) return;
++    if (control & GUIDE_CFG_GOLDEN) {
++        u32 x0 = (width * 382u + 500u) / 1000u, x1 = (width * 618u + 500u) / 1000u;
++        u32 y0 = (height * 382u + 500u) / 1000u, y1 = (height * 618u + 500u) / 1000u;
++        for (u32 y = 0; y < height; y++) {
++            level_cover((s32)x0 - 1, (s32)y, 0xFFFFFFFFu);
++            level_cover((s32)x0, (s32)y, 0xFFFFFFFFu);
++            level_cover((s32)x0 + 1, (s32)y, 0xFFFFFFFFu);
++            level_cover((s32)x1 - 1, (s32)y, 0xFFFFFFFFu);
++            level_cover((s32)x1, (s32)y, 0xFFFFFFFFu);
++            level_cover((s32)x1 + 1, (s32)y, 0xFFFFFFFFu);
++        }
++        for (u32 x = 0; x < width; x++) {
++            level_cover((s32)x, (s32)y0 - 1, 0xFFFFFFFFu);
++            level_cover((s32)x, (s32)y0, 0xFFFFFFFFu);
++            level_cover((s32)x, (s32)y0 + 1, 0xFFFFFFFFu);
++            level_cover((s32)x, (s32)y1 - 1, 0xFFFFFFFFu);
++            level_cover((s32)x, (s32)y1, 0xFFFFFFFFu);
++            level_cover((s32)x, (s32)y1 + 1, 0xFFFFFFFFu);
++        }
++    }
++    if (control & GUIDE_CFG_DIAGONAL) {
++        guides_line(0, 0, (s32)width - 1, (s32)height - 1);
++        guides_line((s32)width - 1, 0, 0, (s32)height - 1);
++    }
++    level_flush();
++}
+diff --git a/src/card_module/custom_disp/overlay_render.h b/src/card_module/custom_disp/overlay_render.h
+--- a/src/card_module/custom_disp/overlay_render.h
++++ b/src/card_module/custom_disp/overlay_render.h
+@@ -1,6 +1,7 @@
+ /* Both outputs skip the native first walk, drawing on later checked walks.
+  * Native controls keep their usual order. No firmware or instruction edits. */
+ #include "aspect_mask.h"
++#include "guides.h"
+ #include "pxs_overlay.h"   /* X20 */
+ #include "boot_anim.h"
+ #define Z5_WALK_FIRST_RETURN  0x1030D8B5u
+@@ -215,13 +216,13 @@
+         boot_anim_paint(mapped, width, height);
+     } else {
+         painted = (!mask_only && (flags & 2u)) ? level_paint() : 1u;
+-        aspect_mask_paint(s, mapped, width, height);   /* A74: 4:3 live-view mask (LCD); A79: EVF too */
++        aspect_mask_paint(s, mapped, width, height); guides_paint(mapped, width, height, mask_only);   /* A74: 4:3 live-view mask (LCD); A79: EVF too */
+         pxs_box_paint(mapped, width, height);          /* X20: pixel-shift merge box */
+         if (mask_only) s->mask_only_paints++;
+     }
+ #else
+     u32 painted = (!mask_only && (flags & 2u)) ? level_paint() : 1u;
+-    aspect_mask_paint(s, mapped, width, height);   /* A74: 4:3 live-view mask (LCD); A79: EVF too */
++    aspect_mask_paint(s, mapped, width, height); guides_paint(mapped, width, height, mask_only);   /* A74: 4:3 live-view mask (LCD); A79: EVF too */
+     pxs_box_paint(mapped, width, height);          /* X20: pixel-shift merge box */
+     if (mask_only) s->mask_only_paints++;
+ #endif
+diff --git a/src/card_module/main.c b/src/card_module/main.c
+--- a/src/card_module/main.c
++++ b/src/card_module/main.c
+@@ -673,6 +673,13 @@
+ #define DG_AFAREA  0xC1819D28u         /* AF_AREA task state */
+ #define DG_LAYERS  0xC1D61388u         /* GUI layer enables, LCD (0xC1D61160 + 0x228) */
+ 
++/* Composition-guide switches in MENU.DAT word 4 bits 16/17 (free in C140;
++ * bits 12-15 are photo aspect, bits 0-10 are custom_control). */
++#define OV_CFG_MASK     0x00030000u
++#define OV_CFG_BITS     0x00030000u
++#define OV_CFG_GOLDEN   0x00010000u
++#define OV_CFG_DIAGONAL 0x00020000u
++
+ /* Write MENU.DAT: header, common settings, DISP flags, A19 timer, DISP routing. */
+ IMG_FN static void save_cfg(cm_t *c)
+ {
+@@ -691,7 +698,8 @@
+ #ifdef BULB_MENU
+     if (BTP(c)) data[3] = 0xB7000000u | (BTP(c)->h << 16) | (BTP(c)->m << 8) | BTP(c)->s;
+ #endif
+-    data[4] = CUSTOM_CONTROL_TAG | (c->custom_control & CUSTOM_CONTROL_MASK);
++    data[4] = CUSTOM_CONTROL_TAG | (c->custom_control & CUSTOM_CONTROL_MASK) |
++              (c->custom_control & OV_CFG_MASK);
+ #ifdef ASPECT43_FX
+     if (BTP(c)) data[4] |= (BTP(c)->a43_sel & 15u) << 12;   /* A69: photo aspect; 0 keeps the older word */
+ #endif
+@@ -1155,7 +1163,7 @@
+ #else
+                     third == CUSTOM_CFG_TAG && (data[2] & 0x00C00000u) == 0u &&
+ #endif
+-                    (control_word & ~0xF000u) == (CUSTOM_CONTROL_TAG | control) &&
++                    (control_word & ~(0xF000u | OV_CFG_MASK)) == (CUSTOM_CONTROL_TAG | control) &&
+                     ((control_word >> 12) & 15u) <= A43_PROFILES &&   /* A69: photo aspect */
+                     CUSTOM_LOGICAL(control, 0u) <= 4u && CUSTOM_LOGICAL(control, 1u) <= 4u;
+                 state = data[0] == CFG_MAGIC && (legacy || a19 || current) ? 0u : 2u;
+@@ -1184,7 +1192,7 @@
+             if (BTP(c)) BTP(c)->boot_anim_on = !(data[2] & BOOT_ANIM_CFG_OFF);
+ #endif
+         }
+-        if (length == 20u) c->custom_control = data[4] & CUSTOM_CONTROL_MASK;
++        if (length == 20u) c->custom_control = data[4] & (CUSTOM_CONTROL_MASK | OV_CFG_BITS);
+         else if (length == 16u && (data[2] & 0xFF000000u) == CUSTOM_CFG_TAG)
+             c->custom_control = data[3] & CUSTOM_CONTROL_MASK;
+         else if (length == 12u && (tag == 0xD2160000u || (data[2] & 0xFF000000u) == CUSTOM_CFG_OLD_TAG))
