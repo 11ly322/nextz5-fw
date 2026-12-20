@@ -7,10 +7,10 @@
 | --- | --- |
 | 上游仓库 | <https://github.com/WonderLantern/wonder-lantern-z5> |
 | 分支 | `main` |
-| commit | `24a778a84a44ba409c98dcbfddbbd9e73ae296be`（2026-12-07） |
+| commit | `e38833996da38d51d63bd323c6ebbbba562e42af`（2026-12-18） |
 | 许可 | MIT（见 `LICENSE`，Copyright (c) 2026 Z5 Extensions contributors） |
-| 同步日期 | 2026-12-07 |
-| 同步差异 | 3 个上游文档提交：B108 固件必刷提示、B85 码率说明 |
+| 同步日期 | 2026-12-20 |
+| 同步差异 | **C140 大版本**：C125 固件 + C140 模块、Live Photo、像素位移、L84 LUT、新转换器/合成工具等（6 个提交） |
 
 ## 内容
 
@@ -36,6 +36,7 @@
 
 ## 与发布资产的关系
 
-主线发布使用 B108 固件（本地重建，`2427efaa…`）与 B113 卡模块（上游发布的二进制，
-`decac246…`）。上游源码缺少该模块的接线代码，无法按源码重建；详见
-[../docs/04-development/WL_B113_SYNC.md](../docs/04-development/WL_B113_SYNC.md)。
+v4.0.0 起主线采用上游 **C140**：C125 固件（本地重建，`a425a4f3…`，以 `EG165099.BIN` 分发）
+与 C140 卡模块（上游 MIT 二进制，276,884 B，`5b48b7f9…`）。C140 源码完整，可按
+`docs/CARD_MODULE_BUILD.md` 重建；本项目的 NP3 自动导入/黄金构图未合入 C140（保留在 v3.0.0）。
+旧 B113 快照说明见 [../docs/04-development/WL_B113_SYNC.md](../docs/04-development/WL_B113_SYNC.md)。

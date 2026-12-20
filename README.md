@@ -1,7 +1,7 @@
 # NextZ5 — Nikon Z 5 / EXPEED 6 固件容器工具链
 
-[![Version](https://img.shields.io/badge/version-v3.0.0-1a5276?style=flat-square)](https://github.com/11ly322/nextz5-fw/releases)
-[![Firmware](https://img.shields.io/badge/firmware-C%201.50%20%2F%20B108-1a5276?style=flat-square)](docs/03-features/MAINLINE.md)
+[![Version](https://img.shields.io/badge/version-v4.0.0-1a5276?style=flat-square)](https://github.com/11ly322/nextz5-fw/releases)
+[![Firmware](https://img.shields.io/badge/firmware-C125%20%2F%20C140-1a5276?style=flat-square)](docs/03-features/MAINLINE.md)
 [![Risk](https://img.shields.io/badge/risk-high%20%C2%B7%20read%20first-c0392b?style=flat-square)](docs/02-flashing/RESTORE_STOCK.md)
 [![Python](https://img.shields.io/badge/python-3.10%2B-27ae60?style=flat-square)](docs/04-development/TOOLING.md)
 [![License](https://img.shields.io/badge/license-MIT-27ae60?style=flat-square)](LICENSE)
@@ -15,7 +15,7 @@
 > - ![flashing: do not power off or remove battery](https://img.shields.io/badge/flashing-do%20not%20remove%20battery-c0392b?style=flat-square) 刷机中不要关机、不要取电池或存储卡、不要按键。进度长时间不动时继续等待并记录屏幕；**不要拔电池**。
 > - 只在**自有设备**上操作；第三方镜头兼容性有限（仅实测尼康、腾龙、唯卓仕；已有永诺 85 mm 异常案例）。
 > - SAPP 救援**只能恢复 MAIN**；EX 损坏超出其能力，三键进不去就要送修。
-> - 固件与卡模块必须成对使用；主线（B113）与历史线（1.9.x）不能混搭。
+> - 固件与卡模块必须成对使用；主线（C140）与旧主线/历史线（B113、1.9.x）不能混搭。
 >
 > 完整步骤与红线：[刷回原厂必读](docs/02-flashing/RESTORE_STOCK.md) · [裸模块刷写](docs/02-flashing/FLASHING.md) · [SAPP 救援](docs/02-flashing/SAPP_RESCUE.md)。
 
@@ -64,12 +64,13 @@ python tools/verify.py Z_5_0150.bin
 
 | 项目 | 值 |
 | --- | --- |
-| 最新发布 | **v3.0.0**（B113 统一模块 p3k，156,296 B / `8ce36dc9…`） |
-| 主线固件 | B108（`2427efaa…`，内部 `01.50.01`，以 `EG165099.BIN` 分发） |
+| 最新发布 | **v4.0.0**（上游 C140，276,884 B / `5b48b7f9…`） |
+| 主线固件 | C125（`a425a4f3…`，以 `EG165099.BIN` 分发；从 B113/B108 升级必须刷） |
+| 旧主线 | v3.0.0（B108 `2427efaa…` + p3k `8ce36dc9…`，含 NP3 自动导入/黄金构图） |
 | 历史线 | 1.9.x（1.99 固件 `76162001…` + r55 模块 `b7833637…`） |
 | 发布资产 | <https://github.com/11ly322/nextz5-fw/releases> |
 
-v3.0.0 统一模块合并主线能力（LUT 成片 + 取景预览、柔光、磨皮、照片 i 菜单第 2 页）与本项目能力（NP3 自动导入、黄金/对角线辅助构图）。主线/历史线差异与回退见 [MAINLINE.md](docs/03-features/MAINLINE.md)，全部版本见 [发布记录](docs/05-releases/README.md)。
+v4.0.0 同步上游 C140：实况照片、像素位移（4/8/16/24 张 + PC 合成）、L84 LUT 新引擎（16 槽）、柔焦取景预览、宽区人脸实际对焦、B82 连拍定格/提速（需 C125 固件门控）。**本版不含** v3.0.0 的 NP3 自动导入与黄金/对角线构图，需要它们请继续用 v3.0.0。差异、升级与回退见 [MAINLINE.md](docs/03-features/MAINLINE.md)、[v4.0.0 发布说明](docs/05-releases/RELEASE-4.0.0.md)，全部版本见 [发布记录](docs/05-releases/README.md)。
 
 ## 文档导航
 
@@ -82,11 +83,12 @@ v3.0.0 统一模块合并主线能力（LUT 成片 + 取景预览、柔光、磨
 | [容器格式](docs/01-format/FORMAT.md) | 容器/模块/CRC 与重打包 | 开发者 |
 | [摘要与 KDF](docs/01-format/DIGEST.md) | 头部摘要链、EXPEED 6 KDF | 开发者 |
 | [集成包功能](docs/03-features/EXTENSIONS.md) | 功能、安装、故障排查 | 相机用户 |
-| [主线说明](docs/03-features/MAINLINE.md) | B113 来源、限制与回退 | 相机用户 / 开发者 |
-| [机内 LUT](docs/03-features/LUT.md) | WL3L、菜单、预设、排错 | 相机用户 |
+| [主线说明](docs/03-features/MAINLINE.md) | C140 基线、来源、自有功能边界与回退 | 相机用户 / 开发者 |
+| [机内 LUT](docs/03-features/LUT.md) | WL3L/旧线 LUT 说明（C140 改用 L84，见发布说明） | 相机用户 |
 | [机内柔光](docs/03-features/SOFT_FOCUS.md) | 白柔/黑柔算法与已知问题 | 相机用户 |
 | [工具说明](docs/04-development/TOOLING.md) | 12 个工具的用途/参数/示例 | 开发者 |
 | [贡献指南](docs/04-development/CONTRIBUTING.md) | 边界、测试、发布流程 | 维护者 |
+| [v4.0.0 发布说明](docs/05-releases/RELEASE-4.0.0.md) | C140 资产、安装、回退与不含项 | 相机用户 |
 | [发布记录](docs/05-releases/README.md) | 版本一览与各版说明 | 所有人 |
 
 ## 项目边界与许可

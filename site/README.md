@@ -1,6 +1,6 @@
 # NextZ5 website
 
-静态站点源码，当前同步到 **v3.0.0**（B113 统一模块 p3k）。通过
+静态站点源码，当前同步到 **v4.0.0**（B113 统一模块 p3k）。通过
 `.github/workflows/pages.yml` 部署到 GitHub Pages（Pages source = **GitHub Actions**）。
 
 ## 文件
@@ -44,9 +44,9 @@ python -m http.server 8080 --directory site
 
 ## 维护注意
 
-- 版本号 `v3.0.0`、固件 `B108（01.50.01）`、模块 `156,296 B` 与 SHA-256 `8ce36dc9…` 出现在
+- 版本号 `v4.0.0`、固件 `B108（01.50.01）`、模块 `156,296 B` 与 SHA-256 `8ce36dc9…` 出现在
   header、hero、release panel、guide、disclaimer 与 footer，更新版本时一起改；
-- 下载链接指向 v3.0.0 资产名：`Z5APP.BIN`、`EG165099.BIN`、`SHA256SUMS.txt`、
+- 下载链接指向 v4.0.0 资产名：`Z5APP.BIN`、`EG165099.BIN`、`SHA256SUMS.txt`、
   `LUT-1.WL3 … LUT-10.WL3`、`CUSTOMPC-FC01.NP3 … FC04.NP3`；LUT/配方下载后需按教程改名；
 - 文档链接指向仓库新路径（`../docs/02-flashing/…`），修改文档目录时同步更新；
 - 本目录不托管固件；下载一律指向 GitHub Releases；
