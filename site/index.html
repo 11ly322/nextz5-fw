@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NextZ5 — Nikon Z 5 开源固件工具链与扩展包</title>
-  <meta name="description" content="NextZ5 是一套面向 Nikon Z 5 的开源固件容器工具链与扩展集成包：解密、校验、重打包官方固件，提供 28 项机身扩展、机内 3D LUT 预设与完整安装教程。独立研究项目，与尼康无关。">
+  <meta name="description" content="NextZ5 是一套面向 Nikon Z 5 的开源固件容器工具链与扩展集成包：解密、校验、重打包官方固件，提供 28 项稳定扩展、L84 机内 3D LUT 与完整安装教程。独立研究项目，与尼康无关。">
   <meta name="theme-color" content="#0a0b0d">
   <link rel="canonical" href="https://11ly322.github.io/nextz5-fw/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="NextZ5">
   <meta property="og:title" content="NextZ5 — Nikon Z 5 开源固件工具链与扩展包">
-  <meta property="og:description" content="解密、校验、重打包 Nikon Z 5 官方固件；28 项机身扩展、机内 3D LUT 预设。独立研究项目，与尼康无关。">
+  <meta property="og:description" content="解密、校验、重打包 Nikon Z 5 官方固件；28 项稳定扩展、L84 机内 3D LUT。独立研究项目，与尼康无关。">
   <meta property="og:url" content="https://11ly322.github.io/nextz5-fw/">
   <meta property="og:image" content="https://11ly322.github.io/nextz5-fw/assets/img/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="NextZ5 — Nikon Z 5 开源固件工具链与扩展包">
-  <meta name="twitter:description" content="28 项机身扩展、机内 3D LUT 预设与完整安装教程。">
+  <meta name="twitter:description" content="28 项稳定扩展、L84 机内 3D LUT 与完整安装教程。">
   <meta name="twitter:image" content="https://11ly322.github.io/nextz5-fw/assets/img/og.png">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
@@ -92,8 +92,8 @@
   </header>
 
   <main id="main">
-    <div class="container">
-      <div class="risk-banner" role="note">🧪 <strong>v4.1.0 预发布</strong>：在 C140 上移植恢复 NP3 自动导入与黄金/对角线构图，<strong>未实机验证</strong>；稳定版仍为 v4.0.0。<a href="https://github.com/11ly322/nextz5-fw/releases/tag/v4.1.0">预发布说明</a> · <a href="https://github.com/11ly322/nextz5-fw/blob/main/docs/05-releases/RELEASE-4.1.0.md">变更详情</a></div>
+    <div class="container top-banner">
+      <div class="risk-banner" role="note">🧪 <strong>v4.1.0 预发布</strong>：在 C140 上移植恢复 NP3 自动导入与黄金/对角线构图，<strong>未实机验证</strong>；稳定版仍为 v4.0.0。<a href="https://github.com/11ly322/nextz5-fw/releases/tag/v4.1.0">预发布说明</a> · <a href="https://github.com/11ly322/nextz5-fw/releases/download/v4.1.0/Z5APP.BIN">下载预发布模块</a> · <a href="https://github.com/11ly322/nextz5-fw/blob/main/docs/05-releases/RELEASE-4.1.0.md">变更详情</a></div>
     </div>
     <!-- Hero -->
     <section class="hero">
@@ -117,6 +117,7 @@
             </a>
           </div>
           <div class="hero-meta">
+            <span>v4.0.0 稳定版</span>
             <span>v4.1.0 预发布</span>
             <span>固件 C125</span>
             <span>MIT License</span>
@@ -170,8 +171,8 @@
             <span>机身 + 卡上模块</span>
           </div>
           <div class="float-chip float-chip-b">
-            <strong>5 s / 张</strong>
-            <span>快速 3D LUT</span>
+            <strong>16 槽</strong>
+            <span>L84 机内 LUT</span>
           </div>
           <p class="vf-caption">取景界面示意 · 网格 / 水平仪 / 直方图 / 电量</p>
         </div>
@@ -218,19 +219,19 @@
       <div class="stats reveal">
         <div class="stat">
           <div class="stat-value">28<em>项</em></div>
-          <div class="stat-label">机身扩展功能</div>
+          <div class="stat-label">稳定版扩展功能</div>
         </div>
         <div class="stat">
           <div class="stat-value">10<em>个</em></div>
-          <div class="stat-label">机内 3D LUT 预设</div>
+          <div class="stat-label">L84 起步 LUT 预设</div>
         </div>
         <div class="stat">
-          <div class="stat-value">5<em>s / 张</em></div>
-          <div class="stat-label">快速 LUT 处理</div>
+          <div class="stat-value">16<em>槽</em></div>
+          <div class="stat-label">L84 LUT 槽位</div>
         </div>
         <div class="stat">
           <div class="stat-value">277<em>KB</em></div>
-          <div class="stat-label">卡上功能模块</div>
+          <div class="stat-label">C140 卡上模块</div>
         </div>
       </div>
     </div>
@@ -265,7 +266,7 @@
             </p>
             <ul class="arch-list">
               <li>裸模块刷写，只校验模块 CRC</li>
-              <li>34,610,650 B，一次性写入</li>
+              <li>34,619,702 B，一次性写入</li>
               <li>不装卡模块时按原厂逻辑运行</li>
             </ul>
             <div class="arch-foot"><span>Nikon Z 5</span><span>34.6 MB</span></div>
@@ -283,7 +284,7 @@
               <span class="tag tag-teal">02 / SD CARD</span>
             </div>
             <h3>卡上模块</h3>
-            <p class="arch-file">Z5APP.BIN · r38</p>
+            <p class="arch-file">Z5APP.BIN · C140</p>
             <p class="arch-desc">
               放在 SD 卡根目录，开机加载。菜单、绘制、触摸、设置持久化与全部功能代码都在这里。
             </p>
@@ -292,7 +293,7 @@
               <li>设置保存在 SHUTTER/MENU.DAT</li>
               <li>删除文件 = 立即停用</li>
             </ul>
-            <div class="arch-foot"><span>A:\Z5APP.BIN</span><span>153 KB</span></div>
+            <div class="arch-foot"><span>A:\Z5APP.BIN</span><span>277 KB</span></div>
           </article>
         </div>
 
@@ -311,7 +312,8 @@
             <p class="eyebrow">Capabilities</p>
             <h2>28 项功能，<br>按你的方式拍。</h2>
             <p class="lead">
-              取景、画质、操作与实验功能。多数功能都能在菜单里单独开关；测试与实验项会明确标注。
+              以下是稳定版 v4.0.0 的 28 项功能；多数都能在菜单里单独开关，测试项会明确标注。
+              v4.1.0 预发布另恢复 NP3 自动导入与黄金/对角线构图（未实机验证）。
               不需要的功能保持关闭即可，不影响原厂拍摄。
             </p>
           </div>
@@ -433,7 +435,7 @@
               <span class="feature-no">11</span>
             </div>
             <h3>胶片颗粒 FILM</h3>
-            <p>FUJI400 / HP5、强度与 NEF XMP 写入；NP3 配方 C140 不再自动导入，需按原厂方式手动载入。</p>
+            <p>FUJI400 / HP5、强度与 NEF XMP 写入；NP3 配方在 v4.0.0 用原厂方式手动载入，v4.1.0 预发布恢复自动导入（未实机验证）。</p>
             <div class="feature-foot"><span class="feature-path">扩展功能 → FILM</span><span class="badge badge-stable">稳定</span></div>
           </article>
 
@@ -442,9 +444,9 @@
               <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M4 17h10"/><circle cx="17" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg></span>
               <span class="feature-no">12</span>
             </div>
-            <h3>机内 3D LUT</h3>
-            <p>对 JPEG/取景套 L84 3D LUT（16 槽、4 MiB 直查表）；预设 LUT-1…LUT-10。</p>
-            <div class="feature-foot"><span class="feature-path">设定菜单 → LUT</span><span class="badge badge-exp">实验</span></div>
+            <h3>机内 L84 LUT</h3>
+            <p>对相机生成的 JPEG 套用 L84 LUT（16 槽、4 MiB 直查表），随包 10 个起步预设；取景预览为近似，成片以 JPEG 为准。</p>
+            <div class="feature-foot"><span class="feature-path">图像效果 → LUT</span><span class="badge badge-stable">稳定</span></div>
           </article>
 
           <article class="feature-card" data-cat="shooting">
@@ -452,9 +454,9 @@
               <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="10" rx="1.5"/><path d="M19 8v10H7"/><path d="M16 4h3a1 1 0 0 1 1 1v3"/></svg></span>
               <span class="feature-no">13</span>
             </div>
-            <h3>连拍提速</h3>
-            <p>机械快门间隔约 233→195 ms/张；仅 AF-S，每次开机默认关闭，静音连拍不提速。</p>
-            <div class="feature-foot"><span class="feature-path">扩展功能 → 连拍提速</span><span class="badge badge-test">测试</span></div>
+            <h3>连拍定格 / 提速（B82）</h3>
+            <p>连拍设置新增定格画面开关；机械快门约 233→195 ms/张，只适合 AF-S。需 C125 固件门控，卡上开关写 SHUTTER\Z5HOLD.CFG。</p>
+            <div class="feature-foot"><span class="feature-path">连拍设置 · 部分上机</span><span class="badge badge-test">测试</span></div>
           </article>
 
           <article class="feature-card" data-cat="shooting">
@@ -542,8 +544,8 @@
               <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/><circle cx="12" cy="12" r="3"/></svg></span>
               <span class="feature-no">22</span>
             </div>
-            <h3>宽区域 AF 主体识别</h3>
-            <p>宽区域 AF（L/S）框内识别人脸、眼部与动物，只在红框内锁定主体；AF-S 合焦后隐藏红框。</p>
+            <h3>宽区域人脸实际对焦</h3>
+            <p>宽区域 AF（L/S）识别到人脸时，相机真正按人脸框对焦；照片回放的对焦点落在人脸上。C121 实机通过（上游 C140）。</p>
             <div class="feature-foot"><span class="feature-path">宽区域 AF L / S</span><span class="badge badge-stable">稳定</span></div>
           </article>
 
@@ -553,7 +555,7 @@
               <span class="feature-no">23</span>
             </div>
             <h3>LUT 实时取景预览</h3>
-            <p>把 LUT 的 3×3 矩阵与色调曲线近似写入取景管线，所见接近所得；成片仍走精确 3D LUT。</p>
+            <p>L84 文件头包含四档取景拟合参数；取景预览按硬件槽位顺序近似，成片以 JPEG 为准。</p>
             <div class="feature-foot"><span class="feature-path">图像效果 → LUT</span><span class="badge badge-stable">稳定</span></div>
           </article>
 
@@ -563,7 +565,7 @@
               <span class="feature-no">24</span>
             </div>
             <h3>机内柔焦（白柔 / 黑柔）</h3>
-            <p>白柔与黑柔各 1–3 档，与 LUT 共享亮度遍历，柔和化高光并产生自然光晕。</p>
+            <p>白柔与黑柔各 1–3 档；C140 起取景实时预览，成片与 LUT 同用。</p>
             <div class="feature-foot"><span class="feature-path">图像效果 → 柔光</span><span class="badge badge-stable">稳定</span></div>
           </article>
 
@@ -632,13 +634,13 @@
           <a class="quick-card reveal" href="guide.html#flash" style="--delay: .08s">
             <div class="quick-num">02</div>
             <h3>刷入固件 C125</h3>
-            <p>首次安装需要裸模块固件；相机已经是 C125 就跳过这一步。</p>
+            <p>从 B113/B108 或更早升级需要刷 C125；相机已经是 C125 就跳过这一步。</p>
             <span class="quick-link">查看刷写步骤 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
           <a class="quick-card reveal" href="guide.html#card" style="--delay: .16s">
             <div class="quick-num">03</div>
             <h3>放入卡模块</h3>
-            <p>把 Z5APP.BIN、SHUTTER、Z5LOG 与 LUT 放进卡根，冷启动后生效。</p>
+            <p>把 Z5APP.BIN 放进卡根，按需放入 SHUTTER、Z5LOG 与 LUT；冷启动后生效。</p>
             <span class="quick-link">配置存储卡 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
         </div>
@@ -690,7 +692,7 @@
               <a class="btn btn-primary btn-sm" href="https://github.com/11ly322/nextz5-fw/releases/download/v4.0.0/Z5APP.BIN">下载 Z5APP.BIN</a>
               <a class="btn btn-ghost btn-sm" href="https://github.com/11ly322/nextz5-fw/releases/tag/v4.0.0" target="_blank" rel="noopener">发布说明</a>
             </div>
-            <p class="release-note">升级：先刷 EG165099.BIN（C125 固件），再覆盖卡根 Z5APP.BIN（C140）；两者必须成对。</p>
+            <p class="release-note">升级：从 B113/B108 升级先刷 EG165099.BIN（C125 固件），再覆盖卡根 Z5APP.BIN（C140）；两者必须成对。从 v4.0.0 升到 v4.1.0 预发布只需替换卡模块。</p>
           </div>
 
           <div class="release-downloads">
@@ -712,8 +714,8 @@
               <a class="dl-row" href="https://github.com/11ly322/nextz5-fw/releases/download/v4.0.0/EG165099.BIN">
                 <span class="dl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>
                 <span class="dl-main">
-                  <span class="dl-name">EG165099.BIN <span class="tag">首次</span></span>
-                  <span class="dl-desc">固件 C125，首次安装 / 重刷</span>
+                  <span class="dl-name">EG165099.BIN <span class="tag">旧主线升级</span></span>
+                  <span class="dl-desc">固件 C125；从 B113/B108 升级必刷</span>
                 </span>
                 <span class="dl-size">34.6 MB</span>
                 <span class="dl-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
@@ -723,7 +725,7 @@
                 <span class="dl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M4 17h10"/><circle cx="17" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg></span>
                 <span class="dl-main">
                   <span class="dl-name">LUT-1.L84 … LUT-10.L84</span>
-                  <span class="dl-desc">L84 起步预设；下载后改名 1.L84…10.L84 放 A:\LUT\</span>
+                  <span class="dl-desc">L84 起步预设；下载后改名 1.L84…10.L84 放 A:\LUT\（最多 16 槽）</span>
                 </span>
                 <span class="dl-size">约 4.1 MB × 10</span>
                 <span class="dl-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
@@ -733,7 +735,7 @@
                 <span class="dl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h4"/></svg></span>
                 <span class="dl-main">
                   <span class="dl-name">CUSTOMPC-FC01 … FC04.NP3</span>
-                  <span class="dl-desc">四份胶片配方（C140 不自动导入）；改名 FC01.NP3…FC04.NP3 放 NIKON\CUSTOMPC\，用原厂管理优化校准载入</span>
+                  <span class="dl-desc">四份胶片配方：v4.0.0 用原厂管理优化校准手动载入；v4.1.0 预发布恢复自动导入（未实机验证）</span>
                 </span>
                 <span class="dl-size">834 B × 4</span>
                 <span class="dl-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
@@ -745,7 +747,7 @@
                   <span class="dl-name">SHA256SUMS.txt</span>
                   <span class="dl-desc">全部资产校验值，下载后先核对</span>
                 </span>
-                <span class="dl-size">1.5 KB</span>
+                <span class="dl-size">1.8 KB</span>
                 <span class="dl-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
               </a>
 
@@ -753,7 +755,7 @@
                 <span class="dl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
                 <span class="dl-main">
                   <span class="dl-name">Z5Extensions-card.zip <span class="tag">首次配套</span></span>
-                  <span class="dl-desc">MENU.DAT、5 个音效与 20 个日志占位；用 v4.0.0 的 Z5APP.BIN 覆盖其中的旧模块</span>
+                  <span class="dl-desc">v1.2.0 配套：5 个音效与 20 个日志占位；C140 会自动建立 MENU.DAT。用 v4.0.0 模块覆盖其中旧 Z5APP.BIN</span>
                 </span>
                 <span class="dl-size">486 KB</span>
                 <span class="dl-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
@@ -763,11 +765,20 @@
             <div class="hash-strip">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 7.6 8 9 4.6-1.4 8-4.5 8-9V6l-8-3z"/></svg>
               <span>Z5APP.BIN SHA-256</span>
-              <code>5b48b7f9…e65c4e</code>
+              <code>5b48b7f9…a80aab10</code>
             </div>
-            <p class="release-note">本站不托管固件。所有文件由 GitHub Releases 提供；官方固件请从尼康官网自行获取。</p>
+            <p class="release-note">本站不托管固件。所有文件由 GitHub Releases 提供；工具链自备官方固件请从尼康官网获取。刷回原厂只用安装器生成的 EG165050.BIN，不要用官网整包。</p>
           </div>
         </div>
+
+        <aside class="notes" aria-label="v4.1.0 预发布" style="margin-top:16px">
+          <p class="notes-title">v4.1.0 预发布（未实机验证）</p>
+          <ul>
+            <li>在 C140 上恢复 NP3 自动导入与黄金/对角线构图；只替换卡根 <code>Z5APP.BIN</code>（269,144 B，SHA-256 <code>9e53eba2…</code>），固件仍为 C125。</li>
+            <li>从 v4.0.0 升级：只换模块；从 v3.0.0（B108/p3k）升级：先刷 C125 固件再换模块。异常请回退 v4.0.0 模块（<code>5b48b7f9…</code>）。</li>
+            <li><a href="https://github.com/11ly322/nextz5-fw/releases/download/v4.1.0/Z5APP.BIN">下载预发布模块</a> · <a href="https://github.com/11ly322/nextz5-fw/releases/tag/v4.1.0">预发布说明</a> · <a href="https://github.com/11ly322/nextz5-fw/releases/download/v4.1.0/NextZ5-C140-port.patch">源码补丁</a></li>
+          </ul>
+        </aside>
       </div>
     </section>
 
@@ -852,37 +863,44 @@
           </details>
 
           <details class="faq-item">
+            <summary>v4.0.0 稳定版和 v4.1.0 预发布怎么选？</summary>
+            <div class="faq-answer">
+              <p>先用 <strong>v4.0.0 稳定版</strong>（C125 固件 + C140 模块）。v4.1.0 预发布只在 C140 上恢复 NP3 自动导入与黄金/对角线构图，<strong>未实机验证</strong>；想尝鲜只换 <code>Z5APP.BIN</code>，异常时换回 v4.0.0 模块。两者固件都是 C125。</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
             <summary>我的相机已经是 C125，还需要刷固件吗？</summary>
             <div class="faq-answer">
-              <p>不需要。1.8 只更新卡模块：把新的 <code>Z5APP.BIN</code> 覆盖到卡根，冷启动即可。只有从官方 1.50（或更早）第一次安装时，才需要先刷 <code>EG165099.BIN</code>。</p>
+              <p>不需要。从 v4.0.0 升到 v4.1.0 预发布只换卡模块；从 B113/B108 或更早版本升级到 C140，<strong>必须先刷 C125 固件</strong>（<code>EG165099.BIN</code>），只换模块不行。版本页可能仍显示 <code>C 1.50</code>，C125 是固件代号，属正常。</p>
             </div>
           </details>
 
           <details class="faq-item">
-            <summary>为什么 LUT 要 5–12 秒？会影响取景吗？</summary>
+            <summary>C140 的机内 LUT 怎么用？</summary>
             <div class="faq-answer">
-              <p>LUT 在 JPEG 编码前逐像素处理，所以按快门后需要等待。快速模式用参数化模型，约 5 s/张；标准模式查 33³ 表，约 12 s/张。实时取景完全不受影响，关闭 LUT 也不增加拍摄耗时。</p>
+              <p>C140 改用 <strong>L84</strong> 新引擎：把 <code>LUT-1.L84 … LUT-10.L84</code> 改名为 <code>1.L84 … 10.L84</code> 放进 <code>A:\LUT\</code>，最多 16 槽，每个约 4 MiB。菜单在 设定 → 扩展功能 → 图像效果 → LUT，或照片 i 菜单第 2 页。用随包 <code>Z5-LUT-Converter.html</code> 可转换 .cube / .3dl / HaldCLUT / 旧 WL3；取景预览是近似，成片以 JPEG 为准。</p>
             </div>
           </details>
 
           <details class="faq-item">
-            <summary>视频、NEF 与连拍能用 LUT 吗？</summary>
+            <summary>为什么胶片配方没有自动导入？</summary>
             <div class="faq-answer">
-              <p>不能。v1.8 的机内 LUT 只处理 <strong>JPEG 单张</strong>（4:2:2），NEF、视频与连拍都不处理。若需要给视频调色，建议在电脑端完成。</p>
+              <p>v4.0.0 稳定版不含 NP3 自动导入：把 <code>CUSTOMPC-FC01…FC04.NP3</code> 改名为 <code>FC01.NP3…FC04.NP3</code> 放入 <code>NIKON\CUSTOMPC\</code>，用原厂「管理优化校准 → 从卡载入」手动载入。v4.1.0 预发布恢复了自动导入（未实机验证）。</p>
             </div>
           </details>
 
           <details class="faq-item">
             <summary>升级后没有“扩展功能”菜单？</summary>
             <div class="faq-answer">
-              <p>依次确认：固件版本页是 C125；卡根有 <code>Z5APP.BIN</code>；<code>SHUTTER/MENU.DAT</code> 与 <code>Z5LOG</code> 已放好；相机做过冷启动（关机、拔电池片刻）。仍然没有就重新复制模块并再冷启动一次。</p>
+              <p>依次确认：已刷 C125 固件；卡根有 <code>Z5APP.BIN</code>；做过冷启动。C140 会在首次按扩展开关时自动建立 <code>SHUTTER\MENU.DAT</code>，扩展默认全部关闭，需要在菜单里打开。</p>
             </div>
           </details>
 
           <details class="faq-item">
-            <summary>官方固件从哪里下载？</summary>
+            <summary>官网固件与刷回原厂？</summary>
             <div class="faq-answer">
-              <p>请从<strong>尼康官网</strong>的 Z 5 支持页面下载与你所在地区对应的官方固件，并自行核对版本与哈希。本站与 GitHub Release 都不提供、不镜像官方固件，只提供基于公开补丁数据独立构建的模块与卡上文件。</p>
+              <p>工具链/自行构建需要自备官方 <code>Z_5_0150.bin</code>；但<strong>刷回原厂只用安装器生成的 <code>EG165050.BIN</code>（只含 MAIN）</strong>，不要用尼康官网整包 <code>Z_5_0150.bin</code>。本站与 Release 不提供、不镜像官方固件。SAPP 只救 MAIN，EX 损坏需送修。</p>
             </div>
           </details>
         </div>

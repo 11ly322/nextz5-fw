@@ -91,8 +91,9 @@
               如果你不接受本页条件，请不要下载或使用本项目。
             </p>
             <div class="legal-meta">
-              <span class="tag">生效日期 2026-12-06</span>
-              <span class="tag">版本 v4.0.0</span>
+              <span class="tag">生效日期 2026-12-20</span>
+              <span class="tag">稳定版 v4.0.0</span>
+              <span class="tag">预发布 v4.1.0</span>
               <span class="tag tag-danger">风险自担</span>
               <span class="tag">非尼康官方</span>
             </div>
@@ -294,7 +295,7 @@
                 <thead><tr><th>组件</th><th>来源</th><th>许可</th></tr></thead>
                 <tbody>
                   <tr><td>NextZ5 自写代码与文档</td><td>本项目</td><td>MIT</td></tr>
-                  <tr><td>Z5 Extensions（钩子数据、卡上模块、音效）</td><td><a href="https://github.com/WonderLantern/wonder-lantern-z5" target="_blank" rel="noopener">WonderLantern/wonder-lantern-z5</a>，B47</td><td>MIT</td></tr>
+                  <tr><td>Z5 Extensions（钩子数据、卡上模块、音效）</td><td><a href="https://github.com/WonderLantern/wonder-lantern-z5" target="_blank" rel="noopener">WonderLantern/wonder-lantern-z5</a>，C140</td><td>MIT</td></tr>
                   <tr><td>z5mod（模块加载器 / SDK）</td><td><a href="https://github.com/youyli03/z5mod" target="_blank" rel="noopener">youyli03/z5mod</a></td><td>MIT</td></tr>
                   <tr><td>Noto Sans / Noto Sans CJK SC</td><td>The Noto Project Authors / Adobe-Google</td><td>SIL OFL 1.1</td></tr>
                   <tr><td>z5-qemu（仅研究参考，未分发二进制）</td><td><a href="https://github.com/WonderLantern/z5-qemu" target="_blank" rel="noopener">WonderLantern/z5-qemu</a></td><td>GPL-2.0-or-later</td></tr>
@@ -303,8 +304,8 @@
               </table>
             </div>
             <p>
-              上游 <code>NOTICE.md</code> 要求不要分发其生成的 <code>EG165050.BIN</code>；本项目发布的模块是用公开补丁数据
-              独立重建的合并件。完整来源、差异与校验方法见仓库
+              上游 <code>NOTICE.md</code> 要求不要分发其生成的 <code>EG165050.BIN</code>；本项目 Release 不提供恢复固件，
+              请在本机用安装器生成。发布模块按上游 MIT 许可分发或由公开补丁数据独立构建。完整来源、差异与校验方法见仓库
               <a href="https://github.com/11ly322/nextz5-fw/blob/main/NOTICE.md" target="_blank" rel="noopener">NOTICE.md</a>
               与 <a href="https://github.com/11ly322/nextz5-fw/tree/main/docs" target="_blank" rel="noopener">docs/</a>。
               MIT 许可仅覆盖软件本身，不授予任何固件版权或商标使用权。
@@ -320,7 +321,7 @@
               <label class="check"><input type="checkbox" data-check="backup"><span class="check-box"></span><span>照片、卡上模块、设置文件与 LUT 已备份到电脑。</span></label>
               <label class="check"><input type="checkbox" data-check="one"><span class="check-box"></span><span>一次只改一类补丁 / 一个文件，确认可用后再叠加。</span></label>
               <label class="check"><input type="checkbox" data-check="single"><span class="check-box"></span><span>更新时卡根只放一个 <code>.BIN</code>，不同时放整包与裸模块。</span></label>
-              <label class="check"><input type="checkbox" data-check="rollback"><span class="check-box"></span><span>保留官方固件与一份已知可用的旧模块，作为回滚件。</span></label>
+              <label class="check"><input type="checkbox" data-check="rollback"><span class="check-box"></span><span>保留安装器生成的 <code>EG165050.BIN</code> 与一份已知可用的旧模块，作为回滚件。</span></label>
               <label class="check"><input type="checkbox" data-check="timing"><span class="check-box"></span><span>不在重要拍摄前操作；刷写中不断电、不拔卡、不开卡仓。</span></label>
               <div class="checklist-progress">
                 <div class="checklist-bar"><span></span></div>
@@ -348,7 +349,7 @@
 
             <div class="doc-end">
               <h3>了解风险后，再开始。</h3>
-              <p class="small">最后更新：2026-12-06 · 适用于 v4.0.0。本页为风险告知，不构成法律意见。</p>
+              <p class="small">最后更新：2026-12-20 · 适用于 v4.0.0 稳定版与 v4.1.0 预发布。本页为风险告知，不构成法律意见。</p>
               <div class="doc-end-actions">
                 <a class="btn btn-primary" href="guide.html">阅读使用教程</a>
                 <a class="btn btn-ghost" href="index.html">返回首页</a>
@@ -405,7 +406,8 @@
         <div class="footer-col">
           <h4>版本</h4>
           <ul>
-            <li><a href="https://github.com/11ly322/nextz5-fw/releases/tag/v4.0.0" target="_blank" rel="noopener">v4.0.0 · 最新</a></li>
+            <li><a href="https://github.com/11ly322/nextz5-fw/releases/tag/v4.1.0" target="_blank" rel="noopener">v4.1.0 · 预发布</a></li>
+            <li><a href="https://github.com/11ly322/nextz5-fw/releases/tag/v4.0.0" target="_blank" rel="noopener">v4.0.0 · 稳定</a></li>
             <li><a href="https://github.com/11ly322/nextz5-fw/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></li>
             <li><a href="https://github.com/11ly322/nextz5-fw/blob/main/NOTICE.md" target="_blank" rel="noopener">版权与来源</a></li>
           </ul>

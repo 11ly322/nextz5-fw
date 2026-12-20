@@ -3810,3 +3810,17 @@ code { overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: reduce) {
   .decision-card { transition: none; }
 }
+
+/* Keep the top risk banners below the fixed header; the hero accounts for the header via its top padding. */
+.page-home .top-banner,
+.page-guide .top-banner {
+  padding-top: calc(var(--header-h) + 8px);
+}
+
+.page-home .hero {
+  padding-top: 56px;
+}
+
+.page-guide .page-hero {
+  padding-top: 24px;
+}
